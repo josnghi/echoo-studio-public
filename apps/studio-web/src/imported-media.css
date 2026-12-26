@@ -1,0 +1,36 @@
+.editor-root .imported-media-bin {
+  border-bottom: 1px solid var(--ed-divider);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.editor-root .imported-media-bin article {
+  border-top: 1px solid var(--ed-divider);
+  padding: 6px 0;
+  min-width: 0;
+}
+.editor-root .imported-media-bin strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.editor-root .imported-media-bin p {
+  margin: 4px 0;
+  font-size: 11px;
+  color: var(--ed-secondary);
+}
+.editor-root .imported-media-bin .ui-button {
+  height: 28px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  padding: 0 5px;
+  margin: 2px 2px 2px 0;
+}
+.editor-root .imported-media-bin select {
+  max-width: 100%;
+  font-size: 12px;
+}

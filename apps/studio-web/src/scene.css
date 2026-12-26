@@ -1,0 +1,348 @@
+.scene-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.scene-header,
+.scene-lane > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ed-divider);
+}
+.scene-header select {
+  max-width: 320px;
+}
+.scene-header > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene-grid {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 316px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.scene-library,
+.scene-inspector {
+  padding: 12px;
+  overflow: auto;
+  background: var(--ed-panel);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scene-library {
+  border-right: 1px solid var(--ed-divider);
+}
+.scene-inspector {
+  border-left: 1px solid var(--ed-divider);
+}
+.scene-swap-dialog.editor-overlay .ui-button {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.scene-shot-card {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ed-divider);
+}
+.scene-shot-card p,
+.scene-inspector p {
+  color: var(--ed-secondary);
+  font-size: 12px;
+}
+.scene-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.scene-monitor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: #090b0e;
+}
+.scene-monitor .editor-sequence {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  position: relative;
+}
+.scene-monitor .editor-player {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.scene-monitor video[hidden] {
+  display: none;
+}
+.scene-slate {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 160px;
+  width: 100%;
+  background: #000;
+  color: var(--ed-text);
+  padding: 16px;
+  box-sizing: border-box;
+}
+.scene-lane {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 184px;
+  overflow: hidden;
+  border-top: 1px solid var(--ed-divider);
+}
+.scene-lane header {
+  height: 44px;
+  flex: 0 0 44px;
+  box-sizing: border-box;
+  font-size: 12px;
+}
+.scene-lane header label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+.scene-lane input[type='range'] {
+  width: 90px;
+}
+.scene-canvas {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+.scene-ruler,
+.scene-blocks {
+  display: flex;
+}
+.scene-ruler {
+  height: 28px;
+  cursor: crosshair;
+  font-size: 11px;
+  color: var(--ed-secondary);
+}
+.scene-ruler span {
+  box-sizing: border-box;
+  border-left: 1px solid var(--ed-divider);
+  padding-left: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.editor-root .scene-lane .scene-block {
+  position: relative;
+  height: 96px;
+  min-width: 24px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: 0;
+  outline: 2px solid var(--ed-divider);
+  overflow: hidden;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+.editor-root .scene-lane .scene-block.selected {
+  outline-color: var(--ed-white);
+}
+.scene-pictures {
+  display: flex;
+  height: 64px;
+  overflow: hidden;
+}
+.scene-pictures > span {
+  min-width: 0;
+  overflow: hidden;
+}
+.scene-block .cut-pictures {
+  width: 100%;
+  height: 64px;
+}
+.scene-block-label,
+.scene-block small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+  font-size: 11px;
+}
+.scene-flag {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 11px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--ed-raised);
+  color: var(--ed-secondary);
+}
+.scene-flag.newer,
+.scene-flag.edited {
+  color: var(--ed-amber);
+}
+.editor-root .scene-lane .scene-reservation {
+  background: repeating-linear-gradient(135deg, #282c33 0 6px, #1d2127 6px 12px);
+}
+.editor-root .scene-lane .scene-gap {
+  background: #080a0d;
+  color: var(--ed-secondary);
+}
+.scene-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #e4c36c;
+  pointer-events: none;
+}
+.scene-notice {
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ed-raised);
+  font-size: 12px;
+}
+.editor-root .scene-workspace > .editor-notice {
+  position: static;
+  flex-shrink: 0;
+  margin: 0;
+}
+.scene-initialize {
+  padding: 40px;
+}
+.scene-choice {
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+  border-bottom: 1px solid var(--ed-divider);
+}
+.scene-choice label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scene-suggestion {
+  color: var(--ed-amber);
+  outline: 1px solid currentColor;
+  padding: 4px;
+}
+@media (max-width: 1439px) {
+  .scene-grid {
+    grid-template-columns: 236px minmax(0, 1fr) 284px;
+  }
+}
+.scene-actions {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.scene-actions input {
+  max-width: 100%;
+  width: 120px;
+}
+.scene-order {
+  display: flex;
+  gap: 6px;
+}
+.scene-trim {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-control);
+  color: var(--ed-text);
+  cursor: ew-resize;
+  opacity: 0;
+}
+.scene-block.selected .scene-trim,
+.scene-trim:focus-visible {
+  opacity: 1;
+}
+.scene-trim-in {
+  left: 0;
+}
+.scene-trim-out {
+  right: 0;
+}
+.scene-trim:disabled {
+  cursor: not-allowed;
+}
+.scene-insertion {
+  position: absolute;
+  z-index: 5;
+  top: 26px;
+  bottom: 0;
+  width: 3px;
+  background: var(--ed-accent);
+  pointer-events: none;
+}
+.scene-ghost {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  padding: 12px 24px;
+  border: 1px solid var(--ed-white);
+  border-radius: 4px;
+  background: var(--ed-panel);
+  color: var(--ed-text);
+  font: 13px var(--ed-font);
+}
+.scene-lane[aria-busy='true'] {
+  cursor: wait;
+}
+.scene-header select,
+.scene-choice select,
+.scene-actions input {
+  min-height: 28px;
+}
+.scene-block {
+  touch-action: none;
+}
+.scene-monitor .monitor-toolbar {
+  flex-shrink: 0;
+}
+.scene-monitor figcaption {
+  color: var(--ed-secondary);
+  font-size: 11px;
+  padding: 2px 12px;
+}
+.scene-inspector h3,
+.scene-library h3 {
+  font-size: 15px;
+}
+.scene-inspector h4 {
+  font-size: 13px;
+}
+.scene-initialize h2 {
+  font-size: 20px;
+}
+@container (max-width: 47px) {
+  .scene-trim-out {
+    top: 32px;
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — changed surface</title>
+<h1>Compose</h1>
+<!--
+  The same screen after a hypothetical provider redesign: the form is gone and nothing the adapter
+  knows about is present. It exists so "the interface changed" is a case the diagnostics are tested
+  against rather than a case they are merely described as handling.
+-->
+<form method="POST" action="/submit">
+  <label for="text">Describe your video</label>
+  <input id="text" name="text" autocomplete="off" />
+  <button type="submit">Send</button>
+</form>

@@ -1,0 +1,1528 @@
+/* Visual V10 region geometry. Explicit tracks prevent hidden panels moving siblings. */
+.product-shell:has(.editor-root) {
+  height: 100dvh;
+  overflow: hidden;
+  grid-template-columns: 52px minmax(0, 1fr);
+}
+.product-shell:has(.editor-root) .product-sidebar {
+  width: 52px;
+  box-sizing: border-box;
+  padding: 6px 4px;
+  overflow: visible;
+}
+.product-shell:has(.editor-root) .product-main {
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.product-main:has(.editor-root) :is(.project-header, .project-status-strip),
+.project-surface:has(.editor-root) > :is(.back-link, .breadcrumb),
+.content-workspace:has(.editor-root) > :is(.back-link, .content-title, .stage-tabs) {
+  display: none;
+}
+:is(.content-workspace, .project-surface):has(.editor-root) {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+}
+.editor-root.editor-stage {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.editor-root .editor-toolbar {
+  height: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--ed-divider);
+  background: var(--ed-panel);
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.editor-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 1;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.editor-root .editor-breadcrumb > span {
+  color: var(--ed-secondary);
+  white-space: nowrap;
+}
+.editor-root .editor-breadcrumb > .ui-button {
+  height: 28px;
+  min-height: 28px;
+  background: transparent;
+  border: 0;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.editor-root .editor-breadcrumb > .ui-button:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+  display: block;
+}
+.editor-root .editor-modes {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ed-border);
+  border-radius: 6px;
+  background: var(--ed-raised);
+  flex-shrink: 0;
+}
+.editor-root .editor-modes button {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+.editor-root .editor-modes .active {
+  background: var(--ed-hover);
+  color: var(--ed-strong);
+}
+.editor-root .editor-modes button span {
+  font: 400 11px var(--ed-mono);
+}
+.editor-root .editor-done,
+.editor-root .board-size-control {
+  display: none;
+}
+.editor-root .editor-save {
+  margin-left: auto;
+  flex-shrink: 0;
+  min-width: 0;
+  color: var(--ed-secondary);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  white-space: nowrap;
+}
+.editor-root .editor-save[data-state='saved']::before {
+  content: '✓';
+  color: var(--ed-teal);
+  margin-right: 6px;
+}
+.editor-root .editor-save[data-state='saving']::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ed-secondary);
+  border-right-color: transparent;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: editor-spin 1s linear infinite;
+}
+@keyframes editor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.editor-root .footage-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 1;
+  margin: 0;
+}
+.editor-root .footage-toolbar-actions > .ui-button {
+  height: 28px;
+  min-height: 28px;
+  font-size: 12px;
+  padding: 0 10px;
+}
+.editor-root .footage-toolbar-actions > .ui-button[aria-label='Hoàn tác'],
+.editor-root .footage-toolbar-actions > .ui-button[aria-label='Làm lại'] {
+  width: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.editor-root .library-toggle,
+.editor-root .inspector-toggle {
+  display: none;
+}
+.editor-root .cut-selector {
+  min-width: 100px;
+  max-width: 300px;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+.editor-root .cut-selector .ellipsize {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-root .selector-prefix {
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+.editor-root .footage-toolbar-actions > .shot-cut-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  height: 36px;
+  min-height: 36px;
+  padding-block: 4px;
+  text-align: left;
+}
+.editor-root .shot-cut-selector .ellipsize {
+  font-size: 11px;
+  line-height: 14px;
+}
+.editor-root .shot-active-label {
+  color: var(--ed-secondary);
+}
+.editor-root .footage-toolbar-actions > .shot-duplicate {
+  width: 28px;
+  min-width: 28px;
+  padding: 0;
+}
+.editor-root .shot-handoff {
+  display: grid;
+  grid-template-columns: 218px 109px;
+  grid-template-rows: 24px 14px;
+  column-gap: 6px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.editor-root .shot-handoff-actions {
+  display: contents;
+}
+.editor-root .shot-handoff-actions > :first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+.editor-root .shot-handoff-actions > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+.editor-root .shot-handoff .ui-button {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.editor-root .shot-navigation {
+  position: relative;
+  display: block;
+}
+.editor-root .shot-navigation small {
+  position: absolute;
+  top: 24px;
+  right: 0;
+}
+.editor-root :is(.shot-handoff-help, .shot-navigation small) {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ed-secondary);
+}
+.editor-root .shot-handoff-help {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 218px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-root .workspace-panels.editor-footage {
+  --ed-library: 272px;
+  --ed-inspector: 316px;
+  --ed-cut: 156px;
+  display: grid;
+  grid-template-columns: var(--ed-library) minmax(0, 1fr) var(--ed-inspector);
+  grid-template-rows:
+    minmax(300px, 1fr) min(
+      calc(var(--source-row-count, 0) * 60px + 72px),
+      max(68px, calc(100dvh - 48px - 300px - var(--ed-cut)))
+    )
+    var(--ed-cut);
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.editor-root .footage-work {
+  display: contents;
+}
+.editor-root .panel-splitter {
+  display: none;
+}
+.editor-root .footage-drawer {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  position: relative;
+  inset: auto;
+  width: auto;
+  min-height: 0;
+  overflow: auto;
+  border: 0;
+  border-right: 1px solid var(--ed-divider);
+  border-radius: 0;
+  background: var(--ed-panel);
+}
+.editor-root .footage-drawer > summary {
+  display: none;
+}
+.editor-root .editor-library {
+  padding: 12px 6px;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: visible;
+}
+.library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  color: var(--ed-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.editor-root .library-heading button {
+  height: 24px;
+  min-height: 24px;
+  width: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.editor-root .editor-library > input {
+  margin: 0 6px;
+  width: calc(100% - 12px);
+  height: 32px;
+}
+.editor-root .library-active-shot {
+  margin: 0;
+  padding: 0 6px;
+  color: var(--ed-secondary);
+  font-size: 12px;
+  order: 2;
+}
+.editor-root .editor-tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  order: 3;
+  overflow: visible;
+}
+.editor-root .editor-tree ul {
+  list-style: none;
+  padding-left: 14px;
+  margin: 0;
+}
+.editor-root .editor-tree summary {
+  padding: 6px;
+  min-height: 28px;
+  box-sizing: border-box;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ed-body);
+  font-size: 13px;
+}
+.editor-root .editor-tree-shot[data-selected='true'] > details > summary {
+  background: color-mix(in srgb, var(--ed-teal) 8%, var(--ed-panel));
+  color: var(--ed-text);
+  border-radius: 6px;
+}
+.editor-root .editor-tree-take {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+}
+.editor-root .editor-tree-take > [role='button'] {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-rows: 20px 20px;
+  align-items: center;
+  gap: 0 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  min-width: 0;
+  border-radius: 3px;
+}
+.editor-root .editor-tree-take > [role='button'] > .preview-tile {
+  width: 24px;
+  height: 40px;
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+.editor-root .library-take-name {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.editor-root .take-duration {
+  grid-column: 2;
+  grid-row: 2;
+  font: 400 11px var(--ed-mono);
+  color: var(--ed-secondary);
+}
+.editor-root .take-segment-count {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  max-width: 56px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 1px 5px;
+  background: var(--ed-control);
+  color: var(--ed-body);
+  border-radius: 6px;
+}
+.editor-root .editor-tree-take > label {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 44px;
+  font-size: 0;
+}
+.editor-root .editor-tree-take input[type='checkbox'] {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  min-width: 24px;
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+.editor-root .editor-tree-take > .editor-badge {
+  grid-column: 2;
+  font-size: 11px;
+}
+.editor-root .library-segments {
+  margin-bottom: 4px;
+  display: none;
+}
+.editor-root .editor-tree-take[data-show-segments='true'] .library-segments {
+  display: grid;
+}
+.editor-root .library-segments .ui-button {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+.editor-root .library-coverage {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.editor-root .preview-tile {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--ed-raised);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.editor-root .preview-tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.editor-root .preview-neutral {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  padding: 2px;
+  font-size: 11px;
+  color: var(--ed-secondary);
+  overflow: hidden;
+}
+.editor-root .footage-preview {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: var(--ed-well);
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+.editor-root .footage-preview :is(.editor-viewer, .editor-sequence) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  background: var(--ed-well);
+  border: 0;
+  border-radius: 0;
+}
+.editor-root .footage-preview .editor-viewer-header {
+  display: none;
+}
+.editor-root .footage-preview .editor-player {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 0;
+  max-height: none;
+  object-fit: contain;
+  background: var(--ed-well);
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+.editor-root .footage-preview .editor-preload,
+.editor-root .editor-sequence video[hidden] {
+  display: none;
+}
+.editor-root .monitor-fill .editor-player {
+  object-fit: cover;
+}
+.editor-root .editor-sequence figcaption {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ed-overlay);
+  color: var(--ed-body);
+  font-size: 11px;
+  z-index: 4;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-root .footage-preview > small {
+  display: none;
+}
+.monitor-source-chip,
+.monitor-frame-chip {
+  position: absolute;
+  top: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ed-overlay);
+  color: var(--ed-body);
+  font-size: 11px;
+  z-index: 4;
+  pointer-events: none;
+}
+.monitor-source-chip {
+  right: 12px;
+}
+.monitor-frame-chip {
+  left: 12px;
+  font-family: var(--ed-mono);
+}
+.editor-root .monitor-toolbar {
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  background: var(--ed-panel);
+  border-top: 1px solid var(--ed-divider);
+  white-space: nowrap;
+  min-width: 0;
+}
+.editor-root .monitor-toolbar .ui-icon {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+.editor-root .monitor-toolbar .monitor-play {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+.editor-root .monitor-toolbar time {
+  font: 400 13px var(--ed-mono);
+  white-space: nowrap;
+}
+.editor-root .monitor-toolbar time span {
+  color: var(--ed-tertiary);
+}
+.toolbar-divider {
+  height: 20px;
+  width: 1px;
+  background: var(--ed-border);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+.toolbar-spacer {
+  flex: 1;
+  min-width: 0;
+}
+.editor-root .monitor-toolbar kbd {
+  font: 400 11px var(--ed-mono);
+  color: var(--ed-secondary);
+}
+.compact-label {
+  display: none;
+}
+.editor-root .source-timeline-panel {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+}
+.editor-root .cut-timeline {
+  grid-column: 2;
+  grid-row: 3;
+  min-height: 0;
+  margin: 0;
+}
+.editor-root .footage-inspector-panel {
+  grid-column: 3;
+  grid-row: 1 / 4;
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 0;
+  border-left: 1px solid var(--ed-divider);
+  border-radius: 0;
+  background: var(--ed-panel);
+}
+.editor-root .inspector-close {
+  display: none;
+}
+.editor-root :is(.segment-inspector, .clip-inspector) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  text-align: left;
+  min-height: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.editor-root :is(.segment-inspector, .clip-inspector) p {
+  margin: 0;
+  color: var(--ed-secondary);
+  overflow-wrap: anywhere;
+}
+.editor-root .inspector-context {
+  font-size: 12px;
+  color: var(--ed-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.editor-root .inspector-title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  margin-bottom: 12px;
+}
+.editor-root .inspector-title strong {
+  font-size: 15px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-root .segment-inspector > .preview-tile {
+  width: 54px;
+  height: 96px;
+  margin-bottom: 4px;
+}
+.editor-root .inspector-range {
+  font: 400 15px/1.8 var(--ed-mono);
+  color: var(--ed-strong);
+}
+.editor-root .inspector-metadata {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 6px;
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+.editor-root .inspector-metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.editor-root .inspector-boundaries {
+  display: none;
+}
+.editor-root .section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ed-secondary);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+.editor-root .inspector-trim {
+  border-top: 1px solid var(--ed-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+.editor-root .trim-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+.editor-root .trim-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+.editor-root .trim-row input {
+  width: 100%;
+  min-width: 0;
+  font: 400 12px var(--ed-mono);
+}
+.editor-root .trim-row .ui-button {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+.editor-root .inspector-save {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.editor-root .inspector-save .ui-button:first-child {
+  flex: 1;
+  background: var(--ed-teal);
+  color: var(--ed-on-teal);
+  border-color: var(--ed-teal);
+}
+.editor-root .inspector-save small {
+  display: none;
+}
+.editor-root .inspector-add {
+  width: 100%;
+  background: color-mix(in srgb, var(--ed-teal) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ed-teal) 45%, transparent);
+  color: var(--ed-accent);
+}
+.editor-root .segment-delete {
+  order: 20;
+  align-self: flex-start;
+  margin-top: auto;
+  position: static;
+}
+.editor-root .segment-usage {
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-top: 1px solid var(--ed-divider);
+  padding-top: 10px;
+  color: var(--ed-secondary);
+}
+.editor-root .segment-usage .ui-button {
+  height: 28px;
+  min-height: 28px;
+  font-size: 12px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.editor-root .clip-inspector h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.editor-root .clip-inspector > .ui-button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  text-align: left;
+}
+.editor-root .clip-trim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px 28px;
+  gap: 4px;
+  align-items: center;
+}
+.editor-root .clip-trim-row > label {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+.editor-root .clip-trim-row input {
+  width: 100%;
+  font: 400 12px var(--ed-mono);
+}
+.editor-root .clip-trim-row > button {
+  height: 28px;
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+}
+.editor-root .clip-trim-row output {
+  font: 400 12px var(--ed-mono);
+  color: var(--ed-body);
+}
+.editor-root .clip-trim-tech {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.editor-root .editor-notice {
+  position: absolute;
+  left: calc(var(--ed-library) + 10px);
+  right: calc(var(--ed-inspector) + 10px);
+  bottom: 4px;
+  max-width: none;
+  max-height: 160px;
+  overflow: auto;
+  z-index: 20;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--ed-dialog);
+  border: 1px solid var(--ed-amber);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--ed-body);
+}
+.editor-root .editor-notice button {
+  margin: 4px;
+}
+.editor-root .library-closed {
+  --ed-library: 0px !important;
+}
+.editor-root .library-closed .footage-drawer {
+  display: none;
+}
+.editor-root .inspector-closed {
+  --ed-inspector: 0px !important;
+}
+.editor-root .inspector-closed .footage-inspector-panel {
+  display: none;
+}
+.editor-root .monitor-enlarged {
+  --ed-library: 0px !important;
+  --ed-inspector: 0px !important;
+  --ed-cut: 184px !important;
+  grid-template-rows: minmax(300px, 1fr) 0 184px !important;
+}
+.editor-root
+  .monitor-enlarged
+  :is(.footage-drawer, .footage-inspector-panel, .source-timeline-panel) {
+  display: none;
+}
+.focus-mode-chip {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: center;
+  position: relative;
+  top: 10px;
+  z-index: 8;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ed-overlay);
+  color: var(--ed-body);
+  font-size: 12px;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-root .monitor-enlarged .cut-timeline {
+  grid-column: 2;
+  grid-row: 3;
+  visibility: visible;
+}
+.editor-overlay .segment-save-actions .ui-button:first-child {
+  order: 2;
+}
+.editor-overlay .segment-save-actions .ui-button:nth-child(2) {
+  order: 1;
+}
+.editor-overlay .segment-save-actions .ui-button:last-child {
+  order: 0;
+}
+@media (max-width: 1439px) {
+  .editor-root .workspace-panels.editor-footage {
+    --ed-library: 236px;
+    --ed-inspector: 284px;
+    --ed-cut: 132px;
+  }
+  .editor-root .wide-label {
+    display: none;
+  }
+  .editor-root .compact-label {
+    display: inline;
+  }
+  .editor-root .monitor-fullscreen {
+    display: none;
+  }
+  .editor-root .editor-toolbar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .editor-root .editor-breadcrumb > span {
+    display: none;
+  }
+  .editor-root .editor-breadcrumb > .ui-button:last-child {
+    max-width: 100px;
+  }
+  .editor-root .editor-modes button {
+    padding: 0 6px;
+  }
+  .editor-root .footage-toolbar-actions {
+    gap: 4px;
+  }
+  .editor-root .cut-selector {
+    max-width: 210px;
+  }
+  .editor-root .cut-selector .selector-prefix {
+    display: none;
+  }
+  .editor-root .editor-save {
+    max-width: 100px;
+  }
+  .editor-root .monitor-toolbar {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .editor-root .monitor-toolbar .ui-button[data-size='sm'] {
+    padding: 0 8px;
+  }
+  .editor-root .shared-ruler-row,
+  .editor-root .filmstrip-row {
+    grid-template-columns: 86px minmax(0, 1fr) 56px;
+  }
+  .editor-root .picture-cut-timeline > header {
+    gap: 5px;
+  }
+}
+
+.editor-root .inspector-preview-card {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.editor-root .inspector-preview-card > .preview-tile {
+  width: 54px;
+  height: 96px;
+}
+.editor-root .inspector-preview-card .inspector-range {
+  font-size: 15px;
+}
+.editor-root .inspector-tech {
+  order: 18;
+  font-size: 12px;
+  color: var(--ed-secondary);
+  margin-top: auto;
+}
+.editor-root .inspector-title .ui-button {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.product-shell:has(.editor-root) .sidebar-toggle {
+  display: none;
+}
+.product-shell:has(.editor-root) .brand-lockup {
+  padding: 4px 0 14px;
+  justify-content: center;
+}
+.product-shell:has(.editor-root) .primary-nav > button {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 6px;
+}
+.editor-root .editor-library {
+  border: 0;
+  border-radius: 0;
+  background: var(--ed-panel);
+}
+.editor-root .source-timeline-panel > header strong {
+  margin-right: 0;
+}
+.editor-root .source-timeline-panel > header > span:first-of-type {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+.editor-root .segment-inspector .inspector-howto,
+.editor-root .inspector-howto {
+  font-size: 13px;
+  color: var(--ed-secondary);
+}
+
+.editor-root .filmstrip-row .range-bracket {
+  box-shadow: none;
+}
+.editor-root .filmstrip-row .overlay-add {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  color: var(--ed-on-teal);
+  border: 0;
+  padding: 0;
+}
+.editor-root .picture-cut-timeline .cut-trim {
+  width: 24px;
+  height: 32px;
+  min-height: 32px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.editor-root .trim-row > label,
+.editor-root .clip-trim-row > label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.editor-root .trim-row input,
+.editor-root .clip-trim-row input {
+  padding: 0 8px;
+  min-width: 94px;
+  appearance: textfield;
+  font-family: var(--ed-mono);
+  font-size: 13px;
+  height: 32px;
+  width: 100%;
+}
+.editor-root .trim-row label > input {
+  margin-left: 4px;
+}
+.trim-frame-caption {
+  position: absolute;
+  right: 10px;
+  font: 400 12px var(--ed-mono);
+  color: var(--ed-body);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.editor-root .clip-trim-row > label > span:first-child {
+  width: 28px;
+  flex-shrink: 0;
+}
+.editor-root .clip-trim-row output {
+  grid-column: auto;
+  font-size: 12px;
+}
+.editor-root .clip-trim-row > button:not(.clip-trim-tech) {
+  height: 28px;
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+}
+.editor-root .clip-inspector .clip-trim-tech {
+  height: 24px;
+  min-height: 24px;
+  width: 24px;
+  padding: 0;
+}
+
+.editor-root .filmstrip-row .range-handle {
+  top: 20px;
+  height: 24px;
+  min-height: 24px;
+}
+.editor-root .filmstrip-row .range-handle::after {
+  top: 0;
+  height: 24px;
+}
+
+.editor-root.editor-stage h3 {
+  font-size: 15px;
+}
+.editor-root .editor-tree-take > label,
+.editor-root .cut-volume {
+  font-size: 13px;
+}
+.editor-root .filmstrip-row .overlay-add {
+  border-radius: 0;
+  background: transparent;
+  position: absolute;
+  isolation: isolate;
+}
+.editor-root .filmstrip-row .overlay-add::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ed-teal);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.editor-root .clip-source-card {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--ed-border);
+  border-radius: 6px;
+  padding: 8px;
+}
+.editor-root .clip-source-card strong {
+  font-size: 13px;
+}
+.editor-root .clip-source-card .mono {
+  font-size: 12px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.editor-root .clip-source-card .open-source {
+  width: 28px;
+  padding: 0;
+  height: 28px;
+  min-height: 28px;
+}
+.editor-root .clip-order {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.editor-root .clip-order .ui-button {
+  flex: 1;
+}
+.editor-root .inspector-path {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1439px) {
+  .editor-root .source-timeline-panel {
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+  .editor-root .source-timeline-panel > header {
+    height: 24px;
+    min-height: 24px;
+  }
+}
+.editor-root .segment-inspector > .editor-tech {
+  order: 18;
+  align-self: flex-start;
+  margin-top: auto;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-secondary);
+  font-size: 12px;
+}
+
+.editor-root .library-toggle[data-open='false'] {
+  display: inline-flex;
+}
+
+.editor-root .filmstrip-row {
+  height: calc(60px + var(--overlap-lanes, 0) * 24px);
+  min-height: calc(60px + var(--overlap-lanes, 0) * 24px);
+}
+.editor-root .filmstrip-row .range-bracket {
+  position: absolute;
+  height: 24px;
+  min-height: 24px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--take-color);
+  padding: 0;
+  border-radius: 0;
+}
+
+.editor-root .editor-breadcrumb > span {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-shell:has(.editor-root) .primary-nav svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.product-shell:has(.editor-root) .rail-presence > summary,
+.product-shell:has(.editor-root) .rail-settings > summary {
+  width: 32px;
+  height: 32px;
+}
+
+.take-read-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 48px;
+  max-height: 48px;
+  overflow: auto;
+  border: 1px dashed var(--ed-danger);
+  background: var(--ed-panel);
+  color: var(--ed-danger-text);
+  font-size: 12px;
+  pointer-events: auto;
+  padding: 3px 6px;
+}
+.take-read-error > span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.editor-root .filmstrip .take-read-error button {
+  height: 28px;
+  min-height: 28px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.editor-root .editor-tree-take .take-segment-count {
+  height: 24px;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.editor-root .clip-inspector > .clip-remove {
+  order: 20;
+  margin-top: auto;
+  align-self: flex-start;
+}
+.editor-root .clip-inspector .clip-technical {
+  order: 19;
+  margin-top: auto;
+  color: var(--ed-secondary);
+  font-size: 12px;
+}
+.editor-root .clip-source-card {
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+}
+.editor-root .clip-source-card > .preview-tile {
+  width: 28px;
+  height: 48px;
+}
+.editor-root .segment-inspector p.inspector-range {
+  color: var(--ed-strong);
+}
+
+.editor-root .editor-tree-take input[type='checkbox']::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--ed-secondary);
+  border-radius: 2px;
+}
+.editor-root .editor-tree-take input[type='checkbox']:checked::before {
+  background: var(--ed-teal);
+  border-color: var(--ed-teal);
+}
+.editor-root .editor-tree-take input[type='checkbox']:checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--ed-on-teal);
+  font: 600 13px var(--ed-font);
+}
+
+.editor-root strong {
+  font-weight: 600;
+}
+
+.editor-root .editor-save[data-state='saved'] {
+  color: var(--ed-secondary);
+}
+.editor-root .editor-save:is([data-state='offline'], [data-state='refused']) {
+  color: var(--ed-danger-text);
+}
+
+.editor-root .segment-inspector > .editor-tech {
+  margin-left: 0;
+}
+.editor-root .inspector-range .inspector-duration {
+  display: block;
+  font: 400 12px/1.5 var(--ed-mono);
+  color: var(--ed-secondary);
+}
+.editor-root .clip-inspector .clip-at {
+  font: 400 12px var(--ed-mono);
+  color: var(--ed-secondary);
+}
+.editor-root .clip-inspector h3 .ui-chip {
+  margin-left: auto;
+}
+.editor-root .library-heading {
+  text-transform: uppercase;
+}
+
+.editor-root .source-block .segment-drag {
+  background: transparent;
+  border-radius: 0;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.editor-root .source-block .grip-number {
+  position: static;
+  display: block;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 20px;
+  background: var(--ed-white);
+  color: var(--ed-on-teal);
+}
+
+.editor-root .editor-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.editor-root .editor-save[data-state='offline'] {
+  max-width: 260px;
+}
+.editor-root .editor-save-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-root .editor-save .ui-button {
+  flex-shrink: 0;
+}
+@media (max-width: 1439px) {
+  .editor-root .editor-save[data-state='offline'] {
+    max-width: 180px;
+  }
+}
+
+.editor-root .clip-replace {
+  align-self: flex-start;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.editor-root .empty-preview-message {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  color: var(--ed-secondary);
+  font-size: 13px;
+}
+
+.editor-root .cut-region {
+  grid-column: 2;
+  grid-row: 3;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: var(--ed-cut);
+}
+.editor-root .cut-region .cut-timeline {
+  height: 100%;
+  box-sizing: border-box;
+}
+.editor-root .monitor-enlarged .cut-region {
+  height: 184px;
+}
+.editor-root .cut-region > .editor-notice {
+  left: 6px;
+  right: 6px;
+  bottom: 4px;
+  margin: 0;
+  padding: 8px;
+  overflow: hidden;
+  max-height: none;
+}
+.cut-failure-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cut-failure-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+.editor-root .picture-cut-timeline > header {
+  column-gap: 5px;
+  row-gap: 0;
+  flex-wrap: nowrap;
+}
+.editor-root .picture-cut-timeline > header > .cut-name {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.editor-root .cut-build-context {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.editor-root .picture-cut-timeline > header > .cut-heading {
+  flex: none;
+  margin: 0;
+  font: 600 11px var(--ed-font);
+}
+.editor-root .picture-cut-timeline > header > .cut-stats {
+  flex: none;
+  margin-right: auto;
+  font: 400 11px var(--ed-mono);
+}
+.editor-root .picture-cut-timeline > header > .cut-zoom {
+  flex: none;
+  margin: 0;
+  font: 400 11px var(--ed-mono);
+}
+.editor-root .picture-cut-timeline > header > button {
+  flex: none;
+}
+.editor-root .trim-row input::-webkit-inner-spin-button,
+.editor-root .clip-trim-row input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.editor-root .trim-row > label,
+.editor-root .clip-trim-row > label {
+  display: grid;
+  grid-template-columns: 28px minmax(94px, 1fr);
+  column-gap: 6px;
+}
+.editor-root .trim-row label > input {
+  margin: 0;
+}
+.editor-root .trim-frame-caption {
+  position: static;
+  grid-column: 2;
+  font: 400 12px var(--ed-mono);
+}
+@media (max-width: 1439px) {
+  .editor-root .picture-cut-timeline > header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto auto auto;
+    height: 44px;
+    min-height: 44px;
+    column-gap: 4px;
+  }
+  .editor-root .picture-cut-timeline > header > .cut-heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .editor-root .picture-cut-timeline > header > .cut-name {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  .editor-root .picture-cut-timeline > header > .cut-stats {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .editor-root .picture-cut-timeline > header > button,
+  .editor-root .picture-cut-timeline > header > time,
+  .editor-root .picture-cut-timeline > header > .cut-zoom {
+    grid-row: 2;
+  }
+}

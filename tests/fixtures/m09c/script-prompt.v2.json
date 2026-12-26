@@ -1,0 +1,107 @@
+{
+  "schema_version": "echoo-script-v2",
+  "content": {
+    "title": "Buổi sáng của Tiểu Hoa",
+    "summary": "Tiểu Hoa gặp Minh ở quán cà phê rồi ra biển.",
+    "media_type": "video",
+    "default_aspect_ratio": "9:16",
+    "target_duration_sec": 35
+  },
+  "scenes": [
+    {
+      "order": 1,
+      "title": "Quán cà phê",
+      "narrative": "Tiểu Hoa gặp Minh ở quán cà phê quen.",
+      "character_hints": ["Tiểu Hoa", "Minh"],
+      "reference_requirements": [
+        { "type": "style", "label": "Tông màu ấm", "description": "Ánh sáng vàng buổi sáng." }
+      ],
+      "audio_notes": "Tiếng quán cà phê.",
+      "director": { "location": "Quán cà phê" },
+      "shots": [
+        {
+          "order": 1,
+          "duration_sec": 8,
+          "visual_description": "Tiểu Hoa ngồi bên cửa sổ, cầm ly cà phê.",
+          "camera": "Medium shot, máy đứng yên.",
+          "dialogue": "Tiểu Hoa: Chào buổi sáng.",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Cô gái trẻ ngồi bên cửa sổ quán cà phê, tay cầm ly.",
+          "generation_notes": "Ánh sáng buổi sáng dịu.",
+          "director": {
+            "characters": ["Tiểu Hoa"],
+            "wardrobe": ["Áo dài trắng"],
+            "props": ["Ly cà phê"],
+            "continuity": ["Ly cà phê ở tay phải"],
+            "subject": "Tiểu Hoa",
+            "action": "nâng ly cà phê lên",
+            "blocking": "Tiểu Hoa ngồi bên trái khung hình"
+          }
+        },
+        {
+          "order": 2,
+          "duration_sec": 6,
+          "visual_description": "Minh bước vào và ngồi đối diện Tiểu Hoa.",
+          "camera": "close up then wide shot",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "",
+          "generation_notes": "",
+          "director": {
+            "characters": ["Tiểu Hoa", "Minh"],
+            "wardrobe": ["Áo dài trắng"]
+          }
+        },
+        {
+          "order": 3,
+          "duration_sec": 4,
+          "visual_description": "Cận cảnh ly cà phê trên bàn gỗ.",
+          "camera": "Insert, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "Một ngày mới bắt đầu.",
+          "on_screen_text": "Cà phê sáng",
+          "storyboard_prompt": "Ly cà phê trên bàn gỗ.",
+          "generation_notes": "",
+          "director": { "props": ["Ly cà phê"], "intent_flags": ["silent_visual_only"] }
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Bờ biển",
+      "narrative": "Tiểu Hoa đi dạo trên bờ biển lúc hoàng hôn.",
+      "character_hints": ["Tiểu Hoa"],
+      "reference_requirements": [],
+      "audio_notes": "Tiếng sóng.",
+      "director": { "location": "Bờ biển" },
+      "shots": [
+        {
+          "order": 1,
+          "duration_sec": 12,
+          "visual_description": "Sóng vỗ vào bờ cát.",
+          "camera": "Wide shot, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Sóng vỗ vào bờ cát.",
+          "generation_notes": "",
+          "director": {}
+        },
+        {
+          "order": 2,
+          "duration_sec": 10,
+          "visual_description": "Tiểu Hoa khoác áo đỏ đi dọc bờ biển lúc hoàng hôn.",
+          "camera": "Wide shot, tracking.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Cô gái áo đỏ đi dọc bờ biển lúc hoàng hôn.",
+          "generation_notes": "Gió nhẹ thổi tóc.",
+          "director": { "characters": ["Tiểu Hoa"], "wardrobe": ["Áo khoác đỏ"] }
+        }
+      ]
+    }
+  ]
+}

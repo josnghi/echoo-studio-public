@@ -1,0 +1,44 @@
+{
+  "contractVersion": 1,
+  "jobId": "job_<1>",
+  "projectId": "project_<1>",
+  "scriptId": "koc_script_<1>",
+  "sceneCount": 2,
+  "target": {
+    "contentId": "studio_content_<1>",
+    "sceneOrder": 1,
+    "kind": "content_result"
+  },
+  "snapshotDigest": "<baseline formula>",
+  "eligible": true,
+  "degrade": null,
+  "providerRefusal": null,
+  "display": {
+    "prompt": "Lần đầu",
+    "settings": {
+      "mediaType": "image",
+      "model": "Nano Banana 2",
+      "aspectRatio": "9:16",
+      "batchCount": 1
+    },
+    "references": [],
+    "authorizedCreditBudget": 40
+  },
+  "intent": {
+    "prompt": "Lần đầu",
+    "settings": {
+      "mediaType": "image",
+      "model": "Nano Banana 2",
+      "aspectRatio": "9:16",
+      "batchCount": 1
+    },
+    "references": [],
+    "outputDelivery": "provider_original",
+    "authorizedCreditBudget": 40
+  },
+  "release": {
+    "required": true,
+    "permitted": true,
+    "refusalCode": null
+  }
+}

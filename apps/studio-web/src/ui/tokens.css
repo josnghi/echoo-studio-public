@@ -1,0 +1,174 @@
+:root {
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-radius: 6px;
+  --ui-sm: 28px;
+  --ui-md: 32px;
+  --ui-lg: 40px;
+  --ui-danger: #ed6b73;
+  --ui-success: #42c4a9;
+  --ui-warning: #e7b85b;
+  --ui-focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+  --take-0: #42c4a9;
+  --take-1: #e7b85b;
+  --take-2: #a995ed;
+  --take-3: #68abe8;
+  --take-4: #e18eb2;
+  --take-5: #c8b987;
+  --take-alpha-low: 15%;
+  --take-alpha-mid: 40%;
+  --take-alpha-high: 75%;
+}
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--ui-radius);
+  min-height: var(--ui-md);
+  padding: 4px 10px;
+  background: var(--paper-2);
+  color: inherit;
+  cursor: pointer;
+}
+.ui-button[data-size='sm'] {
+  min-height: var(--ui-sm);
+}
+.ui-button[data-size='lg'] {
+  min-height: var(--ui-lg);
+}
+.ui-button[data-variant='primary'] {
+  background: var(--accent);
+  color: #082a25;
+}
+.ui-button[data-variant='danger'] {
+  color: var(--ui-danger);
+  border-color: var(--ui-danger);
+}
+.ui-button[data-variant='ghost'] {
+  background: transparent;
+  border-color: transparent;
+}
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ui-button:focus-visible,
+.ui-menu [role='menuitem']:focus {
+  outline: none;
+  box-shadow: var(--ui-focus);
+}
+.ui-control {
+  display: inline-flex;
+  min-width: 0;
+}
+.ui-tooltip,
+.ui-menu,
+.ui-popover,
+.ui-dialog,
+.ui-toast {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--ui-radius);
+  box-shadow: 0 4px 20px #0005;
+  padding: var(--ui-space-2);
+  z-index: 100;
+}
+.ui-tooltip {
+  max-width: 320px;
+  font-size: 12px;
+}
+.ui-menu [role='menuitem'] {
+  display: flex;
+  min-height: 32px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.ui-menu [data-highlighted] {
+  background: var(--paper-2);
+}
+.ui-menu [data-disabled] {
+  opacity: 0.5;
+}
+.ui-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #0007;
+}
+.ui-dialog {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(580px, 90vw);
+  max-height: 85vh;
+  overflow: auto;
+}
+.segment-save-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.segment-save-dialog {
+  font-size: 13px;
+}
+.segment-save-dialog h2 {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.segment-save-dialog p {
+  margin: 0 0 12px;
+}
+.editor-sequence video[hidden] {
+  display: none;
+}
+.ui-toast-region {
+  position: absolute;
+  bottom: 0;
+  right: 8px;
+  z-index: 45;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: min(700px, 90%);
+}
+.ui-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.ui-toast-region,
+.workspace-panels .editor-notice {
+  bottom: 2px;
+}
+.workspace-panels .editor-notice {
+  left: auto;
+  right: 8px;
+  max-height: 148px;
+  overflow: auto;
+  z-index: 44;
+}
+.take-rail-stack {
+  position: relative;
+  min-width: 0;
+}
+.take-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.take-controls > * {
+  pointer-events: auto;
+}
+.workspace-panels .take-rail-stack .take-rail {
+  width: 100%;
+}

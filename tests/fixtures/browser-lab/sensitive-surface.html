@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — sensitive surface</title>
+<!--
+  Malicious/untrusted accessible names and attributes. None matches the promoted locator, and none
+  of these literal values may survive in persisted evidence.
+-->
+<main id="raw-session-container" class="private-project" data-token="ancestor-token-value">
+  <input id="private-email" aria-label="owner@example.com" type="text" />
+  <button aria-label="token=sk_live_1234567890abcdefghijkl" type="button">Token control</button>
+  <a
+    href="https://provider.invalid/projects/project_873459817234?account=99182734"
+    aria-label="https://provider.invalid/projects/project_873459817234?account=99182734"
+    >Private link</a
+  >
+  <button
+    aria-label="This deliberately long accessible name contains ordinary free-form page prose that must never be preserved merely because it is attached to an interactive control and exceeds the deterministic evidence field limit by a wide margin."
+    type="button"
+  >
+    Long control
+  </button>
+</main>

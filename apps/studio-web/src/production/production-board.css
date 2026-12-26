@@ -1,0 +1,139 @@
+.production-workspace {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.production-workspace-header,
+.production-actions,
+.production-credit,
+.production-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.production-take-preview > .preview-tile {
+  display: block;
+  width: 4rem;
+  height: 3rem;
+  overflow: hidden;
+}
+
+.production-workspace-header {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.production-workspace h2,
+.production-workspace h3,
+.production-workspace p,
+.production-credit {
+  margin: 0;
+}
+
+.production-workspace p + small,
+.production-workspace td small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.production-panel {
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--paper-2);
+}
+
+.production-panel h3 {
+  margin-bottom: 0.5rem;
+}
+
+.production-overview {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(16rem, 2fr);
+  gap: 1rem;
+}
+
+.production-stage-rail {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.production-stage-rail li {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 2px solid var(--rule);
+  color: var(--muted);
+}
+
+.production-stage-rail li[data-state='active'] {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.production-stage-rail li[data-state='done'] {
+  border-color: var(--done);
+  color: var(--ink);
+}
+
+.production-credit {
+  gap: 0.75rem 1.5rem;
+}
+
+.production-credit dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.production-credit dd {
+  margin: 0;
+  font-family: var(--mono);
+}
+
+.production-grid {
+  overflow-x: auto;
+}
+
+.production-grid table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.production-grid caption {
+  margin-bottom: 0.8rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+.production-grid th,
+.production-grid td {
+  padding: 0.55rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.production-decision {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.production-create label,
+.production-decision label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (max-width: 760px) {
+  .production-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "streams": [
+    {
+      "kind": "video",
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "pixelFormat": "yuv420p",
+      "fps": "30/1",
+      "frames": "60",
+      "sampleRate": null,
+      "channels": null,
+      "startTime": 0,
+      "durationSamples": null
+    }
+  ],
+  "decodedSamples": 0,
+  "firstAudioTime": null
+}

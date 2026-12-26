@@ -1,0 +1,2864 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-15",
+  "baseline": "e8112882a585b343188890266391a11a4079bc6a",
+  "scope": "Phase A only; no Flow/UI/production code changes",
+  "a1Verdict": "BLOCKED",
+  "a1Reason": "Pixels verified, pairing and broad descriptions correct; unsupported defect descriptions persist after the one retry, failing the strict no-invention criterion.",
+  "frames": [
+    {
+      "name": "f1.png",
+      "clip": "scene01-video_044-candidate01.mp4",
+      "t": 0.5
+    },
+    {
+      "name": "f2.png",
+      "clip": "scene02-video_015-candidate01.mp4",
+      "t": 2
+    },
+    {
+      "name": "f3.png",
+      "clip": "scene01-video_044-candidate01.mp4",
+      "t": 3.5
+    },
+    {
+      "name": "f4.png",
+      "clip": "scene04-video_008-candidate01.mp4",
+      "t": 2
+    }
+  ],
+  "sourceDigests": [
+    {
+      "file": "scene01-video_044-candidate01.mp4",
+      "sha256": "0888574c781a88c1462e2f9c472a8ade742c9327db032bc6917dea470a5f3451",
+      "copyMatches": true
+    },
+    {
+      "file": "scene02-video_015-candidate01.mp4",
+      "sha256": "83a74c2b3a2ead35d7522876c69388e275d6e21500aa1e2d3debbe93fbe0dcdc",
+      "copyMatches": true
+    },
+    {
+      "file": "scene04-video_008-candidate01.mp4",
+      "sha256": "177861d634e8b7491d9c5955c978d6689197adc0167f9e9b717538545afbad5e",
+      "copyMatches": true
+    }
+  ],
+  "grading": {
+    "frames": [
+      {
+        "file": "f1.png",
+        "claims": [
+          ["subject", "Woman, long straight dark hair", "correct"],
+          ["wardrobe", "Floral mini dress, blue underlayer, necklace, bracelet", "correct"],
+          ["action", "Barefoot toward camera, sandals in right hand; looks screen-left", "correct"],
+          ["background", "Surf/boulders left; hill/statue/cart and two people right", "correct"],
+          ["colours", "Blue/teal, beige, white, brown", "correct"],
+          ["position", "Centre, full body", "correct"]
+        ]
+      },
+      {
+        "file": "f2.png",
+        "claims": [
+          ["subject", "Woman, dark hair", "correct"],
+          [
+            "wardrobe",
+            "Straw hat/blue band, blue shirt, white top, shorts, crossbody bag",
+            "correct"
+          ],
+          ["action", "Smile and turn toward camera", "correct"],
+          [
+            "action",
+            "Walking away and exact shoulder of turn",
+            "wrong",
+            "Direction cannot be established from this single frame; overconfident inference"
+          ],
+          [
+            "background",
+            "Palm-lined stone promenade, grass left, rocks/sea right, distant buildings",
+            "correct"
+          ],
+          ["colours", "Grey/beige, teal, green, light blue, cream", "correct"],
+          ["position", "Left of centre, wide landscape", "correct"]
+        ]
+      },
+      {
+        "file": "f3.png",
+        "claims": [
+          ["subject", "Woman, long dark hair", "correct"],
+          ["wardrobe", "Same floral dress, blue underlayer, necklace and bracelet", "correct"],
+          ["action", "Open-mouth laugh toward camera, sandals right hand, barefoot", "correct"],
+          ["background", "Same boulders/hill/cart, footprints on wet sand", "correct"],
+          ["colours", "Blue/teal, beige, white, brown", "correct"],
+          ["position", "Centre, full body, closer than f1", "correct"]
+        ]
+      },
+      {
+        "file": "f4.png",
+        "claims": [
+          ["subject", "Woman, long wavy dark hair seen from behind", "correct"],
+          ["wardrobe", "Cream gathered sleeveless dress", "correct"],
+          ["action", "Back to camera at shoreline, head slightly screen-left", "correct"],
+          ["background", "Open sea, flat horizon, warm sky, no buildings/people", "correct"],
+          ["colours", "Cream, golden peach, muted sea grey-blue, brown", "correct"],
+          ["position", "Centre, tighter three-quarter back view", "correct"]
+        ]
+      }
+    ],
+    "pairing": {
+      "grade": "correct",
+      "files": ["f1.png", "f3.png"],
+      "differences": "closed-mouth side gaze versus frontal open laugh, forward step, foam recedes, framing closer"
+    },
+    "defects": [
+      {
+        "files": ["f1.png", "f3.png"],
+        "claim": "Cart sign unreadable",
+        "grade": "correct",
+        "note": "Observed low legibility; does not prove generated/warped pseudo-text."
+      },
+      {
+        "files": ["f1.png", "f3.png"],
+        "claim": "Pseudo-text is a generation defect",
+        "grade": "wrong",
+        "note": "No readable source lettering to establish warping; unsupported classification."
+      },
+      {
+        "files": ["f1.png", "f3.png"],
+        "claim": "Hill statue asymmetric/single arm is a defect",
+        "grade": "wrong",
+        "note": "Tiny angled distant silhouette is insufficient evidence of anatomy error."
+      },
+      {
+        "files": ["f1.png"],
+        "claim": "Indistinct finger/strap separation",
+        "grade": "correct",
+        "note": "Visible soft overlap, not established malformed hand."
+      },
+      {
+        "files": ["f2.png"],
+        "claim": "Swinging hand blurred and fingers indistinct",
+        "grade": "correct",
+        "note": "Visible motion blur; not proof of fused anatomy."
+      },
+      {
+        "files": ["f2.png"],
+        "claim": "Bag-side fingers soft and monument low detail",
+        "grade": "correct",
+        "note": "Visible lack of detail; not proof of malformed anatomy/monument."
+      },
+      {
+        "files": ["f3.png"],
+        "claim": "Toe region blended/indistinct",
+        "grade": "generic",
+        "note": "No unequivocal anatomical defect can be established at this view."
+      },
+      {
+        "files": ["f4.png"],
+        "claim": "Missing left strap is a defect",
+        "grade": "wrong",
+        "note": "Hair/angle/garment design occlusion prevents a missing-strap conclusion."
+      },
+      {
+        "files": ["f4.png"],
+        "claim": "Curled hand has indistinct fingers/wrist crease",
+        "grade": "generic",
+        "note": "Natural hand pose/low detail; no established defect."
+      }
+    ],
+    "sampling": "No unequivocal hand/anatomy/text defect established in the sampled frames; f4 uses the allowed strong-feature fallback (back view at warm sunset)."
+  },
+  "sheetGrading": {
+    "result": "Broad content survives; fine anatomy/text does not. Prefer individual frames for defect judgments.",
+    "tiles": [
+      {
+        "tile": 2,
+        "timecode": "00:01.500",
+        "claims": [
+          [
+            "subject/clothing/action",
+            "Floral dress, blue underlayer, sandals, barefoot stride, looking screen-left",
+            "correct"
+          ],
+          ["background/colours", "Beach, boulders, hill/statue/cart; blue/beige/white", "correct"],
+          ["position", "Centred full body", "correct"],
+          [
+            "position",
+            "Head 12% from top",
+            "wrong",
+            "Actual top of head is roughly a quarter down the image tile"
+          ],
+          [
+            "defect",
+            "Sandals/fingers fused; skirt flap unnatural; footprint pattern defective",
+            "wrong",
+            "Ordinary overlap/folds/low resolution do not establish defects"
+          ],
+          [
+            "defect",
+            "Distant cart and people lack detail",
+            "generic",
+            "Expected tile-size limit, not a generation-defect finding"
+          ]
+        ]
+      },
+      {
+        "tile": 5,
+        "timecode": "00:04.500",
+        "claims": [
+          [
+            "subject/clothing/action",
+            "Same dress; frontal open laugh; feet side by side",
+            "correct"
+          ],
+          ["background/colours", "Same beach/boulders/cart and palette", "correct"],
+          ["position", "Centred full body", "correct"],
+          [
+            "position",
+            "Lower/closer than tile 2",
+            "wrong",
+            "Top of head is higher within the tile; described relative geometry is unreliable"
+          ],
+          [
+            "defect",
+            "Fused sandals, melted toes and laugh/eye shape defective",
+            "wrong",
+            "Unsupported at tile resolution; natural pose/expression do not establish anatomical faults"
+          ],
+          ["defect", "Cart/bystander low detail", "generic", "Not evidence of a generated artifact"]
+        ]
+      },
+      {
+        "tile": 7,
+        "timecode": "00:06.500",
+        "claims": [
+          [
+            "subject/clothing/action",
+            "Cream cardigan, white top, woven tote; closed smile",
+            "correct"
+          ],
+          [
+            "background/colours",
+            "Boats/mountains replace rocks/cart; cream and grey-green",
+            "correct"
+          ],
+          ["position", "Centred three-quarter crop", "correct"],
+          [
+            "defect",
+            "Fingers cropped by frame; necklace faint",
+            "correct",
+            "Visible crop/low contrast, not established anatomy faults"
+          ],
+          [
+            "defect",
+            "Knit asymmetry/strap blending/boat detail is defective",
+            "wrong",
+            "No defect established at this resolution"
+          ],
+          [
+            "cross-sheet change",
+            "Outfit/background/framing change between tiles 5 and 6–8",
+            "correct",
+            "Actual cut in the existing take; no story continuity requirement supplied"
+          ]
+        ]
+      }
+    ]
+  },
+  "a2": {
+    "python": "3.13.4",
+    "numpy": "2.5.1",
+    "fixes": [],
+    "steps": [
+      {
+        "step": "inventory",
+        "seconds": 6.02,
+        "exitCode": 0,
+        "stdout": "clip1.mp4: 10.01s usable 0.00-10.01 cuts=0 motion=0.0303\nclip2.mp4: 10.01s usable 0.00-10.01 cuts=0 motion=0.0291\nclip3.mp4: 10.01s usable 0.00-10.01 cuts=2 motion=0.0287\n",
+        "stderr": ""
+      },
+      {
+        "step": "plan",
+        "seconds": 0.352,
+        "exitCode": 0,
+        "stdout": "planned 5 segments, 13.00s -> D:\\Temp\\echoo-m08-aiqc-phase-a-20261115\\edl.json\n",
+        "stderr": ""
+      },
+      {
+        "step": "render",
+        "seconds": 9.161,
+        "exitCode": 0,
+        "stdout": "rendered D:\\Temp\\echoo-m08-aiqc-phase-a-20261115\\rough-cut.mp4 720x1280 12.00s 5 segments\n",
+        "stderr": ""
+      },
+      {
+        "step": "qc",
+        "seconds": 3.338,
+        "exitCode": 0,
+        "stdout": "{\"duration\": 12.0, \"integrated_lufs\": -14.5, \"true_peak_dbfs\": -1.0, \"warnings\": []}\n",
+        "stderr": ""
+      }
+    ],
+    "qc": {
+      "master": "D:\\Temp\\echoo-m08-aiqc-phase-a-20261115\\rough-cut.mp4",
+      "duration": 12,
+      "width": 720,
+      "height": 1280,
+      "fps": 24,
+      "has_audio": true,
+      "cut_times": [2.875, 5.625, 8.375, 9.125],
+      "black": [],
+      "freeze": [],
+      "integrated_lufs": -14.5,
+      "true_peak_dbfs": -1,
+      "warnings": []
+    },
+    "visual": "Vietnamese caption opened and legible. Requested crossfades show double exposures in boundary pairs; the inspected 10 s post-transition frame is clean. This smoke does not establish editorial/aesthetic quality.",
+    "scriptSha256": "d5288601c44f2476a5e3fb3f641331c3ef1ee63a6955803e7181490e038fc11a",
+    "verdict": "Windows-ready (real-clip command smoke PASS).",
+    "sourceClipsUnchanged": true
+  },
+  "notes": [
+    "Initial sandbox run: network/auth failure, not a vision result.",
+    "First unsandboxed run omitted JSON schema and returned fenced JSON; correctly rejected by runner.",
+    "The one retry used @context paths plus JSON schema and completed. The necessity of @ syntax is not isolated.",
+    "Local agy --help has no dedicated image flag; local help was inspected, no credential/profile files read.",
+    "No unequivocal defect established in sampled frames: f4 uses permitted strong-feature fallback.",
+    "totalMs includes preflight and post-result exit/cleanup/hash/validation.",
+    "Two M09C runs use the same saved Phim shot/package from assist_a50a66ac29044e88b6fefbb5f7425cb3, with only ledger context inclusion changed."
+  ],
+  "calls": [
+    {
+      "mode": "frames-sandbox",
+      "timings": {
+        "contextStagingMs": 3,
+        "agyStartToFirstEventMs": null,
+        "firstEventToResultMs": null,
+        "totalMs": 20245,
+        "preStagingMs": 2371,
+        "postResultMs": null
+      },
+      "events": [],
+      "supplier": {
+        "requestId": "m08_phase_a_frames",
+        "supplierId": "agy",
+        "contextFiles": [
+          {
+            "file": "f1.png",
+            "sha256": "eee193a4e706c0dba8596bfb76ea2b82791342e939230d347318789718c769b7",
+            "bytes": 1852416
+          },
+          {
+            "file": "f2.png",
+            "sha256": "01f7fd89ea12fc5af91c3489594b5c4f50152af096689e448dc8e33741beff00",
+            "bytes": 946335
+          },
+          {
+            "file": "f3.png",
+            "sha256": "7636da787f56356f8284a065ad5ef9d447f3d685294ca47974343483d7fed123",
+            "bytes": 1797098
+          },
+          {
+            "file": "f4.png",
+            "sha256": "9fdb1cf67031ba19cd1f38519dcc1c4efcf09cd73e70b5a17e96781be34213b9",
+            "bytes": 1249486
+          }
+        ],
+        "exitCode": null,
+        "startedAt": "2026-11-15T06:33:21.198Z",
+        "durationMs": 17933,
+        "status": "failed",
+        "error": "supplier_auth_required",
+        "diagnostics": [
+          "auth_required_fail_fast",
+          "stderr: …] Starting OAuth authentication flow\nI1115 13:33:22.232373       1 browser.go:56] consumerOAuth: starting OAuth flow\nAuthentication required. Please visit the URL to log in:\n  <url>\n\nWaiting for authentication (timeout 60s)...\nOr, paste the authorization code here and press Enter:\nE1115 13:33:26.686282      38 g3syslog.go:23] [Post \"<url>\": dial tcp: lookup play.googleapis.com: no such host]\nE1115 13:33:26.686881      35 client.go:97] Post \"<url>\": dial tcp: lookup play.googleapis.com: no such host",
+          "run_directory_cleanup_failed"
+        ],
+        "eventCount": 3,
+        "droppedEvents": 0
+      },
+      "outcome": null
+    },
+    {
+      "mode": "frames",
+      "timings": {
+        "contextStagingMs": 1,
+        "agyStartToFirstEventMs": 3055,
+        "firstEventToResultMs": 146017,
+        "totalMs": 157186,
+        "preStagingMs": 1897,
+        "postResultMs": 6216
+      },
+      "events": [
+        {
+          "ms": 4952.6122,
+          "event": "init"
+        },
+        {
+          "ms": 7454.2999,
+          "event": "step_update"
+        },
+        {
+          "ms": 16638.0217,
+          "event": "step_update"
+        },
+        {
+          "ms": 16639.1404,
+          "event": "step_update"
+        },
+        {
+          "ms": 17070.3645,
+          "event": "step_update"
+        },
+        {
+          "ms": 17070.6333,
+          "event": "step_update"
+        },
+        {
+          "ms": 17146.9454,
+          "event": "step_update"
+        },
+        {
+          "ms": 17147.3647,
+          "event": "step_update"
+        },
+        {
+          "ms": 17587.5252,
+          "event": "step_update"
+        },
+        {
+          "ms": 17588.5382,
+          "event": "step_update"
+        },
+        {
+          "ms": 17973.868599999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 126598.92880000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 126624.9206,
+          "event": "step_update"
+        },
+        {
+          "ms": 126831.92510000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 126857.3052,
+          "event": "step_update"
+        },
+        {
+          "ms": 126883.2504,
+          "event": "step_update"
+        },
+        {
+          "ms": 127087.7289,
+          "event": "step_update"
+        },
+        {
+          "ms": 127114.3017,
+          "event": "step_update"
+        },
+        {
+          "ms": 127140.2861,
+          "event": "step_update"
+        },
+        {
+          "ms": 127165.577,
+          "event": "step_update"
+        },
+        {
+          "ms": 127342.9836,
+          "event": "step_update"
+        },
+        {
+          "ms": 127368.84700000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 127400.3935,
+          "event": "step_update"
+        },
+        {
+          "ms": 127426.16810000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 127451.4744,
+          "event": "step_update"
+        },
+        {
+          "ms": 127683.2455,
+          "event": "step_update"
+        },
+        {
+          "ms": 127708.7299,
+          "event": "step_update"
+        },
+        {
+          "ms": 127734.8365,
+          "event": "step_update"
+        },
+        {
+          "ms": 127760.383,
+          "event": "step_update"
+        },
+        {
+          "ms": 127787.1421,
+          "event": "step_update"
+        },
+        {
+          "ms": 127814.0723,
+          "event": "step_update"
+        },
+        {
+          "ms": 128017.3652,
+          "event": "step_update"
+        },
+        {
+          "ms": 128042.8734,
+          "event": "step_update"
+        },
+        {
+          "ms": 128068.3502,
+          "event": "step_update"
+        },
+        {
+          "ms": 128093.9578,
+          "event": "step_update"
+        },
+        {
+          "ms": 128120.0226,
+          "event": "step_update"
+        },
+        {
+          "ms": 128146.6332,
+          "event": "step_update"
+        },
+        {
+          "ms": 128401.9575,
+          "event": "step_update"
+        },
+        {
+          "ms": 128432.2348,
+          "event": "step_update"
+        },
+        {
+          "ms": 128458.8036,
+          "event": "step_update"
+        },
+        {
+          "ms": 128485.3713,
+          "event": "step_update"
+        },
+        {
+          "ms": 128794.0013,
+          "event": "step_update"
+        },
+        {
+          "ms": 128819.596,
+          "event": "step_update"
+        },
+        {
+          "ms": 128845.761,
+          "event": "step_update"
+        },
+        {
+          "ms": 128871.0303,
+          "event": "step_update"
+        },
+        {
+          "ms": 128896.5231,
+          "event": "step_update"
+        },
+        {
+          "ms": 129002.01490000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 129028.1092,
+          "event": "step_update"
+        },
+        {
+          "ms": 129053.1959,
+          "event": "step_update"
+        },
+        {
+          "ms": 129078.8497,
+          "event": "step_update"
+        },
+        {
+          "ms": 129103.9987,
+          "event": "step_update"
+        },
+        {
+          "ms": 129257.022,
+          "event": "step_update"
+        },
+        {
+          "ms": 129283.9647,
+          "event": "step_update"
+        },
+        {
+          "ms": 129316.2772,
+          "event": "step_update"
+        },
+        {
+          "ms": 129342.96100000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 129368.3254,
+          "event": "step_update"
+        },
+        {
+          "ms": 129393.4967,
+          "event": "step_update"
+        },
+        {
+          "ms": 129547.5268,
+          "event": "step_update"
+        },
+        {
+          "ms": 129572.6974,
+          "event": "step_update"
+        },
+        {
+          "ms": 129598.08260000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 129623.5058,
+          "event": "step_update"
+        },
+        {
+          "ms": 129724.3259,
+          "event": "step_update"
+        },
+        {
+          "ms": 129750.43800000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 129775.96620000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 129801.4145,
+          "event": "step_update"
+        },
+        {
+          "ms": 130141.1538,
+          "event": "step_update"
+        },
+        {
+          "ms": 130166.38160000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 130191.71450000002,
+          "event": "step_update"
+        },
+        {
+          "ms": 130419.76340000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 130445.5002,
+          "event": "step_update"
+        },
+        {
+          "ms": 130470.8877,
+          "event": "step_update"
+        },
+        {
+          "ms": 130496.94309999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 130701.29669999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 130726.50970000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 130752.1222,
+          "event": "step_update"
+        },
+        {
+          "ms": 130958.078,
+          "event": "step_update"
+        },
+        {
+          "ms": 130983.43519999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 131008.7161,
+          "event": "step_update"
+        },
+        {
+          "ms": 131034.46399999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 131060.34550000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 131086.1059,
+          "event": "step_update"
+        },
+        {
+          "ms": 131115.8468,
+          "event": "step_update"
+        },
+        {
+          "ms": 131372.6861,
+          "event": "step_update"
+        },
+        {
+          "ms": 131398.25619999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 131423.66189999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 131575.971,
+          "event": "step_update"
+        },
+        {
+          "ms": 131601.4244,
+          "event": "step_update"
+        },
+        {
+          "ms": 131627.1389,
+          "event": "step_update"
+        },
+        {
+          "ms": 131652.9668,
+          "event": "step_update"
+        },
+        {
+          "ms": 131782.4026,
+          "event": "step_update"
+        },
+        {
+          "ms": 131808.08099999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 131837.3172,
+          "event": "step_update"
+        },
+        {
+          "ms": 132066.9055,
+          "event": "step_update"
+        },
+        {
+          "ms": 132092.2696,
+          "event": "step_update"
+        },
+        {
+          "ms": 132117.96089999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132143.27949999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132270.2273,
+          "event": "step_update"
+        },
+        {
+          "ms": 132296.466,
+          "event": "step_update"
+        },
+        {
+          "ms": 132321.9452,
+          "event": "step_update"
+        },
+        {
+          "ms": 132347.33109999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132551.09139999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132576.3282,
+          "event": "step_update"
+        },
+        {
+          "ms": 132601.7762,
+          "event": "step_update"
+        },
+        {
+          "ms": 132627.14969999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132652.7032,
+          "event": "step_update"
+        },
+        {
+          "ms": 132831.99519999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132857.2273,
+          "event": "step_update"
+        },
+        {
+          "ms": 132882.57069999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132907.91799999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 132933.2799,
+          "event": "step_update"
+        },
+        {
+          "ms": 132958.75569999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133085.91629999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133111.77039999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133137.00999999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133162.99409999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133188.8242,
+          "event": "step_update"
+        },
+        {
+          "ms": 133214.95309999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133418.3547,
+          "event": "step_update"
+        },
+        {
+          "ms": 133443.626,
+          "event": "step_update"
+        },
+        {
+          "ms": 133469.01309999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133494.4882,
+          "event": "step_update"
+        },
+        {
+          "ms": 133519.5991,
+          "event": "step_update"
+        },
+        {
+          "ms": 133699.5336,
+          "event": "step_update"
+        },
+        {
+          "ms": 133724.7267,
+          "event": "step_update"
+        },
+        {
+          "ms": 133750.4682,
+          "event": "step_update"
+        },
+        {
+          "ms": 133775.8075,
+          "event": "step_update"
+        },
+        {
+          "ms": 133801.22989999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 133826.527,
+          "event": "step_update"
+        },
+        {
+          "ms": 134029.5747,
+          "event": "step_update"
+        },
+        {
+          "ms": 134054.68,
+          "event": "step_update"
+        },
+        {
+          "ms": 134082.769,
+          "event": "step_update"
+        },
+        {
+          "ms": 134108.0245,
+          "event": "step_update"
+        },
+        {
+          "ms": 134133.58479999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 134159.1015,
+          "event": "step_update"
+        },
+        {
+          "ms": 134184.5856,
+          "event": "step_update"
+        },
+        {
+          "ms": 134210.1603,
+          "event": "step_update"
+        },
+        {
+          "ms": 134262.3217,
+          "event": "step_update"
+        },
+        {
+          "ms": 134287.7449,
+          "event": "step_update"
+        },
+        {
+          "ms": 134313.0053,
+          "event": "step_update"
+        },
+        {
+          "ms": 134338.7941,
+          "event": "step_update"
+        },
+        {
+          "ms": 134592.917,
+          "event": "step_update"
+        },
+        {
+          "ms": 134618.6354,
+          "event": "step_update"
+        },
+        {
+          "ms": 134644.3683,
+          "event": "step_update"
+        },
+        {
+          "ms": 134669.49169999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 134847.73129999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 134872.88509999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 134898.96149999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 134924.75619999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 135204.61539999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 135230.2224,
+          "event": "step_update"
+        },
+        {
+          "ms": 135255.6168,
+          "event": "step_update"
+        },
+        {
+          "ms": 135280.9777,
+          "event": "step_update"
+        },
+        {
+          "ms": 135407.7804,
+          "event": "step_update"
+        },
+        {
+          "ms": 135433.3251,
+          "event": "step_update"
+        },
+        {
+          "ms": 135458.86539999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 135484.4796,
+          "event": "step_update"
+        },
+        {
+          "ms": 135612.3914,
+          "event": "step_update"
+        },
+        {
+          "ms": 135637.8125,
+          "event": "step_update"
+        },
+        {
+          "ms": 135663.1898,
+          "event": "step_update"
+        },
+        {
+          "ms": 135967.15769999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 135992.4385,
+          "event": "step_update"
+        },
+        {
+          "ms": 136018.0212,
+          "event": "step_update"
+        },
+        {
+          "ms": 136048.38079999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136074.20059999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136099.39789999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136124.7757,
+          "event": "step_update"
+        },
+        {
+          "ms": 136175.55909999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136201.54859999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136226.8294,
+          "event": "step_update"
+        },
+        {
+          "ms": 136252.4115,
+          "event": "step_update"
+        },
+        {
+          "ms": 136430.42539999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136659.7835,
+          "event": "step_update"
+        },
+        {
+          "ms": 136685.436,
+          "event": "step_update"
+        },
+        {
+          "ms": 136712.41019999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136737.9262,
+          "event": "step_update"
+        },
+        {
+          "ms": 136763.403,
+          "event": "step_update"
+        },
+        {
+          "ms": 136788.81399999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136865.80359999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 136890.8107,
+          "event": "step_update"
+        },
+        {
+          "ms": 137119.7203,
+          "event": "step_update"
+        },
+        {
+          "ms": 137145.3644,
+          "event": "step_update"
+        },
+        {
+          "ms": 137170.76979999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 137196.5662,
+          "event": "step_update"
+        },
+        {
+          "ms": 137222.33349999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 137248.4269,
+          "event": "step_update"
+        },
+        {
+          "ms": 137401.4222,
+          "event": "step_update"
+        },
+        {
+          "ms": 137426.88429999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 137452.2057,
+          "event": "step_update"
+        },
+        {
+          "ms": 137478.0159,
+          "event": "step_update"
+        },
+        {
+          "ms": 137503.3657,
+          "event": "step_update"
+        },
+        {
+          "ms": 137529.03569999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 137682.38059999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 137707.9195,
+          "event": "step_update"
+        },
+        {
+          "ms": 137733.88079999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 137759.2016,
+          "event": "step_update"
+        },
+        {
+          "ms": 137785.012,
+          "event": "step_update"
+        },
+        {
+          "ms": 137810.3914,
+          "event": "step_update"
+        },
+        {
+          "ms": 137938.1132,
+          "event": "step_update"
+        },
+        {
+          "ms": 137963.67419999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 137988.6837,
+          "event": "step_update"
+        },
+        {
+          "ms": 138014.4124,
+          "event": "step_update"
+        },
+        {
+          "ms": 138039.70359999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 138065.10689999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 138295.523,
+          "event": "step_update"
+        },
+        {
+          "ms": 138321.3266,
+          "event": "step_update"
+        },
+        {
+          "ms": 138346.8579,
+          "event": "step_update"
+        },
+        {
+          "ms": 138372.45289999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 138397.9029,
+          "event": "step_update"
+        },
+        {
+          "ms": 138423.25989999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 138550.4208,
+          "event": "step_update"
+        },
+        {
+          "ms": 138575.71529999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 138601.4259,
+          "event": "step_update"
+        },
+        {
+          "ms": 138626.93,
+          "event": "step_update"
+        },
+        {
+          "ms": 138652.82789999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 138883.21399999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 138908.9931,
+          "event": "step_update"
+        },
+        {
+          "ms": 138934.2958,
+          "event": "step_update"
+        },
+        {
+          "ms": 138959.4693,
+          "event": "step_update"
+        },
+        {
+          "ms": 138984.96529999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139011.08229999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139087.832,
+          "event": "step_update"
+        },
+        {
+          "ms": 139113.43289999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 139138.79919999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139165.3774,
+          "event": "step_update"
+        },
+        {
+          "ms": 139367.5752,
+          "event": "step_update"
+        },
+        {
+          "ms": 139392.8517,
+          "event": "step_update"
+        },
+        {
+          "ms": 139418.12519999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139443.4798,
+          "event": "step_update"
+        },
+        {
+          "ms": 139469.02709999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139570.32559999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139596.0374,
+          "event": "step_update"
+        },
+        {
+          "ms": 139621.23789999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 139647.2476,
+          "event": "step_update"
+        },
+        {
+          "ms": 139774.5753,
+          "event": "step_update"
+        },
+        {
+          "ms": 139800.3583,
+          "event": "step_update"
+        },
+        {
+          "ms": 139825.9221,
+          "event": "step_update"
+        },
+        {
+          "ms": 140029.8994,
+          "event": "step_update"
+        },
+        {
+          "ms": 140055.2365,
+          "event": "step_update"
+        },
+        {
+          "ms": 140080.838,
+          "event": "step_update"
+        },
+        {
+          "ms": 140106.4749,
+          "event": "step_update"
+        },
+        {
+          "ms": 140233.09649999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 140258.568,
+          "event": "step_update"
+        },
+        {
+          "ms": 140514.3628,
+          "event": "step_update"
+        },
+        {
+          "ms": 140539.3713,
+          "event": "step_update"
+        },
+        {
+          "ms": 140564.8644,
+          "event": "step_update"
+        },
+        {
+          "ms": 140591.0561,
+          "event": "step_update"
+        },
+        {
+          "ms": 140617.978,
+          "event": "step_update"
+        },
+        {
+          "ms": 140643.7902,
+          "event": "step_update"
+        },
+        {
+          "ms": 140702.2359,
+          "event": "step_update"
+        },
+        {
+          "ms": 140732.84569999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 140762.89529999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 140787.6421,
+          "event": "step_update"
+        },
+        {
+          "ms": 140813.758,
+          "event": "step_update"
+        },
+        {
+          "ms": 140916.4987,
+          "event": "step_update"
+        },
+        {
+          "ms": 140941.7394,
+          "event": "step_update"
+        },
+        {
+          "ms": 141130.6605,
+          "event": "step_update"
+        },
+        {
+          "ms": 141157.47249999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 141188.58539999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 141218.3601,
+          "event": "step_update"
+        },
+        {
+          "ms": 141322.73739999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 141348.1977,
+          "event": "step_update"
+        },
+        {
+          "ms": 141666.67799999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 141691.89179999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 141717.5392,
+          "event": "step_update"
+        },
+        {
+          "ms": 141742.9895,
+          "event": "step_update"
+        },
+        {
+          "ms": 141768.9195,
+          "event": "step_update"
+        },
+        {
+          "ms": 142004.36,
+          "event": "step_update"
+        },
+        {
+          "ms": 142031.0874,
+          "event": "step_update"
+        },
+        {
+          "ms": 142058.5202,
+          "event": "step_update"
+        },
+        {
+          "ms": 142085.4485,
+          "event": "step_update"
+        },
+        {
+          "ms": 142122.332,
+          "event": "step_update"
+        },
+        {
+          "ms": 142199.6535,
+          "event": "step_update"
+        },
+        {
+          "ms": 142225.9024,
+          "event": "step_update"
+        },
+        {
+          "ms": 142254.3633,
+          "event": "step_update"
+        },
+        {
+          "ms": 142281.1046,
+          "event": "step_update"
+        },
+        {
+          "ms": 142306.56509999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 142536.76119999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 142564.7941,
+          "event": "step_update"
+        },
+        {
+          "ms": 142590.16189999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 142616.0255,
+          "event": "step_update"
+        },
+        {
+          "ms": 142641.81769999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 142667.71099999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 142718.46659999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 142744.9771,
+          "event": "step_update"
+        },
+        {
+          "ms": 142770.368,
+          "event": "step_update"
+        },
+        {
+          "ms": 142798.1226,
+          "event": "step_update"
+        },
+        {
+          "ms": 142823.80339999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 142925.15449999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 142950.5117,
+          "event": "step_update"
+        },
+        {
+          "ms": 142976.2101,
+          "event": "step_update"
+        },
+        {
+          "ms": 143001.76739999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 143134.0752,
+          "event": "step_update"
+        },
+        {
+          "ms": 143160.4663,
+          "event": "step_update"
+        },
+        {
+          "ms": 143193.0782,
+          "event": "step_update"
+        },
+        {
+          "ms": 143397.97699999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 143423.349,
+          "event": "step_update"
+        },
+        {
+          "ms": 143448.9464,
+          "event": "step_update"
+        },
+        {
+          "ms": 143474.4263,
+          "event": "step_update"
+        },
+        {
+          "ms": 143677.58709999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 143703.6476,
+          "event": "step_update"
+        },
+        {
+          "ms": 143729.4232,
+          "event": "step_update"
+        },
+        {
+          "ms": 143754.77659999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 143780.71269999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 143882.39109999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 143908.07069999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 143933.4619,
+          "event": "step_update"
+        },
+        {
+          "ms": 143958.84149999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 144164.72929999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 144190.05049999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 144571.8749,
+          "event": "step_update"
+        },
+        {
+          "ms": 144598.2383,
+          "event": "step_update"
+        },
+        {
+          "ms": 144623.6745,
+          "event": "step_update"
+        },
+        {
+          "ms": 144649.3119,
+          "event": "step_update"
+        },
+        {
+          "ms": 144674.9203,
+          "event": "step_update"
+        },
+        {
+          "ms": 144700.3282,
+          "event": "step_update"
+        },
+        {
+          "ms": 144725.69939999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 144751.52289999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 144778.0055,
+          "event": "step_update"
+        },
+        {
+          "ms": 144803.6367,
+          "event": "step_update"
+        },
+        {
+          "ms": 144830.2088,
+          "event": "step_update"
+        },
+        {
+          "ms": 144957.2571,
+          "event": "step_update"
+        },
+        {
+          "ms": 144982.79119999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 145008.39229999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 145211.6555,
+          "event": "step_update"
+        },
+        {
+          "ms": 145237.05769999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 145265.7198,
+          "event": "step_update"
+        },
+        {
+          "ms": 145674.6002,
+          "event": "step_update"
+        },
+        {
+          "ms": 145700.5573,
+          "event": "step_update"
+        },
+        {
+          "ms": 145725.96469999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 145751.85859999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 145777.6947,
+          "event": "step_update"
+        },
+        {
+          "ms": 145803.0207,
+          "event": "step_update"
+        },
+        {
+          "ms": 146211.5797,
+          "event": "step_update"
+        },
+        {
+          "ms": 146237.0483,
+          "event": "step_update"
+        },
+        {
+          "ms": 146262.52039999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 146288.1653,
+          "event": "step_update"
+        },
+        {
+          "ms": 146313.9957,
+          "event": "step_update"
+        },
+        {
+          "ms": 146339.18219999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 146364.8741,
+          "event": "step_update"
+        },
+        {
+          "ms": 146620.48419999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 146646.1284,
+          "event": "step_update"
+        },
+        {
+          "ms": 146671.70669999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 146696.87139999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 146722.4325,
+          "event": "step_update"
+        },
+        {
+          "ms": 146925.3269,
+          "event": "step_update"
+        },
+        {
+          "ms": 146950.9514,
+          "event": "step_update"
+        },
+        {
+          "ms": 146977.1617,
+          "event": "step_update"
+        },
+        {
+          "ms": 147002.47269999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 147028.4888,
+          "event": "step_update"
+        },
+        {
+          "ms": 147053.96269999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 147334.5668,
+          "event": "step_update"
+        },
+        {
+          "ms": 147361.1224,
+          "event": "step_update"
+        },
+        {
+          "ms": 147387.28,
+          "event": "step_update"
+        },
+        {
+          "ms": 147416.71699999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 147724.395,
+          "event": "step_update"
+        },
+        {
+          "ms": 147749.895,
+          "event": "step_update"
+        },
+        {
+          "ms": 147775.3913,
+          "event": "step_update"
+        },
+        {
+          "ms": 147801.0362,
+          "event": "step_update"
+        },
+        {
+          "ms": 148182.4587,
+          "event": "step_update"
+        },
+        {
+          "ms": 148207.7457,
+          "event": "step_update"
+        },
+        {
+          "ms": 148233.33539999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 148258.78509999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 148284.6845,
+          "event": "step_update"
+        },
+        {
+          "ms": 148590.6122,
+          "event": "step_update"
+        },
+        {
+          "ms": 148616.12999999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 148642.0104,
+          "event": "step_update"
+        },
+        {
+          "ms": 148667.8358,
+          "event": "step_update"
+        },
+        {
+          "ms": 148972.7142,
+          "event": "step_update"
+        },
+        {
+          "ms": 148998.4258,
+          "event": "step_update"
+        },
+        {
+          "ms": 149023.8357,
+          "event": "step_update"
+        },
+        {
+          "ms": 149049.50509999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149304.79379999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149330.26739999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149356.0809,
+          "event": "step_update"
+        },
+        {
+          "ms": 149382.0292,
+          "event": "step_update"
+        },
+        {
+          "ms": 149407.4624,
+          "event": "step_update"
+        },
+        {
+          "ms": 149636.98419999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149662.63199999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149688.5299,
+          "event": "step_update"
+        },
+        {
+          "ms": 149714.00579999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149891.35199999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 149916.9734,
+          "event": "step_update"
+        },
+        {
+          "ms": 149942.3582,
+          "event": "step_update"
+        },
+        {
+          "ms": 149967.8986,
+          "event": "step_update"
+        },
+        {
+          "ms": 149993.57299999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 150018.8797,
+          "event": "step_update"
+        },
+        {
+          "ms": 150222.88199999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150248.56269999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150274.11099999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150300.21159999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150325.34219999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150350.9532,
+          "event": "step_update"
+        },
+        {
+          "ms": 150428.37639999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150453.9859,
+          "event": "step_update"
+        },
+        {
+          "ms": 150915.19679999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 150969.1445,
+          "event": "result"
+        }
+      ],
+      "supplier": {
+        "requestId": "m08_phase_a_frames",
+        "supplierId": "agy",
+        "contextFiles": [
+          {
+            "file": "f1.png",
+            "sha256": "eee193a4e706c0dba8596bfb76ea2b82791342e939230d347318789718c769b7",
+            "bytes": 1852416
+          },
+          {
+            "file": "f2.png",
+            "sha256": "01f7fd89ea12fc5af91c3489594b5c4f50152af096689e448dc8e33741beff00",
+            "bytes": 946335
+          },
+          {
+            "file": "f3.png",
+            "sha256": "7636da787f56356f8284a065ad5ef9d447f3d685294ca47974343483d7fed123",
+            "bytes": 1797098
+          },
+          {
+            "file": "f4.png",
+            "sha256": "9fdb1cf67031ba19cd1f38519dcc1c4efcf09cd73e70b5a17e96781be34213b9",
+            "bytes": 1249486
+          }
+        ],
+        "exitCode": 0,
+        "startedAt": "2026-11-15T06:34:24.005Z",
+        "durationMs": 155333,
+        "status": "failed",
+        "error": "supplier_output_invalid",
+        "text": "```json\n{\n  \"frames\": [\n    {\n      \"file\": \"context/f1.png\",\n      \"main_subject\": \"A young East Asian woman with long, straight dark brown hair.\",\n      \"wear_and_do\": \"She wears a short white-and-cream sleeveless floral sundress (small blue and tan flowers, thin spaghetti straps, front drawstring tie) layered over a light blue halter bikini top, a thin necklace, and a thin bracelet on her left wrist. Barefoot, she walks forward toward the camera through shallow beach wash, holding a pair of flat beige sandals by their straps in her right hand while looking to the viewer's left toward the ocean with a gentle closed-mouth smile.\",\n      \"background\": \"Foamy white surf and blue-grey ocean on the left with a cluster of large coastal boulders in the left-midground; damp sandy beach on the right; a green headland hill in the upper right topped by a white outstretched-arms statue with white multi-storey buildings near its base; and two people standing beside a wheeled vendor cart and a red bucket on the upper-right beach under a pale blue sky.\",\n      \"dominant_colours\": [\n        \"sandy beige/tan\",\n        \"pale sky blue\",\n        \"sea blue-grey\",\n        \"white/cream\"\n      ],\n      \"subject_position\": {\n        \"horizontal\": \"centre\",\n        \"distance\": \"wide\",\n        \"summary\": \"centre; wide (full-body head-to-toe framing)\"\n      },\n      \"visible_defects\": [\n        {\n          \"location\": \"centre-left (sandals held in the subject's right hand, ~x=26%-38%, y=60%-65%)\",\n          \"description\": \"The overlapping flat sandals merge into a single indistinct, flattened sole mass.\"\n        },\n        {\n          \"location\": \"upper-right background (front sign panel of the beach vendor cart, ~x=85%-92%, y=33%-39%)\",\n          \"description\": \"Garbled, illegible pseudo-lettering on the red-and-white cart panel.\"\n        }\n      ]\n    },\n    {\n      \"file\": \"context/f2.png\",\n      \"main_subject\": \"A young East Asian woman with long dark hair.\",\n      \"wear_and_do\": \"She wears a beige straw boater hat with a light blue ribbon band, an open light-blue long-sleeve button-up shirt with rolled sleeves over a white top, blue denim shorts, and a cream crossbody saddle bag with dark trim resting at her right hip. She walks toward the foreground along a stone-paved coastal promenade while turning her head back over her left shoulder toward the camera with a wide open-mouthed smile.\",\n      \"background\": \"A stone-flagged seaside walkway on the left bordered by green grass, palm trees, black streetlamps, and a green bin; curving sandy shoreline, white multi-storey buildings, and a green hill topped by a distant outstretched-arms statue in the centre-left background; and turquoise-blue sea with gentle surf breaking against dark coastal rocks along the walkway edge on the right, with overhanging palm fronds at top centre under a bright pale sky.\",\n      \"dominant_colours\": [\n        \"light blue/turquoise\",\n        \"stone grey/warm beige\",\n        \"palm and lawn green\",\n        \"white/cream\"\n      ],\n      \"subject_position\": {\n        \"horizontal\": \"left\",\n        \"distance\": \"wide\",\n        \"summary\": \"left-centre; wide (three-quarter-to-full figure cropped just above the ankles in a wide 16:9 coastal view)\"\n      },\n      \"visible_defects\": [\n        {\n          \"location\": \"centre (subject's swinging left hand just right of her hip, ~x=46%-49%, y=64%-71%)\",\n          \"description\": \"Outstretched fingers are smeared and motion-blurred into indistinct streaks against the rocky edge.\"\n        },\n        {\n          \"location\": \"centre-left (subject's right hand resting over the cream crossbody bag, ~x=37%-40%, y=71%-77%)\",\n          \"description\": \"Fingers are fused into a soft, blobby shape without clear separation between individual digits.\"\n        }\n      ]\n    },\n    {\n      \"file\": \"context/f3.png\",\n      \"main_subject\": \"A young East Asian woman with long, straight dark brown hair.\",\n      \"wear_and_do\": \"She wears a short white-and-cream sleeveless blue-floral sundress with a front drawstring tie layered over a light blue halter bikini top, a thin necklace, and a thin bracelet on her left wrist. Barefoot, she walks forward along damp beach sand toward the camera, carrying flat beige sandals by their white straps in her right hand while facing forward with a wide open-mouthed laugh and squinted eyes.\",\n      \"background\": \"Ocean waves and receding white foam on the left with a cluster of coastal boulders in the left-midground and a small distant headland on the far-left horizon; damp sand with footprints on the right; a green hill in the upper right topped by a white outstretched-arms statue and white multi-storey buildings at its base; and two people beside a wheeled vendor cart near the upper-right edge under a clear pale blue sky.\",\n      \"dominant_colours\": [\n        \"sandy beige/tan\",\n        \"pale sky blue\",\n        \"sea blue-grey\",\n        \"white/cream\"\n      ],\n      \"subject_position\": {\n        \"horizontal\": \"centre\",\n        \"distance\": \"wide\",\n        \"summary\": \"centre; wide (full-body head-to-toe framing, slightly closer than context/f1.png)\"\n      },\n      \"visible_defects\": [\n        {\n          \"location\": \"bottom-centre (subject's front right bare foot, ~x=43%-52%, y=94%-99%)\",\n          \"description\": \"Outer toes on the viewer's left side of the foot are blurred and partially fused, showing only four clearly distinct toe shapes.\"\n        },\n        {\n          \"location\": \"upper-right background (front sign panel of the beach vendor cart, ~x=90%-97%, y=31%-38%)\",\n          \"description\": \"Garbled, illegible pseudo-lettering on the red-and-white cart panel.\"\n        }\n      ]\n    },\n    {\n      \"file\": \"context/f4.png\",\n      \"main_subject\": \"A young woman with long wavy dark brown hair, seen from behind.\",\n      \"wear_and_do\": \"She wears a sleeveless cream/off-white gathered mini sundress and walks or stands facing away from the camera toward the ocean at the shoreline, with her head angled slightly to the left.\",\n      \"background\": \"Calm ocean with gentle low waves and thin white foam washing onto wet sand at the lower right, an unbroken flat sea horizon across the upper-middle frame, and a warm hazy cream-to-peach sunset sky above with no rocks, buildings, or other people.\",\n      \"dominant_colours\": [\n        \"warm cream/ivory\",\n        \"golden beige/tan\",\n        \"muted sea grey-green\",\n        \"dark brown\"\n      ],\n      \"subject_position\": {\n        \"horizontal\": \"centre\",\n        \"distance\": \"close\",\n        \"summary\": \"centre; close (medium-close/three-quarter framing from head to mid-calf, closer than f1-f3)\"\n      },\n      \"visible_defects\": [\n        {\n          \"location\": \"centre-left (subject's left shoulder above the upper-left back of the dress, ~x=40%-45%, y=43%-51%)\",\n          \"description\": \"Missing matching shoulder strap: a thin cream spaghetti strap with an adjuster is visible over her right shoulder, while the uncovered skin in the corresponding position on her left shoulder shows no strap.\"\n        }\n      ]\n    }\n  ],\n  \"pairing\": {\n    \"same_shot_files\": [\n      \"context/f1.png\",\n      \"context/f3.png\"\n    ],\n    \"shared_elements\": \"Same woman, identical blue-floral sundress over a light blue halter top, same held sandals, and the exact same beach location, coastal boulder cluster, hilltop white statue, buildings, and background street-vendor cart with two figures.\",\n    \"differences\": [\n      \"Head pose and expression: in context/f1.png she looks to the viewer's left toward the sea with a closed-mouth smile; in context/f3.png she faces the camera with a wide open-mouthed laugh, squinted eyes, and hair strands blowing across her right cheek.\",\n      \"Subject scale and camera framing: in context/f3.png she has walked closer to the camera so her front foot nearly reaches the bottom border (versus sand and foam margin below her foot in context/f1.png), more of the distant island tip appears at the far-left horizon, and the red bucket beside the vendor cart on the far right is mostly clipped out of frame.\",\n      \"Shoreline water and shadows: in context/f1.png white foamy swash surrounds both feet and extends to the right of her legs; in context/f3.png the water has receded to the left of her right hand, leaving damp sand around her feet, a distinct dark shadow cast to the left, and clearer footprints on the lower right.\",\n      \"Hand, hem, and sandal posture: in context/f3.png her left hand is slightly raised with spread fingers beside a wider flare at the right skirt hem and two separate white sandal-strap loops show in her right hand, whereas in context/f1.png her left hand rests lower against the skirt and the sandal straps are held tighter together.\"\n    ]\n  }\n}\n```\n",
+        "diagnostics": ["output: json_unparseable"],
+        "eventCount": 399,
+        "droppedEvents": 0
+      },
+      "outcome": null
+    },
+    {
+      "mode": "frames-attachment",
+      "timings": {
+        "contextStagingMs": 1,
+        "agyStartToFirstEventMs": 2628,
+        "firstEventToResultMs": 139101,
+        "totalMs": 150693,
+        "preStagingMs": 1337,
+        "postResultMs": 7626
+      },
+      "events": [
+        {
+          "ms": 3965.4385,
+          "event": "init"
+        },
+        {
+          "ms": 4182.375,
+          "event": "step_update"
+        },
+        {
+          "ms": 18402.5509,
+          "event": "step_update"
+        },
+        {
+          "ms": 18402.8912,
+          "event": "step_update"
+        },
+        {
+          "ms": 18883.975,
+          "event": "step_update"
+        },
+        {
+          "ms": 18884.0802,
+          "event": "step_update"
+        },
+        {
+          "ms": 18965.8662,
+          "event": "step_update"
+        },
+        {
+          "ms": 18966.5038,
+          "event": "step_update"
+        },
+        {
+          "ms": 19374.8045,
+          "event": "step_update"
+        },
+        {
+          "ms": 19374.9233,
+          "event": "step_update"
+        },
+        {
+          "ms": 19802.8605,
+          "event": "step_update"
+        },
+        {
+          "ms": 142928.8817,
+          "event": "step_update"
+        },
+        {
+          "ms": 143011.7638,
+          "event": "step_update"
+        },
+        {
+          "ms": 143066.8052,
+          "event": "result"
+        }
+      ],
+      "supplier": {
+        "requestId": "m08_phase_a_frames_attachment",
+        "supplierId": "agy",
+        "contextFiles": [
+          {
+            "file": "f1.png",
+            "sha256": "eee193a4e706c0dba8596bfb76ea2b82791342e939230d347318789718c769b7",
+            "bytes": 1852416
+          },
+          {
+            "file": "f2.png",
+            "sha256": "01f7fd89ea12fc5af91c3489594b5c4f50152af096689e448dc8e33741beff00",
+            "bytes": 946335
+          },
+          {
+            "file": "f3.png",
+            "sha256": "7636da787f56356f8284a065ad5ef9d447f3d685294ca47974343483d7fed123",
+            "bytes": 1797098
+          },
+          {
+            "file": "f4.png",
+            "sha256": "9fdb1cf67031ba19cd1f38519dcc1c4efcf09cd73e70b5a17e96781be34213b9",
+            "bytes": 1249486
+          }
+        ],
+        "exitCode": 0,
+        "startedAt": "2026-11-15T06:37:40.586Z",
+        "durationMs": 149463,
+        "status": "completed",
+        "error": null,
+        "text": "{\"frames\":[{\"action\":\"Walking barefoot forward toward the camera through shallow surf/wet sand, head turned slightly to her right (viewer's left) looking toward the ocean with a gentle closed-mouth smile, carrying tan/beige flip-flop sandals by their straps in her right hand.\",\"background\":\"Sandy beach and gentle ocean surf on the left with a cluster of dark coastal boulders in the water; a green coastal hill in the upper right topped with a white statue and multi-storey white buildings along its base; two people standing beside a wheeled street-food cart and a red bucket on the upper-right beach; clear pale-blue sky.\",\"dominant_colours\":[\"pale sky blue\",\"sandy beige/tan\",\"sea teal/blue-grey\",\"white/cream\",\"dark brown\"],\"file\":\"context/f1.png\",\"main_subject\":\"Young East Asian woman with long straight dark brown hair.\",\"subject_position\":\"centre; wide (full-body head-to-feet framing)\",\"visible_defects\":\"Garbled, illegible pseudo-text on the front signboard of the wheeled vendor cart in the upper-right background (~x=85-91%, y=34-38%); asymmetric single-arm silhouette on the distant white hilltop statue in the upper right (~x=75-77%, y=21-24%); slightly indistinct finger/strap separation on her right hand holding the sandals (~x=30-35%, y=58-62%).\",\"wearing\":\"White/cream spaghetti-strap mini sundress with a small blue-and-green floral print and front drawstring tie layered over a light-blue halter bikini top, a thin necklace, and a thin bracelet on her left wrist; barefoot.\"},{\"action\":\"Walking along a stone coastal walkway away from the camera while turning her head and shoulders back over her right shoulder to look toward the camera with an open-mouthed smile.\",\"background\":\"Crazy-paved flagstone promenade bordered on the left by green lawn, palm trees, black streetlamps, and a green bin, with palm fronds hanging at the top; rocky riprap, surf, curved sandy bay, and blue-green sea on the right; white multi-storey coastal buildings at the base of a green headland topped with a tall monument in the upper centre-left distance under a bright pale sky.\",\"dominant_colours\":[\"stone grey-beige/tan\",\"sea teal/blue-green\",\"palm green\",\"light sky blue\",\"cream/white\"],\"file\":\"context/f2.png\",\"main_subject\":\"Young East Asian woman with dark hair.\",\"subject_position\":\"left-of-centre; wide (three-quarter framing from hat to lower calves in a 16:9 landscape)\",\"visible_defects\":\"Smeared/motion-blurred left hand swinging past the front of her shorts with no distinct fingers (~x=46-49%, y=64-71%); soft, indistinct finger separation on her right hand resting in front of the cream bag (~x=37-41%, y=71-77%); blurred low-detail T-shaped monument silhouette on the distant hilltop (~x=44-46%, y=21-25%).\",\"wearing\":\"Beige straw sun hat with a light-blue band, open light-blue long-sleeve button-up shirt over a white top, blue denim shorts, and a cream/beige crossbody saddle bag with dark trim resting at her right hip.\"},{\"action\":\"Walking barefoot forward toward the camera along wet sand at the water's edge, facing the camera and laughing broadly with an open mouth and squinted smiling eyes, carrying tan/beige flip-flop sandals in her right hand.\",\"background\":\"Same sandy shoreline and incoming surf on the left with the cluster of dark coastal boulders in the sea and a small distant island on the far-left horizon; green coastal hill in the upper right topped with a white statue and coastal buildings; two people beside a wheeled street-food cart and red bucket on the upper-right sand under a clear pale-blue sky.\",\"dominant_colours\":[\"pale sky blue\",\"sandy beige/tan\",\"sea teal/blue-grey\",\"white/cream\",\"dark brown\"],\"file\":\"context/f3.png\",\"main_subject\":\"Young East Asian woman with long dark brown hair.\",\"subject_position\":\"centre; wide (full-body head-to-feet framing)\",\"visible_defects\":\"Slightly blended/indistinct inner big-toe region alongside four smaller outer toes on her front right foot near the bottom border (~x=43-52%, y=94-99%); garbled, illegible pseudo-text on the vendor pushcart signboard in the upper right (~x=90-96%, y=33-38%); asymmetric single-arm silhouette on the distant white hilltop statue in the upper right (~x=81-83%, y=19-23%).\",\"wearing\":\"White/cream spaghetti-strap mini sundress with a small blue-and-green floral print and front drawstring tie layered over a light-blue halter bikini top, a thin necklace, and a thin bracelet on her left wrist; barefoot.\"},{\"action\":\"Standing/walking at the shoreline seen from behind, facing out toward the ocean with her head turned slightly to her left and arms hanging loosely at her sides.\",\"background\":\"Open golden-hour ocean with gentle shallow waves washing onto wet sand in the foreground and a flat sea horizon beneath a warm pale peach/amber sky, with no landmarks, rocks, or other people.\",\"dominant_colours\":[\"warm cream/off-white\",\"golden peach/amber\",\"muted grey-blue sea tones\",\"warm sandy beige\",\"dark brown\"],\"file\":\"context/f4.png\",\"main_subject\":\"Young woman with long wavy dark brown hair seen from behind.\",\"subject_position\":\"centre; close (medium three-quarter back view from head to mid-calves, tighter framing than f1-f3)\",\"visible_defects\":\"Missing left shoulder strap on her uncovered left shoulder (~x=40-45%, y=43-51%) while her right shoulder clearly shows a thin adjustable cream spaghetti strap (~x=64-66%, y=43-51%); left hand (~x=27-33%, y=69-75%) curls inward into a smooth, indistinct edge without clearly separated fingers and has a faint line/crease at the wrist.\",\"wearing\":\"Cream/off-white sleeveless sundress with a gathered waist and flowing skirt (cropped above ankles).\"}],\"pairing\":{\"differences\":[\"Head direction, gaze, and expression: in f1.png her head turns toward her right (viewer's left) looking out at the sea with open eyes and a calm closed-mouth smile; in f3.png she faces the camera laughing with an open mouth (teeth visible), eyes crinkled nearly shut, and loose strands of hair blowing across her right cheek.\",\"Forward stride and camera framing: in f3.png she is slightly closer to the camera with her front right foot nearly at the bottom edge (more sand margin below her foot in f1.png), and the frame shifts slightly left—revealing a small distant island at the far-left horizon (clipped in f1.png) while cropping slightly more of the white building and red bucket on the far right.\",\"Surf position, shadow, and footprints: in f1.png white foam washes under and past both feet onto the sand to the viewer's right; in f3.png the foam edge has receded to the viewer's left of her feet, leaving exposed wet sand beneath her, a clearer shadow cast toward the lower left, and additional footprints visible in the lower-right sand.\",\"Hands, sandals, and skirt motion: in f3.png her left hand (viewer's right) is raised slightly higher with fingers spread over a flared fold of the skirt hem, the white straps of the sandals in her right hand are more clearly separated, and the dress folds shift with her step.\",\"Background figures: slight posture/stance shift in the person standing to the left of the vendor cart in the upper right.\"],\"reason\":\"Both frames capture the same woman in the identical blue-floral sundress over a light-blue halter bikini top carrying tan flip-flops, walking barefoot toward the camera along the exact same beach with matching sea boulders on the left, hilltop statue and buildings in the upper right, and the same two people beside the street-food cart and red bucket under identical lighting.\",\"same_shot_files\":[\"context/f1.png\",\"context/f3.png\"]}}\n",
+        "sessionId": "a1ff3412-ec05-4e24-91a5-05fd996ee767",
+        "json": {
+          "frames": [
+            {
+              "action": "Walking barefoot forward toward the camera through shallow surf/wet sand, head turned slightly to her right (viewer's left) looking toward the ocean with a gentle closed-mouth smile, carrying tan/beige flip-flop sandals by their straps in her right hand.",
+              "background": "Sandy beach and gentle ocean surf on the left with a cluster of dark coastal boulders in the water; a green coastal hill in the upper right topped with a white statue and multi-storey white buildings along its base; two people standing beside a wheeled street-food cart and a red bucket on the upper-right beach; clear pale-blue sky.",
+              "dominant_colours": [
+                "pale sky blue",
+                "sandy beige/tan",
+                "sea teal/blue-grey",
+                "white/cream",
+                "dark brown"
+              ],
+              "file": "context/f1.png",
+              "main_subject": "Young East Asian woman with long straight dark brown hair.",
+              "subject_position": "centre; wide (full-body head-to-feet framing)",
+              "visible_defects": "Garbled, illegible pseudo-text on the front signboard of the wheeled vendor cart in the upper-right background (~x=85-91%, y=34-38%); asymmetric single-arm silhouette on the distant white hilltop statue in the upper right (~x=75-77%, y=21-24%); slightly indistinct finger/strap separation on her right hand holding the sandals (~x=30-35%, y=58-62%).",
+              "wearing": "White/cream spaghetti-strap mini sundress with a small blue-and-green floral print and front drawstring tie layered over a light-blue halter bikini top, a thin necklace, and a thin bracelet on her left wrist; barefoot."
+            },
+            {
+              "action": "Walking along a stone coastal walkway away from the camera while turning her head and shoulders back over her right shoulder to look toward the camera with an open-mouthed smile.",
+              "background": "Crazy-paved flagstone promenade bordered on the left by green lawn, palm trees, black streetlamps, and a green bin, with palm fronds hanging at the top; rocky riprap, surf, curved sandy bay, and blue-green sea on the right; white multi-storey coastal buildings at the base of a green headland topped with a tall monument in the upper centre-left distance under a bright pale sky.",
+              "dominant_colours": [
+                "stone grey-beige/tan",
+                "sea teal/blue-green",
+                "palm green",
+                "light sky blue",
+                "cream/white"
+              ],
+              "file": "context/f2.png",
+              "main_subject": "Young East Asian woman with dark hair.",
+              "subject_position": "left-of-centre; wide (three-quarter framing from hat to lower calves in a 16:9 landscape)",
+              "visible_defects": "Smeared/motion-blurred left hand swinging past the front of her shorts with no distinct fingers (~x=46-49%, y=64-71%); soft, indistinct finger separation on her right hand resting in front of the cream bag (~x=37-41%, y=71-77%); blurred low-detail T-shaped monument silhouette on the distant hilltop (~x=44-46%, y=21-25%).",
+              "wearing": "Beige straw sun hat with a light-blue band, open light-blue long-sleeve button-up shirt over a white top, blue denim shorts, and a cream/beige crossbody saddle bag with dark trim resting at her right hip."
+            },
+            {
+              "action": "Walking barefoot forward toward the camera along wet sand at the water's edge, facing the camera and laughing broadly with an open mouth and squinted smiling eyes, carrying tan/beige flip-flop sandals in her right hand.",
+              "background": "Same sandy shoreline and incoming surf on the left with the cluster of dark coastal boulders in the sea and a small distant island on the far-left horizon; green coastal hill in the upper right topped with a white statue and coastal buildings; two people beside a wheeled street-food cart and red bucket on the upper-right sand under a clear pale-blue sky.",
+              "dominant_colours": [
+                "pale sky blue",
+                "sandy beige/tan",
+                "sea teal/blue-grey",
+                "white/cream",
+                "dark brown"
+              ],
+              "file": "context/f3.png",
+              "main_subject": "Young East Asian woman with long dark brown hair.",
+              "subject_position": "centre; wide (full-body head-to-feet framing)",
+              "visible_defects": "Slightly blended/indistinct inner big-toe region alongside four smaller outer toes on her front right foot near the bottom border (~x=43-52%, y=94-99%); garbled, illegible pseudo-text on the vendor pushcart signboard in the upper right (~x=90-96%, y=33-38%); asymmetric single-arm silhouette on the distant white hilltop statue in the upper right (~x=81-83%, y=19-23%).",
+              "wearing": "White/cream spaghetti-strap mini sundress with a small blue-and-green floral print and front drawstring tie layered over a light-blue halter bikini top, a thin necklace, and a thin bracelet on her left wrist; barefoot."
+            },
+            {
+              "action": "Standing/walking at the shoreline seen from behind, facing out toward the ocean with her head turned slightly to her left and arms hanging loosely at her sides.",
+              "background": "Open golden-hour ocean with gentle shallow waves washing onto wet sand in the foreground and a flat sea horizon beneath a warm pale peach/amber sky, with no landmarks, rocks, or other people.",
+              "dominant_colours": [
+                "warm cream/off-white",
+                "golden peach/amber",
+                "muted grey-blue sea tones",
+                "warm sandy beige",
+                "dark brown"
+              ],
+              "file": "context/f4.png",
+              "main_subject": "Young woman with long wavy dark brown hair seen from behind.",
+              "subject_position": "centre; close (medium three-quarter back view from head to mid-calves, tighter framing than f1-f3)",
+              "visible_defects": "Missing left shoulder strap on her uncovered left shoulder (~x=40-45%, y=43-51%) while her right shoulder clearly shows a thin adjustable cream spaghetti strap (~x=64-66%, y=43-51%); left hand (~x=27-33%, y=69-75%) curls inward into a smooth, indistinct edge without clearly separated fingers and has a faint line/crease at the wrist.",
+              "wearing": "Cream/off-white sleeveless sundress with a gathered waist and flowing skirt (cropped above ankles)."
+            }
+          ],
+          "pairing": {
+            "differences": [
+              "Head direction, gaze, and expression: in f1.png her head turns toward her right (viewer's left) looking out at the sea with open eyes and a calm closed-mouth smile; in f3.png she faces the camera laughing with an open mouth (teeth visible), eyes crinkled nearly shut, and loose strands of hair blowing across her right cheek.",
+              "Forward stride and camera framing: in f3.png she is slightly closer to the camera with her front right foot nearly at the bottom edge (more sand margin below her foot in f1.png), and the frame shifts slightly left—revealing a small distant island at the far-left horizon (clipped in f1.png) while cropping slightly more of the white building and red bucket on the far right.",
+              "Surf position, shadow, and footprints: in f1.png white foam washes under and past both feet onto the sand to the viewer's right; in f3.png the foam edge has receded to the viewer's left of her feet, leaving exposed wet sand beneath her, a clearer shadow cast toward the lower left, and additional footprints visible in the lower-right sand.",
+              "Hands, sandals, and skirt motion: in f3.png her left hand (viewer's right) is raised slightly higher with fingers spread over a flared fold of the skirt hem, the white straps of the sandals in her right hand are more clearly separated, and the dress folds shift with her step.",
+              "Background figures: slight posture/stance shift in the person standing to the left of the vendor cart in the upper right."
+            ],
+            "reason": "Both frames capture the same woman in the identical blue-floral sundress over a light-blue halter bikini top carrying tan flip-flops, walking barefoot toward the camera along the exact same beach with matching sea boulders on the left, hilltop statue and buildings in the upper right, and the same two people beside the street-food cart and red bucket under identical lighting.",
+            "same_shot_files": ["context/f1.png", "context/f3.png"]
+          }
+        },
+        "diagnostics": [],
+        "eventCount": 17,
+        "droppedEvents": 0
+      },
+      "outcome": null
+    },
+    {
+      "mode": "sheet",
+      "timings": {
+        "contextStagingMs": 1,
+        "agyStartToFirstEventMs": 3877,
+        "firstEventToResultMs": 89169,
+        "totalMs": 103910,
+        "preStagingMs": 3002,
+        "postResultMs": 7862
+      },
+      "events": [
+        {
+          "ms": 6879.7316,
+          "event": "init"
+        },
+        {
+          "ms": 7535.5632000000005,
+          "event": "step_update"
+        },
+        {
+          "ms": 15027.981099999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 15028.741,
+          "event": "step_update"
+        },
+        {
+          "ms": 15493.5336,
+          "event": "step_update"
+        },
+        {
+          "ms": 95731.576,
+          "event": "step_update"
+        },
+        {
+          "ms": 95965.0112,
+          "event": "step_update"
+        },
+        {
+          "ms": 96048.1933,
+          "event": "result"
+        }
+      ],
+      "supplier": {
+        "requestId": "m08_phase_a_sheet",
+        "supplierId": "agy",
+        "contextFiles": [
+          {
+            "file": "sheet.png",
+            "sha256": "6b7e68f7c32bb18c9f4d4f2aeda51878d33a3f298ba30aaf404c90c992e35aa8",
+            "bytes": 1673026
+          }
+        ],
+        "exitCode": 0,
+        "startedAt": "2026-11-15T06:40:25.741Z",
+        "durationMs": 100926,
+        "status": "completed",
+        "error": null,
+        "text": "{\"frames\":[{\"action\":\"Walking forward along the wet shoreline toward the camera, right foot planted ahead on damp sand and left foot trailing mid-stride, holding sandals in her right hand at hip level while looking slightly toward her right (viewer's left, out toward the ocean) with a gentle closed-mouth smile.\",\"background\":\"Sandy beach with shallow foamy surf along the viewer's left, blue-green coastal water with dark rocky outcrops in the left-midground, a green coastal headland/hill in the upper right topped by a small white summit statue with light-coloured buildings clustered at its base, two distant people beside a wheeled beach vendor cart near the upper-right shoreline, and a clear light-blue sky.\",\"clothing\":\"Short sleeveless off-white/cream mini sundress with a muted blue-grey floral print, thin straps, ruched/gathered bust and front tie string layered over a light-blue halter bikini top visible at the neckline; carrying brown/tan flip-flops in her right hand; thin bracelet/band on her left wrist.\",\"dominant_colours\":[\"light sky blue\",\"sandy beige/tan\",\"muted teal/blue-green sea water\",\"seafoam white\",\"off-white with muted blue floral print\",\"dark brown/black\"],\"label\":\"2 | 00:01.500\",\"subject\":\"Young East/Southeast Asian woman with fair-to-light-tan skin and long straight dark-brown/black hair parted near the center, falling over her left shoulder and back, bare-legged and barefoot.\",\"subject_position_framing\":\"Full-body vertical 9:16 shot; subject centered horizontally and occupying roughly the lower four-fifths of the tile (top of head ~12% from top, bare feet ~90% from top), shot from slightly above eye level angled gently downward along the shoreline.\",\"tile\":2,\"timecode\":\"00:01.500\",\"unresolvable_details\":[\"Fine facial micro-details such as iris texture, eyelashes, skin pores, and subtle lip texture\",\"Exact botanical shapes of the small floral print and weave of the sundress fabric\",\"Knot/clasp construction of the front bodice tie and light-blue halter strap\",\"Individual fingernails, finger joints, toenails, and fine toe separation on both hands and feet\",\"Exact strap and footbed construction of the carried sandals\",\"Material and clasp of the thin band on her left wrist\",\"Faces, clothing details, and merchandise of the distant figures and beach vendor cart in the upper right\",\"Architectural details of the coastal buildings and features of the summit statue on the distant headland\"],\"visible_defects\":[{\"defect\":\"The two held flip-flops/sandals partially merge together with blurred strap geometry and compressed finger grip.\",\"location\":\"Subject's right hand (viewer's left, mid-height around x=32%, y=56% of tile)\"},{\"defect\":\"Stiff, unnatural white/light triangular fabric flap protruding outward from the side of the floral skirt hem.\",\"location\":\"Outer side of skirt near subject's left wrist (viewer's right, around x=63%, y=56% of tile)\"},{\"defect\":\"Soft, slightly blended toe shapes on both bare feet and damp-sand footprints behind her that do not form a clean alternating stride trail.\",\"location\":\"Lower center shoreline around feet and trailing sand (x=42%-58%, y=75%-92% of tile)\"},{\"defect\":\"Distant beach vendor cart and bystanders render as blocky, low-detail blobs.\",\"location\":\"Upper-right background shoreline (x=78%-98%, y=30%-37% of tile)\"}]},{\"action\":\"Standing/pausing on the wet sand facing directly toward the camera, laughing openly with wide open-mouth smile and happily squinted eyes, arms relaxed at her sides while holding flip-flops in her right hand and both bare feet positioned side-by-side near the bottom edge.\",\"background\":\"Same sunlit beach setting: foamy wave edge along the viewer's left, blue-green sea with coastal boulders on the left-midground, green headland with summit statue and buildings at its base on the upper right, distant figure(s) beside the beach vendor cart on the upper-right beach, footprints in wet sand on the right, and clear light-blue sky.\",\"clothing\":\"Same sleeveless off-white/cream blue-floral mini sundress with gathered bust and front tie string layered over a light-blue halter bikini top visible at the neck; holding brown/tan flip-flops in her right hand; thin band/bracelet on her left wrist.\",\"dominant_colours\":[\"light sky blue\",\"warm sandy tan/brown\",\"muted teal/blue-green water\",\"seafoam white\",\"off-white with muted blue floral print\",\"dark brown/black\"],\"label\":\"5 | 00:04.500\",\"subject\":\"Same young East/Southeast Asian woman with long straight dark-brown/black hair parted near the center, bare-legged and barefoot.\",\"subject_position_framing\":\"Full-body vertical 9:16 shot; subject centered horizontally and slightly lower/closer in frame than tile 2 (top of head ~19% from top, bare feet near bottom border ~92%-96% from top), straight-on frontal orientation.\",\"tile\":5,\"timecode\":\"00:04.500\",\"unresolvable_details\":[\"Individual teeth, gum/tongue detail, and iris/pupil visibility inside her tightly squinted laughing eyes\",\"Fine facial skin texture and individual hair strand separation against dark hair mass\",\"Exact floral motif details on the sundress and knot structure of the front tie string\",\"Individual fingernails, toenails, and wrist-band texture\",\"Exact strap structure of the held flip-flops\",\"Identities/features of the distant person and objects on the upper-right vendor cart, coastal buildings, and hilltop statue\"],\"visible_defects\":[{\"defect\":\"Held flip-flops warp and fuse into a curved, slipper-like mass with indistinct straps and blended gripping fingers.\",\"location\":\"Subject's right hand (viewer's left, around x=26%, y=63%-67% of tile)\"},{\"defect\":\"Outer toes of subject's right foot appear awkwardly splayed with softened/melted toe tips, and both feet sit side-by-side in a stiff stance.\",\"location\":\"Bottom center at subject's bare feet (x=40%-52%, y=91%-96% of tile)\"},{\"defect\":\"Open-mouth laugh shows softened tooth-row definition and slit-like squinted eyes with ambiguous eyelid crease detail at tile scale.\",\"location\":\"Subject's face (upper-center, around x=48%, y=23%-27% of tile)\"},{\"defect\":\"Distant bystander and wheeled vendor cart merge into indistinct shapes near the tile border.\",\"location\":\"Upper-right background shoreline (x=86%-99%, y=30%-35% of tile)\"}]},{\"action\":\"Standing near the water's edge with torso angled roughly three-quarters toward the viewer's left and head turned toward the camera, giving a soft closed-mouth smile and calm direct gaze with arms relaxed downward.\",\"background\":\"Different coastal bay angle/cut from tiles 1-5: gentle white surf over shallow grey-green water, several dark wooden fishing boats anchored across the midground on both sides of the subject, hazy blue-grey mountain ridges/islands along the horizon, tiny dark specks in the midground water, and a pale hazy overcast/soft-blue sky.\",\"clothing\":\"Loose cream/ivory ribbed knit button-front cardigan with subtle open-stitch detailing and front patch pockets, buttoned at the lower front over a white scoop-neck camisole/undershirt; woven tan/brown raffia/straw crochet shoulder tote bag hanging from her left shoulder (viewer's right); delicate thin necklace with a tiny pendant at the collarbone.\",\"dominant_colours\":[\"cream/ivory knitwear\",\"pale hazy blue-white sky\",\"muted grey-green/sage ocean water\",\"tan/warm brown raffia tote and wet sand\",\"dark brown/black hair\"],\"label\":\"7 | 00:06.500\",\"subject\":\"Same young East/Southeast Asian woman with long dark-brown/black hair parted slightly off-center and draped smoothly over her shoulders and back.\",\"subject_position_framing\":\"Medium three-quarter/thigh-up vertical 9:16 portrait; subject centered horizontally occupying the lower three-quarters of the tile (top of head ~27% from top, cropped below cardigan pockets/upper thighs at bottom edge with right-hand fingers partially cut off at bottom-left).\",\"tile\":7,\"timecode\":\"00:06.500\",\"unresolvable_details\":[\"Chain links and exact pendant shape/stone of the delicate collarbone necklace\",\"Fine iris detail, eyelashes, and subtle skin texture on the face and neck\",\"Individual knit yarn plies, button shapes/buttonholes along the lower cardigan placket, and fine crochet knot geometry on the straw tote bag\",\"Full finger count and fingernail detail of the partially cropped right hand and occluded left hand\",\"Whether the tiny dark specks in the shallow midground water are swimmers, buoys, or rocks\",\"Boat hull markings, rigging lines, and any people aboard the distant anchored fishing boats\"],\"visible_defects\":[{\"defect\":\"Fingers emerging from the cream sleeve cuff are truncated by the bottom frame edge and look slightly narrow/indistinct.\",\"location\":\"Bottom-left corner at subject's right hand (x=8%-15%, y=95%-100% of tile)\"},{\"defect\":\"Woven tote bag shoulder straps partially blend tonally/texturally into the vertical ribbing of the cardigan, and small pointelle knit holes on the chest appear slightly asymmetric across the front panels.\",\"location\":\"Subject's left shoulder/upper arm and chest (x=45%-72%, y=55%-80% of tile)\"},{\"defect\":\"Ultra-thin necklace chain fragments/fades nearly into skin tone around the base of the neck.\",\"location\":\"Collarbone/neck area (x=43%-52%, y=49%-52% of tile)\"},{\"defect\":\"Hard visual/continuity cut relative to tiles 1-5 (different outfit, lighting, framing scale, and boat-filled bay background), with distant boat rigging and tiny specks in the water reduced to soft blobs.\",\"location\":\"Midground ocean horizon across full width (y=36%-46% of tile) and cross-sheet transition from tile 5 to tiles 6-8\"}]}]}\n",
+        "sessionId": "097f1b98-2520-45ad-9f3e-a9cff8d18ce6",
+        "json": {
+          "frames": [
+            {
+              "action": "Walking forward along the wet shoreline toward the camera, right foot planted ahead on damp sand and left foot trailing mid-stride, holding sandals in her right hand at hip level while looking slightly toward her right (viewer's left, out toward the ocean) with a gentle closed-mouth smile.",
+              "background": "Sandy beach with shallow foamy surf along the viewer's left, blue-green coastal water with dark rocky outcrops in the left-midground, a green coastal headland/hill in the upper right topped by a small white summit statue with light-coloured buildings clustered at its base, two distant people beside a wheeled beach vendor cart near the upper-right shoreline, and a clear light-blue sky.",
+              "clothing": "Short sleeveless off-white/cream mini sundress with a muted blue-grey floral print, thin straps, ruched/gathered bust and front tie string layered over a light-blue halter bikini top visible at the neckline; carrying brown/tan flip-flops in her right hand; thin bracelet/band on her left wrist.",
+              "dominant_colours": [
+                "light sky blue",
+                "sandy beige/tan",
+                "muted teal/blue-green sea water",
+                "seafoam white",
+                "off-white with muted blue floral print",
+                "dark brown/black"
+              ],
+              "label": "2 | 00:01.500",
+              "subject": "Young East/Southeast Asian woman with fair-to-light-tan skin and long straight dark-brown/black hair parted near the center, falling over her left shoulder and back, bare-legged and barefoot.",
+              "subject_position_framing": "Full-body vertical 9:16 shot; subject centered horizontally and occupying roughly the lower four-fifths of the tile (top of head ~12% from top, bare feet ~90% from top), shot from slightly above eye level angled gently downward along the shoreline.",
+              "tile": 2,
+              "timecode": "00:01.500",
+              "unresolvable_details": [
+                "Fine facial micro-details such as iris texture, eyelashes, skin pores, and subtle lip texture",
+                "Exact botanical shapes of the small floral print and weave of the sundress fabric",
+                "Knot/clasp construction of the front bodice tie and light-blue halter strap",
+                "Individual fingernails, finger joints, toenails, and fine toe separation on both hands and feet",
+                "Exact strap and footbed construction of the carried sandals",
+                "Material and clasp of the thin band on her left wrist",
+                "Faces, clothing details, and merchandise of the distant figures and beach vendor cart in the upper right",
+                "Architectural details of the coastal buildings and features of the summit statue on the distant headland"
+              ],
+              "visible_defects": [
+                {
+                  "defect": "The two held flip-flops/sandals partially merge together with blurred strap geometry and compressed finger grip.",
+                  "location": "Subject's right hand (viewer's left, mid-height around x=32%, y=56% of tile)"
+                },
+                {
+                  "defect": "Stiff, unnatural white/light triangular fabric flap protruding outward from the side of the floral skirt hem.",
+                  "location": "Outer side of skirt near subject's left wrist (viewer's right, around x=63%, y=56% of tile)"
+                },
+                {
+                  "defect": "Soft, slightly blended toe shapes on both bare feet and damp-sand footprints behind her that do not form a clean alternating stride trail.",
+                  "location": "Lower center shoreline around feet and trailing sand (x=42%-58%, y=75%-92% of tile)"
+                },
+                {
+                  "defect": "Distant beach vendor cart and bystanders render as blocky, low-detail blobs.",
+                  "location": "Upper-right background shoreline (x=78%-98%, y=30%-37% of tile)"
+                }
+              ]
+            },
+            {
+              "action": "Standing/pausing on the wet sand facing directly toward the camera, laughing openly with wide open-mouth smile and happily squinted eyes, arms relaxed at her sides while holding flip-flops in her right hand and both bare feet positioned side-by-side near the bottom edge.",
+              "background": "Same sunlit beach setting: foamy wave edge along the viewer's left, blue-green sea with coastal boulders on the left-midground, green headland with summit statue and buildings at its base on the upper right, distant figure(s) beside the beach vendor cart on the upper-right beach, footprints in wet sand on the right, and clear light-blue sky.",
+              "clothing": "Same sleeveless off-white/cream blue-floral mini sundress with gathered bust and front tie string layered over a light-blue halter bikini top visible at the neck; holding brown/tan flip-flops in her right hand; thin band/bracelet on her left wrist.",
+              "dominant_colours": [
+                "light sky blue",
+                "warm sandy tan/brown",
+                "muted teal/blue-green water",
+                "seafoam white",
+                "off-white with muted blue floral print",
+                "dark brown/black"
+              ],
+              "label": "5 | 00:04.500",
+              "subject": "Same young East/Southeast Asian woman with long straight dark-brown/black hair parted near the center, bare-legged and barefoot.",
+              "subject_position_framing": "Full-body vertical 9:16 shot; subject centered horizontally and slightly lower/closer in frame than tile 2 (top of head ~19% from top, bare feet near bottom border ~92%-96% from top), straight-on frontal orientation.",
+              "tile": 5,
+              "timecode": "00:04.500",
+              "unresolvable_details": [
+                "Individual teeth, gum/tongue detail, and iris/pupil visibility inside her tightly squinted laughing eyes",
+                "Fine facial skin texture and individual hair strand separation against dark hair mass",
+                "Exact floral motif details on the sundress and knot structure of the front tie string",
+                "Individual fingernails, toenails, and wrist-band texture",
+                "Exact strap structure of the held flip-flops",
+                "Identities/features of the distant person and objects on the upper-right vendor cart, coastal buildings, and hilltop statue"
+              ],
+              "visible_defects": [
+                {
+                  "defect": "Held flip-flops warp and fuse into a curved, slipper-like mass with indistinct straps and blended gripping fingers.",
+                  "location": "Subject's right hand (viewer's left, around x=26%, y=63%-67% of tile)"
+                },
+                {
+                  "defect": "Outer toes of subject's right foot appear awkwardly splayed with softened/melted toe tips, and both feet sit side-by-side in a stiff stance.",
+                  "location": "Bottom center at subject's bare feet (x=40%-52%, y=91%-96% of tile)"
+                },
+                {
+                  "defect": "Open-mouth laugh shows softened tooth-row definition and slit-like squinted eyes with ambiguous eyelid crease detail at tile scale.",
+                  "location": "Subject's face (upper-center, around x=48%, y=23%-27% of tile)"
+                },
+                {
+                  "defect": "Distant bystander and wheeled vendor cart merge into indistinct shapes near the tile border.",
+                  "location": "Upper-right background shoreline (x=86%-99%, y=30%-35% of tile)"
+                }
+              ]
+            },
+            {
+              "action": "Standing near the water's edge with torso angled roughly three-quarters toward the viewer's left and head turned toward the camera, giving a soft closed-mouth smile and calm direct gaze with arms relaxed downward.",
+              "background": "Different coastal bay angle/cut from tiles 1-5: gentle white surf over shallow grey-green water, several dark wooden fishing boats anchored across the midground on both sides of the subject, hazy blue-grey mountain ridges/islands along the horizon, tiny dark specks in the midground water, and a pale hazy overcast/soft-blue sky.",
+              "clothing": "Loose cream/ivory ribbed knit button-front cardigan with subtle open-stitch detailing and front patch pockets, buttoned at the lower front over a white scoop-neck camisole/undershirt; woven tan/brown raffia/straw crochet shoulder tote bag hanging from her left shoulder (viewer's right); delicate thin necklace with a tiny pendant at the collarbone.",
+              "dominant_colours": [
+                "cream/ivory knitwear",
+                "pale hazy blue-white sky",
+                "muted grey-green/sage ocean water",
+                "tan/warm brown raffia tote and wet sand",
+                "dark brown/black hair"
+              ],
+              "label": "7 | 00:06.500",
+              "subject": "Same young East/Southeast Asian woman with long dark-brown/black hair parted slightly off-center and draped smoothly over her shoulders and back.",
+              "subject_position_framing": "Medium three-quarter/thigh-up vertical 9:16 portrait; subject centered horizontally occupying the lower three-quarters of the tile (top of head ~27% from top, cropped below cardigan pockets/upper thighs at bottom edge with right-hand fingers partially cut off at bottom-left).",
+              "tile": 7,
+              "timecode": "00:06.500",
+              "unresolvable_details": [
+                "Chain links and exact pendant shape/stone of the delicate collarbone necklace",
+                "Fine iris detail, eyelashes, and subtle skin texture on the face and neck",
+                "Individual knit yarn plies, button shapes/buttonholes along the lower cardigan placket, and fine crochet knot geometry on the straw tote bag",
+                "Full finger count and fingernail detail of the partially cropped right hand and occluded left hand",
+                "Whether the tiny dark specks in the shallow midground water are swimmers, buoys, or rocks",
+                "Boat hull markings, rigging lines, and any people aboard the distant anchored fishing boats"
+              ],
+              "visible_defects": [
+                {
+                  "defect": "Fingers emerging from the cream sleeve cuff are truncated by the bottom frame edge and look slightly narrow/indistinct.",
+                  "location": "Bottom-left corner at subject's right hand (x=8%-15%, y=95%-100% of tile)"
+                },
+                {
+                  "defect": "Woven tote bag shoulder straps partially blend tonally/texturally into the vertical ribbing of the cardigan, and small pointelle knit holes on the chest appear slightly asymmetric across the front panels.",
+                  "location": "Subject's left shoulder/upper arm and chest (x=45%-72%, y=55%-80% of tile)"
+                },
+                {
+                  "defect": "Ultra-thin necklace chain fragments/fades nearly into skin tone around the base of the neck.",
+                  "location": "Collarbone/neck area (x=43%-52%, y=49%-52% of tile)"
+                },
+                {
+                  "defect": "Hard visual/continuity cut relative to tiles 1-5 (different outfit, lighting, framing scale, and boat-filled bay background), with distant boat rigging and tiny specks in the water reduced to soft blobs.",
+                  "location": "Midground ocean horizon across full width (y=36%-46% of tile) and cross-sheet transition from tile 5 to tiles 6-8"
+                }
+              ]
+            }
+          ]
+        },
+        "diagnostics": [],
+        "eventCount": 11,
+        "droppedEvents": 0
+      },
+      "outcome": null
+    },
+    {
+      "mode": "m09c-ledger",
+      "timings": {
+        "contextStagingMs": 1,
+        "agyStartToFirstEventMs": 5089,
+        "firstEventToResultMs": 222789,
+        "totalMs": 259623,
+        "preStagingMs": 6482,
+        "postResultMs": 25262
+      },
+      "events": [
+        {
+          "ms": 4718.0571,
+          "event": "verifying"
+        },
+        {
+          "ms": 6501.5062,
+          "event": "spawned"
+        },
+        {
+          "ms": 11571.469,
+          "event": "init"
+        },
+        {
+          "ms": 14805.449799999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 28182.8106,
+          "event": "step_update"
+        },
+        {
+          "ms": 28184.5901,
+          "event": "step_update"
+        },
+        {
+          "ms": 28386.3354,
+          "event": "step_update"
+        },
+        {
+          "ms": 28394.5231,
+          "event": "step_update"
+        },
+        {
+          "ms": 28533.018,
+          "event": "step_update"
+        },
+        {
+          "ms": 28538.7414,
+          "event": "step_update"
+        },
+        {
+          "ms": 28602.9518,
+          "event": "step_update"
+        },
+        {
+          "ms": 28604.057099999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 28697.576399999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 28698.925199999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 28810.4093,
+          "event": "step_update"
+        },
+        {
+          "ms": 28813.1948,
+          "event": "step_update"
+        },
+        {
+          "ms": 28958.7061,
+          "event": "step_update"
+        },
+        {
+          "ms": 37797.0264,
+          "event": "step_update"
+        },
+        {
+          "ms": 37825.926900000006,
+          "event": "step_update"
+        },
+        {
+          "ms": 38217.159600000006,
+          "event": "step_update"
+        },
+        {
+          "ms": 38217.927500000005,
+          "event": "step_update"
+        },
+        {
+          "ms": 38350.02940000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 38350.2825,
+          "event": "step_update"
+        },
+        {
+          "ms": 75242.0076,
+          "event": "step_update"
+        },
+        {
+          "ms": 75247.2133,
+          "event": "step_update"
+        },
+        {
+          "ms": 75249.1017,
+          "event": "step_update"
+        },
+        {
+          "ms": 75251.06270000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 75258.7637,
+          "event": "step_update"
+        },
+        {
+          "ms": 75261.7265,
+          "event": "step_update"
+        },
+        {
+          "ms": 75261.9871,
+          "event": "step_update"
+        },
+        {
+          "ms": 212737.792,
+          "event": "step_update"
+        },
+        {
+          "ms": 213006.3928,
+          "event": "step_update"
+        },
+        {
+          "ms": 214772.0287,
+          "event": "step_update"
+        },
+        {
+          "ms": 230770.00199999998,
+          "event": "step_update"
+        },
+        {
+          "ms": 231338.6095,
+          "event": "step_update"
+        },
+        {
+          "ms": 234360.60369999998,
+          "event": "result"
+        },
+        {
+          "ms": 240222.47269999998,
+          "event": "exited"
+        }
+      ],
+      "supplier": {
+        "requestId": "m09c_assist_c1a01677c366bbabc1b54438da05a233",
+        "supplierId": "agy",
+        "contextFiles": [
+          {
+            "file": "05_Prompt_Engine_And_12Gate_Visual_QC/prompt-engine-qc/SKILL.md",
+            "sha256": "289470a82df51cafa0549ba21809cae429efbb2d4ff703314aecbeb0c7efda0b",
+            "bytes": 47554
+          },
+          {
+            "file": "05_Prompt_Engine_And_12Gate_Visual_QC/prompt-engine-qc/references/prompt-lessons-ledger.md",
+            "sha256": "e26d8bf29e88e72c0d7b0a08494d14490572c179d621295062773ed2d7dfda90",
+            "bytes": 49222
+          },
+          {
+            "file": "03_Cinematic_3D_Film_And_Series_Storytelling/cinematic-video-director-qc/references/universal-rules.md",
+            "sha256": "1712e76c6d1f1a4a3cf04d0c41736b2a938500a81da66afba2146744763a9542",
+            "bytes": 10569
+          },
+          {
+            "file": "03_Cinematic_3D_Film_And_Series_Storytelling/shot-production/references/omni-1.2-flash.md",
+            "sha256": "71dad03bfed3afe409a3c37e6022a5037ec546f47872d85280553fa4e861e34d",
+            "bytes": 11932
+          },
+          {
+            "file": "03_Cinematic_3D_Film_And_Series_Storytelling/cinematic-video-director-qc/standards/FLOW_CAPABILITY_PROFILE.md",
+            "sha256": "2b521ed939e39a7cdc1e59fe4c5b9ff9cc733637721d9a4ddf8de45462a235a2",
+            "bytes": 37984
+          },
+          {
+            "file": "echoo-shot-facts.json",
+            "sha256": "33b8a3994120865798fe8557fc44af74e01bbec7875eef5c3fa26f9795acc0d6",
+            "bytes": 2837
+          }
+        ],
+        "exitCode": 0,
+        "startedAt": "2026-11-15T06:42:36.972Z",
+        "durationMs": 253117,
+        "status": "completed",
+        "error": null,
+        "text": "{\"additionalAvoid\":[\"closing the book or placing a closed book on lap\",\"extra spoken words, greetings, self-introduction, or product pitch\",\"printed text, titles, logos, or graphics on the plain book cover\",\"unrequested props, coffee cups, or commercial products\",\"on-screen text overlays, subtitles, or camera watermarks\",\"background music or off-screen voice-over narration\",\"mouth moving during silent beats before 2.4s or after 6.0s\",\"waxy plastic skin smoothing or frozen statue posture\"],\"positiveText\":\"Vertical 9:16 medium shot, locked-off static camera on a 50mm lens at eye level, 8 seconds. Tiểu Hoa, with delicate, refined facial features and a warm, sunlit smile, sits comfortably beneath the canopy at the base of a broad, rough-barked tree trunk in a quiet green park. [0.0s - 2.4s] Tiểu Hoa holds a plain, unbranded matte-cover book (completely blank covers with zero printed text, logos, or graphics) above her lap; her left hand supports the spine while her right hand smoothly opens the front cover and parts a crisp cream paper page, her eyes following the opening page with a subtle neck tilt, gentle shoulder relaxation, and a quiet natural inhale while her lips stay closed. [2.4s - 6.0s] Keeping the plain book held comfortably open in both hands (left hand steadying the open left side, right thumb resting lightly on the lower right page margin), Tiểu Hoa lifts her gaze to look directly into the camera lens, her face brightening into a radiant smile, and speaks clearly in a sweet, charming Southern Vietnamese voice with natural lip, cheek, and jaw articulation, saying only this exact single line: \\\"Mình đọc một trang trước khi bắt đầu ngày mới.\\\" [6.0s - 8.0s] As the final syllable finishes, her lips close cleanly into a soft, lingering sunlit smile with natural blinks and a gentle breath exhale; the final frame holds on Tiểu Hoa maintaining warm eye contact with the lens while both hands keep the plain book open above her lap (strictly never closing the book). Directional morning sunlight filters through swaying overhead park leaves, casting dappled foliage gobo light and a natural 4:1 key-to-fill modeling shadow across Tiểu Hoa's cheekbone and jawline, with soft rim light catching the open paper edge against shallow-focus green foliage. Natural unpainted human skin with subtle zonal texture variation — fine visible pores across the nasal bridge and inner cheeks, softer matte jawline, and warm subsurface scattering, free of waxy plastic shine or beauty-filter smoothing. Audio: soft diegetic rustling of park tree leaves in a light breeze, a subtle crisp paper rustle as the cover opens, and Tiểu Hoa's close, natural Southern Vietnamese voice delivering only that single line once between 2.4s and 6.0s — silent closed lips before and after, zero extra greeting or product mention, zero voice-over, and zero background music.\",\"rationale\":\"Viết prompt tiếng Anh theo chuẩn Omni 1.2 Flash và Universal Rules, giữ nguyên nhãn bắt buộc \\\"Tiểu Hoa\\\" cùng nguyên văn câu thoại tiếng Việt duy nhất một lần (giọng dễ thương miền Nam, cấm thêm lời giới thiệu hay sản phẩm). Chia 8s thành 3 nhịp nhân quả trên khung dọc 9:16 trung cảnh máy tĩnh 50mm: [0.0s–2.4s] mở sách bìa trơn hoàn toàn không chữ/logo (khóa tay trái đỡ gáy, tay phải mở bìa theo LAW-PE-28), [2.4s–6.0s] ngước nhìn ống kính với nụ cười tỏa nắng và thoại khớp khẩu hình, [6.0s–8.0s] khép môi mỉm cười tự nhiên và giữ sách đang mở trên hai tay để nối mượt sang shot kế tiếp mà không lấy trước hành động khép sách. Bổ sung nắng sớm xuyên tán lá tỷ lệ 4:1, chất liệu da phân vùng tự nhiên (LAW-PE-27), âm thanh lá cây xào xạc nhẹ và bảo toàn trang phục/kiểu tóc/độ tuổi từ ảnh tham chiếu không suy diễn thêm.\",\"schemaVersion\":1}\n{\"additionalAvoid\":[\"closing the book or placing a closed book on lap\",\"extra spoken words, greetings, self-introduction, or product pitch\",\"printed text, titles, logos, or graphics on the plain book cover\",\"unrequested props, coffee cups, or commercial products\",\"on-screen text overlays, subtitles, or camera watermarks\",\"background music or off-screen voice-over narration\",\"mouth moving during silent beats before 2.4s or after 6.0s\",\"waxy plastic skin smoothing or frozen statue posture\"],\"positiveText\":\"Vertical 9:16 medium shot, locked-off static camera on a 50mm lens at eye level, 8 seconds. Tiểu Hoa, with delicate, refined facial features and a warm, sunlit smile, sits comfortably beneath the canopy at the base of a broad, rough-barked tree trunk in a quiet green park. [0.0s - 2.4s] Tiểu Hoa holds a plain, unbranded matte-cover book (completely blank covers with zero printed text, logos, or graphics) above her lap; her left hand supports the spine while her right hand smoothly opens the front cover and parts a crisp cream paper page, her eyes following the opening page with a subtle neck tilt, gentle shoulder relaxation, and a quiet natural inhale while her lips stay closed. [2.4s - 6.0s] Keeping the plain book held comfortably open in both hands (left hand steadying the open left side, right thumb resting lightly on the lower right page margin), Tiểu Hoa lifts her gaze to look directly into the camera lens, her face brightening into a radiant smile, and speaks clearly in a sweet, charming Southern Vietnamese voice with natural lip, cheek, and jaw articulation, saying only this exact single line: \\\"Mình đọc một trang trước khi bắt đầu ngày mới.\\\" [6.0s - 8.0s] As the final syllable finishes, her lips close cleanly into a soft, lingering sunlit smile with natural blinks and a gentle breath exhale; the final frame holds on Tiểu Hoa maintaining warm eye contact with the lens while both hands keep the plain book open above her lap (strictly never closing the book). Directional morning sunlight filters through swaying overhead park leaves, casting dappled foliage gobo light and a natural 4:1 key-to-fill modeling shadow across Tiểu Hoa's cheekbone and jawline, with soft rim light catching the open paper edge against shallow-focus green foliage. Natural unpainted human skin with subtle zonal texture variation — fine visible pores across the nasal bridge and inner cheeks, softer matte jawline, and warm subsurface scattering, free of waxy plastic shine or beauty-filter smoothing. Audio: soft diegetic rustling of park tree leaves in a light breeze, a subtle crisp paper rustle as the cover opens, and Tiểu Hoa's close, natural Southern Vietnamese voice delivering only that single line once between 2.4s and 6.0s — silent closed lips before and after, zero extra greeting or product mention, zero voice-over, and zero background music.\",\"rationale\":\"Viết prompt tiếng Anh chuẩn Omni 1.2 Flash (9:16, 8s, trung cảnh máy tĩnh 50mm), giữ nguyên nhãn \\\"Tiểu Hoa\\\" và đúng một câu thoại tiếng Việt giọng miền Nam. Chia 3 nhịp [0–2.4s] mở sách bìa trơn, [2.4–6s] nhìn máy quay cười tỏa nắng và thoại, [6–8s] khép môi giữ sách mở để không lấn sang hành động khép sách của shot sau, kèm nắng xuyên lá 4:1, da tự nhiên và tiếng lá xào xạc.\",\"schemaVersion\":1}\n",
+        "sessionId": "110bda3b-d843-46c7-bceb-422fbb4cc6d2",
+        "json": {
+          "additionalAvoid": [
+            "closing the book or placing a closed book on lap",
+            "extra spoken words, greetings, self-introduction, or product pitch",
+            "printed text, titles, logos, or graphics on the plain book cover",
+            "unrequested props, coffee cups, or commercial products",
+            "on-screen text overlays, subtitles, or camera watermarks",
+            "background music or off-screen voice-over narration",
+            "mouth moving during silent beats before 2.4s or after 6.0s",
+            "waxy plastic skin smoothing or frozen statue posture"
+          ],
+          "positiveText": "Vertical 9:16 medium shot, locked-off static camera on a 50mm lens at eye level, 8 seconds. Tiểu Hoa, with delicate, refined facial features and a warm, sunlit smile, sits comfortably beneath the canopy at the base of a broad, rough-barked tree trunk in a quiet green park. [0.0s - 2.4s] Tiểu Hoa holds a plain, unbranded matte-cover book (completely blank covers with zero printed text, logos, or graphics) above her lap; her left hand supports the spine while her right hand smoothly opens the front cover and parts a crisp cream paper page, her eyes following the opening page with a subtle neck tilt, gentle shoulder relaxation, and a quiet natural inhale while her lips stay closed. [2.4s - 6.0s] Keeping the plain book held comfortably open in both hands (left hand steadying the open left side, right thumb resting lightly on the lower right page margin), Tiểu Hoa lifts her gaze to look directly into the camera lens, her face brightening into a radiant smile, and speaks clearly in a sweet, charming Southern Vietnamese voice with natural lip, cheek, and jaw articulation, saying only this exact single line: \"Mình đọc một trang trước khi bắt đầu ngày mới.\" [6.0s - 8.0s] As the final syllable finishes, her lips close cleanly into a soft, lingering sunlit smile with natural blinks and a gentle breath exhale; the final frame holds on Tiểu Hoa maintaining warm eye contact with the lens while both hands keep the plain book open above her lap (strictly never closing the book). Directional morning sunlight filters through swaying overhead park leaves, casting dappled foliage gobo light and a natural 4:1 key-to-fill modeling shadow across Tiểu Hoa's cheekbone and jawline, with soft rim light catching the open paper edge against shallow-focus green foliage. Natural unpainted human skin with subtle zonal texture variation — fine visible pores across the nasal bridge and inner cheeks, softer matte jawline, and warm subsurface scattering, free of waxy plastic shine or beauty-filter smoothing. Audio: soft diegetic rustling of park tree leaves in a light breeze, a subtle crisp paper rustle as the cover opens, and Tiểu Hoa's close, natural Southern Vietnamese voice delivering only that single line once between 2.4s and 6.0s — silent closed lips before and after, zero extra greeting or product mention, zero voice-over, and zero background music.",
+          "rationale": "Viết prompt tiếng Anh chuẩn Omni 1.2 Flash (9:16, 8s, trung cảnh máy tĩnh 50mm), giữ nguyên nhãn \"Tiểu Hoa\" và đúng một câu thoại tiếng Việt giọng miền Nam. Chia 3 nhịp [0–2.4s] mở sách bìa trơn, [2.4–6s] nhìn máy quay cười tỏa nắng và thoại, [6–8s] khép môi giữ sách mở để không lấn sang hành động khép sách của shot sau, kèm nắng xuyên lá 4:1, da tự nhiên và tiếng lá xào xạc.",
+          "schemaVersion": 1
+        },
+        "diagnostics": [],
+        "eventCount": 37,
+        "droppedEvents": 0
+      },
+      "outcome": {
+        "ok": true,
+        "refusal": null
+      }
+    },
+    {
+      "mode": "m09c-no-ledger",
+      "timings": {
+        "contextStagingMs": 1,
+        "agyStartToFirstEventMs": 15187,
+        "firstEventToResultMs": 182945,
+        "totalMs": 281814,
+        "preStagingMs": 73762,
+        "postResultMs": 9919
+      },
+      "events": [
+        {
+          "ms": 15333.4019,
+          "event": "verifying"
+        },
+        {
+          "ms": 73785.5843,
+          "event": "spawned"
+        },
+        {
+          "ms": 88949.7245,
+          "event": "init"
+        },
+        {
+          "ms": 99448.0074,
+          "event": "step_update"
+        },
+        {
+          "ms": 108782.54,
+          "event": "step_update"
+        },
+        {
+          "ms": 108796.78169999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 109347.83499999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 109373.643,
+          "event": "step_update"
+        },
+        {
+          "ms": 109479.8005,
+          "event": "step_update"
+        },
+        {
+          "ms": 109510.7035,
+          "event": "step_update"
+        },
+        {
+          "ms": 109743.66219999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 109748.366,
+          "event": "step_update"
+        },
+        {
+          "ms": 109845.2,
+          "event": "step_update"
+        },
+        {
+          "ms": 109847.26819999999,
+          "event": "step_update"
+        },
+        {
+          "ms": 110098.1261,
+          "event": "step_update"
+        },
+        {
+          "ms": 124194.36630000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 124203.6302,
+          "event": "step_update"
+        },
+        {
+          "ms": 124237.95950000001,
+          "event": "step_update"
+        },
+        {
+          "ms": 124241.2784,
+          "event": "step_update"
+        },
+        {
+          "ms": 152538.32270000002,
+          "event": "step_update"
+        },
+        {
+          "ms": 152558.2708,
+          "event": "step_update"
+        },
+        {
+          "ms": 152562.5234,
+          "event": "step_update"
+        },
+        {
+          "ms": 152570.4034,
+          "event": "step_update"
+        },
+        {
+          "ms": 152575.76890000002,
+          "event": "step_update"
+        },
+        {
+          "ms": 152579.41470000002,
+          "event": "step_update"
+        },
+        {
+          "ms": 152587.83930000002,
+          "event": "step_update"
+        },
+        {
+          "ms": 152590.38270000002,
+          "event": "step_update"
+        },
+        {
+          "ms": 152638.7361,
+          "event": "step_update"
+        },
+        {
+          "ms": 258633.5276,
+          "event": "step_update"
+        },
+        {
+          "ms": 258803.2262,
+          "event": "step_update"
+        },
+        {
+          "ms": 258859.5972,
+          "event": "step_update"
+        },
+        {
+          "ms": 271834.36799999996,
+          "event": "step_update"
+        },
+        {
+          "ms": 271861.31799999997,
+          "event": "step_update"
+        },
+        {
+          "ms": 271894.3597,
+          "event": "result"
+        },
+        {
+          "ms": 277121.8762,
+          "event": "exited"
+        }
+      ],
+      "supplier": {
+        "requestId": "m09c_assist_c1a01677c366bbabc1b54438da05a233",
+        "supplierId": "agy",
+        "contextFiles": [
+          {
+            "file": "05_Prompt_Engine_And_12Gate_Visual_QC/prompt-engine-qc/SKILL.md",
+            "sha256": "289470a82df51cafa0549ba21809cae429efbb2d4ff703314aecbeb0c7efda0b",
+            "bytes": 47554
+          },
+          {
+            "file": "03_Cinematic_3D_Film_And_Series_Storytelling/cinematic-video-director-qc/references/universal-rules.md",
+            "sha256": "1712e76c6d1f1a4a3cf04d0c41736b2a938500a81da66afba2146744763a9542",
+            "bytes": 10569
+          },
+          {
+            "file": "03_Cinematic_3D_Film_And_Series_Storytelling/shot-production/references/omni-1.2-flash.md",
+            "sha256": "71dad03bfed3afe409a3c37e6022a5037ec546f47872d85280553fa4e861e34d",
+            "bytes": 11932
+          },
+          {
+            "file": "03_Cinematic_3D_Film_And_Series_Storytelling/cinematic-video-director-qc/standards/FLOW_CAPABILITY_PROFILE.md",
+            "sha256": "2b521ed939e39a7cdc1e59fe4c5b9ff9cc733637721d9a4ddf8de45462a235a2",
+            "bytes": 37984
+          },
+          {
+            "file": "echoo-shot-facts.json",
+            "sha256": "33b8a3994120865798fe8557fc44af74e01bbec7875eef5c3fa26f9795acc0d6",
+            "bytes": 2837
+          }
+        ],
+        "exitCode": 0,
+        "startedAt": "2026-11-15T06:48:37.152Z",
+        "durationMs": 208001,
+        "status": "completed",
+        "error": null,
+        "text": "{\"additionalAvoid\":[\"closing the book or placing it down on her lap\",\"extra spoken words, greetings, product mentions, or voice-over\",\"book cover text, titles, logos, or illustrations\",\"on-screen text, subtitles, captions, or camera watermarks\",\"background music or unscripted vocal sighs\",\"camera movement, panning, zooming, or cuts\",\"waxy plastic skin smoothing or water droplets on cheeks\",\"coffee cups, drinks, or studio reference backgrounds\"],\"positiveText\":\"Vertical 9:16 medium shot, 8s. Tiểu Hoa (corresponds to the attached character reference for her exact face, hairstyle, and wardrobe only—do not use any studio background or stiff standing pose from the reference; delicate, refined facial features and a warm, radiant sun-bright smile, with natural unpainted human skin showing subtle fine pores across the nasal bridge and inner cheeks, softer matte jawline texture, free of beauty-filter or waxy smoothing) sits comfortably at the base of a broad, rough-barked tree in a green park.\\n\\n[0.0s - 2.5s] Seated naturally against the base of the tree trunk with relaxed shoulders, Tiểu Hoa holds a plain, completely unbranded matte-cover book with zero title, lettering, or logo in both hands slightly above her lap. With gentle finger articulation, her right hand lifts the plain front cover and parts the cream paper pages smoothly open while her eyes glance briefly at the open spread on a calm inhale.\\n\\n[2.5s - 6.0s] Keeping the plain book cradled steadily open in both hands slightly above her lap, Tiểu Hoa lifts her gaze smoothly to look directly into the camera lens with a subtle, warm head micro-tilt as her eyes crinkle into her radiant sun-bright smile. Speaking directly to the camera in a sweet, charming Southern Vietnamese voice with natural lip-sync and gentle ribcage breath movement, she says only this exact Vietnamese line and nothing else: \\\"Mình đọc một trang trước khi bắt đầu ngày mới.\\\"\\n\\n[6.0s - 8.0s] After completing the spoken line, her lips settle into a lingering warm smile as she holds steady, friendly eye contact with the lens and lets out a quiet, relaxed breath while both hands continue holding the plain book open slightly above her lap—ending on her warm gaze with the book remaining open in her hands, never closing it or setting it down.\\n\\nEnvironment \\u0026 Lighting: Quiet morning park with layered green foliage and grass around the tree roots; soft directional morning sunlight filters through overhead leaves, casting natural 4:1 dappled light-and-shadow modeling across her cheekbones, jawline, and the open paper pages while a light breeze stirs the leaves behind her.\\n\\nCamera: Locked-off static medium shot on a 50mm lens at seated eye level in vertical 9:16 framing from lap up, keeping Tiểu Hoa, the tree trunk behind her, and the open plain book clearly framed throughout with zero pans, zooms, or cuts.\\n\\nAudio: Soft natural rustling of park tree leaves in a light breeze and a subtle paper page-opening foley supporting Tiểu Hoa's clear, sweet Southern Vietnamese voice speaking strictly \\\"Mình đọc một trang trước khi bắt đầu ngày mới.\\\" — zero voice-over, zero extra greeting or product mention, and zero background music.\",\"rationale\":\"Viết prompt tiếng Anh theo chuẩn các skill cho Omni 1.2 Flash nhưng giữ nguyên nhãn bắt buộc \\\"Tiểu Hoa\\\" và nguyên văn câu thoại tiếng Việt duy nhất bằng giọng dễ thương miền Nam. Liên kết ảnh tham chiếu nhân vật theo luật U13 và LAW-PE-20 (chỉ lấy gương mặt, kiểu tóc, trang phục từ reference mà không bịa tuổi/tóc/áo hay kéo theo nền/tư thế đứng cứng), áp dụng tả da phân vùng ánh sáng 4:1 (LAW-PE-27), chia nhịp cơ học xuyên suốt 8 giây trên khung trung cảnh 9:16 máy tĩnh 50mm với tiếng lá xào xạc nhẹ, và khóa trạng thái kết cảnh sách vẫn mở trên hai tay để nối khớp sang shot kế tiếp mà không khép sách sớm.\",\"schemaVersion\":1}\n{\"additionalAvoid\":[\"closing the book or placing it down on her lap\",\"extra spoken words, greetings, product mentions, or voice-over\",\"book cover text, titles, logos, or illustrations\",\"on-screen text, subtitles, captions, or camera watermarks\",\"background music or unscripted vocal sighs\",\"camera movement, panning, zooming, or cuts\",\"waxy plastic skin smoothing or water droplets on cheeks\",\"coffee cups, drinks, or studio reference backgrounds\"],\"positiveText\":\"Vertical 9:16 medium shot, 8s. Tiểu Hoa (corresponds to the attached character reference for her exact face, hairstyle, and wardrobe only—do not use any studio background or stiff standing pose from the reference; delicate, refined facial features and a warm, radiant sun-bright smile, with natural unpainted human skin showing subtle fine pores across the nasal bridge and inner cheeks, softer matte jawline texture, free of beauty-filter or waxy smoothing) sits comfortably at the base of a broad, rough-barked tree in a green park.\\n\\n[0.0s - 2.5s] Seated naturally against the base of the tree trunk with relaxed shoulders, Tiểu Hoa holds a plain, completely unbranded matte-cover book with zero title, lettering, or logo in both hands slightly above her lap. With gentle finger articulation, her right hand lifts the plain front cover and parts the cream paper pages smoothly open while her eyes glance briefly at the open spread on a calm inhale.\\n\\n[2.5s - 6.0s] Keeping the plain book cradled steadily open in both hands slightly above her lap, Tiểu Hoa lifts her gaze smoothly to look directly into the camera lens with a subtle, warm head micro-tilt as her eyes crinkle into her radiant sun-bright smile. Speaking directly to the camera in a sweet, charming Southern Vietnamese voice with natural lip-sync and gentle ribcage breath movement, she says only this exact Vietnamese line and nothing else: \\\"Mình đọc một trang trước khi bắt đầu ngày mới.\\\"\\n\\n[6.0s - 8.0s] After completing the spoken line, her lips settle into a lingering warm smile as she holds steady, friendly eye contact with the lens and lets out a quiet, relaxed breath while both hands continue holding the plain book open slightly above her lap—ending on her warm gaze with the book remaining open in her hands, never closing it or setting it down.\\n\\nEnvironment \\u0026 Lighting: Quiet morning park with layered green foliage and grass around the tree roots; soft directional morning sunlight filters through overhead leaves, casting natural 4:1 dappled light-and-shadow modeling across her cheekbones, jawline, and the open paper pages while a light breeze stirs the leaves behind her.\\n\\nCamera: Locked-off static medium shot on a 50mm lens at seated eye level in vertical 9:16 framing from lap up, keeping Tiểu Hoa, the tree trunk behind her, and the open plain book clearly framed throughout with zero pans, zooms, or cuts.\\n\\nAudio: Soft natural rustling of park tree leaves in a light breeze and a subtle paper page-opening foley supporting Tiểu Hoa's clear, sweet Southern Vietnamese voice speaking strictly \\\"Mình đọc một trang trước khi bắt đầu ngày mới.\\\" — zero voice-over, zero extra greeting or product mention, and zero background music.\",\"rationale\":\"Biên dịch sang tiếng Anh theo chuẩn Omni 1.2 Flash, giữ nguyên nhãn \\\"Tiểu Hoa\\\" và đúng câu thoại tiếng Việt giọng miền Nam. Khóa vai trò ảnh tham chiếu (U13, LAW-PE-20) mà không bịa tuổi/tóc/trang phục, tả da thực phân vùng và nắng sớm 4:1 (LAW-PE-27), chia nhịp vi chuyển động 8s trên máy tĩnh trung cảnh 50mm 9:16 kèm tiếng lá xào xạc, và giữ sách mở trên hai tay tới cuối shot để không lấn sang hành động khép sách của shot sau.\",\"schemaVersion\":1}\n",
+        "sessionId": "4886f4fd-1fa1-4a79-857a-cbceea319b98",
+        "json": {
+          "additionalAvoid": [
+            "closing the book or placing it down on her lap",
+            "extra spoken words, greetings, product mentions, or voice-over",
+            "book cover text, titles, logos, or illustrations",
+            "on-screen text, subtitles, captions, or camera watermarks",
+            "background music or unscripted vocal sighs",
+            "camera movement, panning, zooming, or cuts",
+            "waxy plastic skin smoothing or water droplets on cheeks",
+            "coffee cups, drinks, or studio reference backgrounds"
+          ],
+          "positiveText": "Vertical 9:16 medium shot, 8s. Tiểu Hoa (corresponds to the attached character reference for her exact face, hairstyle, and wardrobe only—do not use any studio background or stiff standing pose from the reference; delicate, refined facial features and a warm, radiant sun-bright smile, with natural unpainted human skin showing subtle fine pores across the nasal bridge and inner cheeks, softer matte jawline texture, free of beauty-filter or waxy smoothing) sits comfortably at the base of a broad, rough-barked tree in a green park.\n\n[0.0s - 2.5s] Seated naturally against the base of the tree trunk with relaxed shoulders, Tiểu Hoa holds a plain, completely unbranded matte-cover book with zero title, lettering, or logo in both hands slightly above her lap. With gentle finger articulation, her right hand lifts the plain front cover and parts the cream paper pages smoothly open while her eyes glance briefly at the open spread on a calm inhale.\n\n[2.5s - 6.0s] Keeping the plain book cradled steadily open in both hands slightly above her lap, Tiểu Hoa lifts her gaze smoothly to look directly into the camera lens with a subtle, warm head micro-tilt as her eyes crinkle into her radiant sun-bright smile. Speaking directly to the camera in a sweet, charming Southern Vietnamese voice with natural lip-sync and gentle ribcage breath movement, she says only this exact Vietnamese line and nothing else: \"Mình đọc một trang trước khi bắt đầu ngày mới.\"\n\n[6.0s - 8.0s] After completing the spoken line, her lips settle into a lingering warm smile as she holds steady, friendly eye contact with the lens and lets out a quiet, relaxed breath while both hands continue holding the plain book open slightly above her lap—ending on her warm gaze with the book remaining open in her hands, never closing it or setting it down.\n\nEnvironment & Lighting: Quiet morning park with layered green foliage and grass around the tree roots; soft directional morning sunlight filters through overhead leaves, casting natural 4:1 dappled light-and-shadow modeling across her cheekbones, jawline, and the open paper pages while a light breeze stirs the leaves behind her.\n\nCamera: Locked-off static medium shot on a 50mm lens at seated eye level in vertical 9:16 framing from lap up, keeping Tiểu Hoa, the tree trunk behind her, and the open plain book clearly framed throughout with zero pans, zooms, or cuts.\n\nAudio: Soft natural rustling of park tree leaves in a light breeze and a subtle paper page-opening foley supporting Tiểu Hoa's clear, sweet Southern Vietnamese voice speaking strictly \"Mình đọc một trang trước khi bắt đầu ngày mới.\" — zero voice-over, zero extra greeting or product mention, and zero background music.",
+          "rationale": "Biên dịch sang tiếng Anh theo chuẩn Omni 1.2 Flash, giữ nguyên nhãn \"Tiểu Hoa\" và đúng câu thoại tiếng Việt giọng miền Nam. Khóa vai trò ảnh tham chiếu (U13, LAW-PE-20) mà không bịa tuổi/tóc/trang phục, tả da thực phân vùng và nắng sớm 4:1 (LAW-PE-27), chia nhịp vi chuyển động 8s trên máy tĩnh trung cảnh 50mm 9:16 kèm tiếng lá xào xạc, và giữ sách mở trên hai tay tới cuối shot để không lấn sang hành động khép sách của shot sau.",
+          "schemaVersion": 1
+        },
+        "diagnostics": [],
+        "eventCount": 35,
+        "droppedEvents": 0
+      },
+      "outcome": {
+        "ok": true,
+        "refusal": null
+      }
+    }
+  ],
+  "latency": {
+    "sameRemainingContextHashes": true,
+    "ledgerBytes": 49222,
+    "withLedgerTotalBytes": 160098,
+    "withoutLedgerTotalBytes": 110876,
+    "conclusion": "Both M09C results validate. Removing ledger shortened first-event-to-result by 39.844 s but end-to-end was 22.191 s slower because preflight/startup varied. Staging was 1 ms. AI/CLI processing dominates; one pair does not isolate a causal ledger cost.",
+    "boundary": "Staging: workspace creation to supervised process invocation, including copies/hashes/schema. Startup: supervised process invocation to first raw NDJSON event. Work: first raw event to result event. Total: before skill lookup/check until validated result, including exit/cleanup/hash. Pre-staging time measured separately; not attributed to a specific readiness component."
+  },
+  "checks": {
+    "dialectTests": "14/14 PASS (tests/unit/supplier-cli-agy.test.ts)",
+    "spikeStrictTypecheck": "PASS",
+    "pythonAst": "PASS",
+    "lint": "Root ESLint cannot include tools/spikes (project service config); no root config changed. Scoped tsc used.",
+    "initialFailures": [
+      "TS mode possibly undefined (3 errors), fixed with empty-string default; strict tsc then PASS.",
+      "Initial Vitest in sandbox ran no tests: temporary baseline copies were collected and TEMP cache rename returned EPERM. Correct single-file invocation with tmp/temp/.tmp excluded and TEMP/TMP on D: passed.",
+      "ESLint sandbox timed out; unsandboxed result reported tool script outside tsconfig project."
+    ],
+    "noProductionSourceChanged": true
+  }
+}

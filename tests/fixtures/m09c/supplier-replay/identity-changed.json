@@ -1,0 +1,36 @@
+{
+  "fixtureVersion": 1,
+  "scenario": "identity-changed",
+  "supplierId": "agy",
+  "requestDigest": "8ab1d21049334da4f5946b6626602fc6e7ba3253c8a26a6bec0d7a566a282068",
+  "readiness": {
+    "state": "ready",
+    "checkedAt": "2026-11-02T00:00:00.000Z",
+    "identity": {
+      "sha256": "83363f1f2bbab005b66fc3ded78dea1159666286ba65b5d44c3afedefea91040",
+      "version": "1.4.11"
+    },
+    "capabilities": {
+      "supplierId": "agy",
+      "version": "1.4.11",
+      "streaming": "verified",
+      "json": "verified",
+      "sessions": "verified",
+      "fileContext": "documented",
+      "maxPromptBytes": 14000
+    },
+    "diagnostics": []
+  },
+  "result": {
+    "requestId": "replayed",
+    "supplierId": "agy",
+    "status": "failed",
+    "error": "supplier_identity_changed",
+    "exitCode": 1,
+    "startedAt": "2026-11-02T00:00:00.000Z",
+    "durationMs": 1200,
+    "diagnostics": [],
+    "eventCount": 3,
+    "droppedEvents": 0
+  }
+}

@@ -1,0 +1,363 @@
+.editor-root .editor-toolbar {
+  gap: 6px;
+}
+.editor-workflow-target {
+  min-width: 0;
+  flex: 1;
+}
+.editor-workflow-slot {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.editor-workflow-slot > .ui-button {
+  flex-shrink: 0;
+}
+.editor-workflow-navigation {
+  display: flex;
+  gap: 4px;
+}
+.editor-root .editor-workflow-slot .ui-button {
+  height: 28px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.editor-root .editor-scope-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 0;
+  flex: none;
+}
+.editor-root .editor-scope-controls > .ui-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.editor-root .editor-save {
+  margin-left: auto;
+  flex: none;
+}
+.editor-inspector-tabs {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  min-height: 34px;
+  background: var(--ed-panel);
+  border-bottom: 1px solid var(--ed-divider);
+  z-index: 3;
+}
+.editor-root .editor-inspector-tabs .ui-button {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 5px;
+  font-size: 12px;
+  gap: 4px;
+  flex: none;
+  white-space: nowrap;
+}
+.editor-inspector-content {
+  min-height: 0;
+  padding-top: 8px;
+}
+.editor-root .editor-mute-badge {
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ed-divider);
+  border-radius: 4px;
+  color: var(--ed-secondary);
+  flex: none;
+}
+.editor-root .editor-mute-badge.is-muted {
+  color: var(--ed-danger-text);
+}
+.editor-root .editor-track-budget {
+  font-size: 11px;
+  color: var(--ed-secondary);
+  margin: 4px 0;
+}
+.editor-audio-lanes {
+  position: relative;
+  min-width: 100%;
+}
+.editor-audio-row {
+  height: 30px;
+  position: relative;
+  border-top: 1px solid var(--ed-divider);
+}
+.editor-track-header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 148px;
+  height: 30px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px;
+  overflow: hidden;
+  background: var(--ed-panel);
+  font-size: 11px;
+  color: var(--ed-secondary);
+  z-index: 1;
+}
+.editor-track-header > span:not(.editor-mute-badge) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.editor-track-header small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.editor-audio-clip {
+  position: absolute;
+  top: 3px;
+  height: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--ed-teal);
+  background: var(--ed-panel);
+  border: 1px solid var(--ed-divider);
+  font-size: 11px;
+  padding: 2px 4px;
+}
+.editor-audio-playhead {
+  position: absolute;
+  width: 1px;
+  top: 0;
+  bottom: 0;
+  background: var(--ed-white);
+  pointer-events: none;
+  z-index: 2;
+}
+.editor-root .scene-lane.with-audio-lanes > header {
+  height: 28px;
+  flex-basis: 28px;
+  gap: 4px;
+  padding: 0 6px;
+}
+.with-audio-lanes .scene-canvas {
+  padding-left: 148px;
+  box-sizing: border-box;
+}
+.with-audio-lanes .editor-audio-lanes {
+  margin-left: -148px;
+  width: calc(100% + 148px);
+}
+.editor-root .with-audio-lanes .scene-block {
+  height: 64px;
+}
+.with-audio-lanes .scene-pictures,
+.with-audio-lanes .scene-block .cut-pictures {
+  height: 36px;
+}
+.with-audio-lanes .scene-blocks {
+  position: sticky;
+  top: 28px;
+  background: var(--ed-panel);
+  z-index: 2;
+}
+.with-audio-lanes .scene-ruler {
+  position: sticky;
+  top: 0;
+  background: var(--ed-panel);
+  z-index: 2;
+}
+.picture-lane-label {
+  position: absolute;
+  width: 148px;
+  left: -148px;
+  top: 0;
+  font-size: 11px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--ed-panel);
+}
+.editor-track-fold {
+  position: sticky;
+  bottom: 0;
+  font-size: 11px;
+  color: var(--ed-secondary);
+  background: var(--ed-panel);
+  padding: 2px 6px;
+  pointer-events: none;
+}
+.editor-root .scene-workspace.inspector-closed .scene-grid {
+  grid-template-columns: var(--library-width, 272px) minmax(0, 1fr);
+}
+.editor-root .scene-workspace.inspector-closed .scene-inspector {
+  display: none;
+}
+.editor-root .film-spans {
+  min-height: 64px;
+  height: 64px;
+  padding: 3px;
+}
+.editor-root .film-scroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+}
+.film-time-canvas {
+  min-width: 100%;
+  position: relative;
+}
+.editor-root .film-spans {
+  position: sticky;
+  top: 0;
+  padding: 0 0 0 148px;
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--ed-panel);
+  z-index: 2;
+  gap: 0;
+}
+.editor-root .film-span {
+  min-width: 24px;
+  max-width: none;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.film-picture-header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 148px;
+  padding: 6px;
+  box-sizing: border-box;
+  font-size: 11px;
+}
+.film-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ed-white);
+  pointer-events: none;
+  z-index: 3;
+}
+.editor-root .scene-lane .cut-strip {
+  overflow-y: auto;
+}
+.editor-root .picture-cut-timeline.with-shot-audio > header {
+  display: flex;
+  height: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  grid-template-rows: 28px;
+  overflow: hidden;
+}
+.editor-root .with-shot-audio .cut-strip {
+  overflow-y: auto;
+}
+.cut-picture-row {
+  display: contents;
+}
+.with-shot-audio .cut-canvas {
+  display: block;
+  padding: 0;
+}
+.editor-root .with-shot-audio .cut-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--ed-panel);
+}
+.with-shot-audio .cut-picture-row {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: var(--shot-picture-row, 64px);
+  padding-left: 148px;
+  box-sizing: border-box;
+  position: sticky;
+  top: var(--shot-ruler-row, 24px);
+  z-index: 3;
+  background: var(--ed-panel);
+}
+.editor-root .with-shot-audio .cut-block {
+  height: 100%;
+  position: relative;
+  top: auto;
+  background: var(--ed-panel);
+}
+.with-shot-audio .cut-canvas > .editor-audio-lanes {
+  position: absolute;
+  left: 0;
+  top: calc(var(--shot-ruler-row, 24px) + var(--shot-picture-row, 64px));
+  width: 100%;
+}
+.with-shot-audio .cut-picture-label {
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+@media (max-width: 1439px) {
+  .with-shot-audio {
+    --shot-ruler-row: 24px;
+    --shot-picture-row: 48px;
+  }
+}
+.editor-root .film-span {
+  padding: 0;
+}
+.editor-root .film-lane .film-select > * {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.editor-root .scene-library > .ui-button {
+  height: 28px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-root .film-select {
+  height: 36px;
+  min-height: 36px;
+  overflow: hidden;
+}
+.editor-scope-toggle {
+  display: inline-flex;
+}
+.editor-root .editor-scope select {
+  max-width: 180px;
+}
+.editor-root .editor-badge,
+.editor-root .editor-badge[data-kind='warn'] {
+  color: var(--ed-amber);
+}
+.editor-standalone-toolbar {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 1439px) {
+  .editor-workflow-navigation {
+    display: none;
+  }
+  .editor-root .editor-save[data-state='saved'] {
+    width: 8px;
+    overflow: hidden;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ed-teal);
+    font-size: 11px;
+  }
+  .editor-root .scene-workspace.inspector-closed .scene-grid {
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+}

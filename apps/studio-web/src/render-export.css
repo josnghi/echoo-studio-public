@@ -1,0 +1,150 @@
+.render-export {
+  padding: 1rem;
+  min-width: 0;
+  overflow: auto;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.render-preflight ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+}
+.render-preflight li {
+  border: 1px solid var(--ed-divider);
+  padding: 8px;
+  border-radius: 6px;
+  min-width: 0;
+}
+.render-preflight h4,
+.render-preflight p {
+  margin: 4px 0;
+}
+.render-preflight pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.render-blocker p {
+  font-size: 12px;
+}
+.render-blocker .ui-button {
+  white-space: normal;
+  min-height: 24px;
+  height: auto;
+}
+.editor-next {
+  font-size: 12px;
+}
+.editor-root .editor-stage-progress {
+  font: 11px var(--ed-mono);
+  margin-left: 4px;
+  color: var(--ed-secondary);
+}
+.editor-root .editor-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.editor-root .editor-scope select {
+  min-height: 24px;
+  height: 26px;
+  max-width: 92px;
+  padding: 2px;
+}
+.film-skeleton {
+  padding: 16px;
+  overflow: auto;
+  min-width: 0;
+}
+.scene-inspector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.scene-inspector-tabs .ui-button {
+  padding: 0 4px;
+  font-size: 11px;
+  min-height: 24px;
+  height: 24px;
+}
+.scene-inspector-tabs [aria-selected='true'] {
+  background: var(--ed-hover);
+  color: var(--ed-strong);
+}
+.scene-header .editor-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.scene-header .editor-next .ui-button {
+  flex-shrink: 0;
+}
+@media (max-width: 1100px) {
+  .editor-root .editor-modes button {
+    padding-inline: 5px;
+  }
+  .editor-root .editor-stage-progress {
+    font-size: 11px;
+    margin-left: 2px;
+  }
+  .editor-root .editor-breadcrumb > .ui-button:last-child {
+    max-width: 76px;
+  }
+}
+.render-export header h2 {
+  margin-block: 0 0.5rem;
+}
+.render-export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.render-export-controls label {
+  min-width: 0;
+  max-width: 100%;
+}
+.render-export-controls select {
+  max-width: 100%;
+}
+.render-export-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.render-export-list li {
+  border: 1px solid var(--border, #475569);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  min-width: 0;
+}
+.render-export-list progress {
+  display: block;
+  width: min(100%, 28rem);
+  margin-block: 0.5rem;
+}
+.render-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.render-export code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1366px) {
+  .render-export-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .render-export-controls select {
+    width: 100%;
+  }
+}

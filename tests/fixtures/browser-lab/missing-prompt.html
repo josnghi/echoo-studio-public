@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — missing prompt</title>
+<!--
+  The promoted submit control is still exact, but the prompt control disappeared. The ladder
+  succeeds and the adapter then reports `surface_changed`, leaving the page untouched.
+-->
+<main>
+  <form method="POST" action="/submit">
+    <button data-echoo-element-key="compose.submit" data-echoo-action="submit" type="submit">
+      Submit
+    </button>
+  </form>
+</main>

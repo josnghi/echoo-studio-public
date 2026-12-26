@@ -1,0 +1,62 @@
+# Dependencies and package-manager caches
+node_modules/
+.echoo-data/
+.echoo-data.staging-*/
+.npm-cache/
+.playwright-browsers/
+.pnpm-store/
+
+# Build, test, and tool output
+dist/
+dist-web/
+build/
+coverage/
+test-results/
+playwright-report/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Runtime state (must remain outside source)
+runtime/
+state/
+control-plane.discovery.json
+control-plane.discovery.json.tmp-*
+assets/
+generated-assets/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.wal
+*.shm
+*.log
+logs/
+
+# Sensitive and authentication material
+.env
+.env.*
+!.env.example
+*credential*
+*credentials*
+*cookie*
+*cookies*
+*browser-profile*
+*browser_profile*
+profiles/
+debug-dumps/
+diagnostic-dumps/
+*.har
+
+# Temporary/editor/OS files
+tmp/
+temp/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Cowork/Claude scratch output drop
+Claude outputs/

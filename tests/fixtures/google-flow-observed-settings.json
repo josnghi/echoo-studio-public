@@ -1,0 +1,58 @@
+{
+  "description": "Reduced from machine-observed Google Flow settings captures (surface-evidence compose_settings_* files, 2026-09-03 through 2026-09-16) and M04_FLOW_SURFACE_OBSERVATION.md. Radio and menu-item accessible names only, icon ligatures removed. The image list was also confirmed by the Product Owner's screenshot on 2026-09-16. Veo 3.1 Lite [Lower Priority] showed no resolution radio; its 720p was fixed in the settings chip. The video model menu was re-observed on 2026-09-27 in the refusal message of job_671338a6… and job_5b40c2c1… (FLOW-MODEL-CATALOG-01): Omni 1.1 Flash, Veo 3.1 - Lite, Veo 3.1 - Fast, Veo 3.1 - Quality; Veo 3.1 - Lite [Lower Priority] is no longer offered. The Veo 3.1 - Lite lists are the ones observed on the Lite surface under its earlier name, carried over by Product Owner decision; the settings readback still verifies every submit. The image model menu was re-observed by the Product Owner from Flow screenshots on 2026-10-14 (FLOW-MODEL-CATALOG-02): Nano Banana 2.1, Nano Banana 2 Lite, Nano Banana Pro; Nano Banana 2 is no longer offered. The same screenshots show the image aspect ratios and x1-x4 unchanged.",
+  "observedAt": "2026-10-14",
+  "image": {
+    "aspectRatios": ["16:9", "4:3", "1:1", "3:4", "9:16"],
+    "durations": [],
+    "resolutions": [],
+    "batchCounts": [1, 2, 3, 4],
+    "models": ["Nano Banana 2.1", "Nano Banana 2 Lite", "Nano Banana Pro"]
+  },
+  "video": {
+    "models": [
+      "Omni 1.2 Flash",
+      "Omni 1.1 Flash",
+      "Veo 3.1 - Lite",
+      "Veo 3.1 - Fast",
+      "Veo 3.1 - Quality"
+    ],
+    "byModel": {
+      "Omni 1.2 Flash": {
+        "evidence": "2026-11-07 verified model+mode matrix: slider 0..12, native index + 3 seconds, two agreeing readbacks per endpoint. Ingredients without references 3..15. Frames also observed 15 but Echoo restricts to 10 under PO D-248/KI-332; not a provider max claim. See OMNI_1_2_DISCOVERY_RESULT.md. Reference quotas unverified.",
+        "aspectRatios": ["16:9", "9:16"],
+        "durations": [
+          "3s",
+          "4s",
+          "5s",
+          "6s",
+          "7s",
+          "8s",
+          "9s",
+          "10s",
+          "11s",
+          "12s",
+          "13s",
+          "14s",
+          "15s"
+        ],
+        "resolutions": ["360p", "720p"],
+        "batchCounts": [1, 2, 3, 4],
+        "echooFramesMaxSeconds": 10
+      },
+      "Omni 1.1 Flash": {
+        "aspectRatios": ["16:9", "9:16"],
+        "durations": ["4s", "6s", "8s", "10s"],
+        "resolutions": ["360p", "720p"],
+        "batchCounts": [1, 2, 3, 4]
+      },
+      "Veo 3.1 - Lite": {
+        "aspectRatios": ["16:9", "9:16"],
+        "durations": ["4s", "6s", "8s"],
+        "resolutions": ["720p"],
+        "fixedResolution": true,
+        "batchCounts": [1, 2, 3, 4]
+      }
+    },
+    "referenceModes": ["Frames", "Ingredients"]
+  }
+}

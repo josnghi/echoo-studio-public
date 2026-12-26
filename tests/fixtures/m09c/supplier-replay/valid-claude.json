@@ -1,0 +1,42 @@
+{
+  "fixtureVersion": 1,
+  "scenario": "valid-claude",
+  "supplierId": "claude",
+  "requestDigest": "8ab1d21049334da4f5946b6626602fc6e7ba3253c8a26a6bec0d7a566a282068",
+  "readiness": {
+    "state": "ready",
+    "checkedAt": "2026-11-02T00:00:00.000Z",
+    "identity": {
+      "sha256": "3109507c8071452a2731f9a3a37eea0bb9bf5067e5b48c070dee23f2f7b54f83",
+      "version": "2.1.314"
+    },
+    "capabilities": {
+      "supplierId": "claude",
+      "version": "2.1.314",
+      "streaming": "verified",
+      "json": "verified",
+      "sessions": "verified",
+      "fileContext": "verified",
+      "maxPromptBytes": 1048576
+    },
+    "diagnostics": []
+  },
+  "result": {
+    "requestId": "replayed",
+    "supplierId": "claude",
+    "status": "completed",
+    "error": null,
+    "json": {
+      "schemaVersion": 1,
+      "positiveText": "Tiểu Hoa ngồi bên cửa sổ quán cà phê buổi sáng, nâng ly cà phê lên, trung cảnh, máy đứng yên, ánh nắng dịu.",
+      "additionalAvoid": ["ánh đèn neon"],
+      "rationale": "Gộp mô tả, máy quay và hành động thành một câu."
+    },
+    "exitCode": 0,
+    "startedAt": "2026-11-02T00:00:00.000Z",
+    "durationMs": 1200,
+    "diagnostics": [],
+    "eventCount": 3,
+    "droppedEvents": 0
+  }
+}

@@ -1,0 +1,194 @@
+.sidebar-toggle {
+  align-self: flex-end;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  padding: 6px 12px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.product-shell.sidebar-collapsed {
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+.sidebar-collapsed .product-sidebar {
+  padding: 8px 4px;
+  overflow-y: auto;
+}
+.sidebar-collapsed .brand-lockup {
+  padding: 6px 0 14px;
+  justify-content: center;
+}
+.sidebar-collapsed .brand-lockup > div,
+.sidebar-collapsed .nav-dev-badge {
+  display: none;
+}
+.sidebar-collapsed .primary-nav > button {
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 3px;
+  text-align: center;
+  font-size: 11px;
+}
+.sidebar-collapsed .sidebar-footer {
+  padding: 6px 0;
+  font-size: 11px;
+}
+.sidebar-collapsed .sidebar-preferences {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar-collapsed .theme-switch {
+  flex-wrap: wrap;
+}
+.sidebar-collapsed .connection-chip {
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 11px;
+}
+/* Compact rail: the popovers sit outside the rail; only their triggers occupy rail space. */
+.sidebar-collapsed .product-sidebar {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+.sidebar-collapsed .primary-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+.sidebar-collapsed .primary-nav > button {
+  flex-direction: row;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px;
+}
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .decision-badge {
+  display: none;
+}
+.sidebar-collapsed .brand-lockup {
+  padding: 4px;
+}
+.sidebar-collapsed .sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+.rail-presence,
+.rail-settings {
+  position: relative;
+}
+.rail-presence > summary,
+.rail-settings > summary {
+  display: none;
+}
+.sidebar-collapsed .rail-presence > summary,
+.sidebar-collapsed .rail-settings > summary {
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  list-style: none;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+.sidebar-collapsed .rail-popover {
+  position: absolute;
+  left: 52px;
+  bottom: 0;
+  width: 260px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 8px 24px var(--ed-shadow);
+  z-index: 60;
+  font-size: 13px;
+}
+.rail-presence summary i {
+  position: absolute;
+  right: 6px;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  background: var(--ed-unsaved);
+  border-radius: 50%;
+}
+.rail-presence summary i[data-unlocked='true'] {
+  background: var(--accent);
+}
+.sidebar-collapsed .connection-chip {
+  font-size: 0;
+  padding: 3px;
+  min-width: 0;
+}
+.sidebar-collapsed .sidebar-toggle {
+  align-self: center;
+  width: 40px;
+  height: 32px;
+  padding: 0;
+}
+
+/* Content-level deterministic draft summary. */
+.ai-draft-cut {
+  padding: 6px 12px;
+  flex: 0 0 auto;
+}
+.ai-cut-suggestions {
+  padding: 8px;
+  min-width: 0;
+}
+.ai-cut-proposal {
+  margin-top: 8px;
+  max-height: 480px;
+  overflow: auto;
+}
+.ai-cut-suggestions table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ai-cut-suggestions td,
+.ai-cut-suggestions th {
+  width: 50%;
+  vertical-align: top;
+  text-align: left;
+  padding: 8px;
+  border: 1px solid var(--border, #ddd);
+  overflow-wrap: anywhere;
+}
+.ai-cut-suggestions .editor-sequence {
+  max-width: 480px;
+}
+.ai-draft-cut details {
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 8px;
+  max-height: 240px;
+  overflow: auto;
+}
+.ai-draft-cut summary {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.ai-draft-cut li {
+  padding: 4px 0;
+}
+.ai-draft-cut li p {
+  margin: 2px 0 6px;
+  font-size: 12px;
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — compose (redesigned)</title>
+<!--
+  The same screen after a cosmetic redesign. The `data-echoo-*` hooks the exact locator relies on
+  are gone — a build tool renamed them — but the elements are still there, still in the same
+  container, still doing the same job, still with the same accessible names. This is the rung-2
+  fixture: exact fails, semantic recovers, and the element it recovers is provably the right one.
+-->
+<h1>Compose</h1>
+<form data-tracking-id="a91f3" method="POST" action="/submit">
+  <label for="prompt">Prompt</label>
+  <input
+    id="prompt"
+    name="prompt"
+    data-echoo-field="prompt"
+    aria-label="Prompt"
+    autocomplete="off"
+  />
+  <button data-echoo-element-key="compose.submit" type="submit" aria-label="Submit">Submit</button>
+</form>

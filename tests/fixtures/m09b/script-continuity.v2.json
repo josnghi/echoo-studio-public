@@ -1,0 +1,141 @@
+{
+  "schema_version": "echoo-script-v2",
+  "content": {
+    "title": "Một ngày của Tiểu Hoa",
+    "summary": "Tiểu Hoa đi từ quán cà phê ra biển rồi về phố đêm.",
+    "media_type": "video",
+    "default_aspect_ratio": "9:16",
+    "target_duration_sec": 60
+  },
+  "scenes": [
+    {
+      "order": 1,
+      "title": "Quán cà phê",
+      "narrative": "Tiểu Hoa gặp Minh ở quán cà phê quen.",
+      "character_hints": ["Tiểu Hoa", "Minh"],
+      "reference_requirements": [
+        { "type": "style", "label": "Tông màu ấm", "description": "Ánh sáng vàng buổi sáng." },
+        { "type": "other", "label": "Logo quán", "description": "Biển hiệu nhỏ trên tường." }
+      ],
+      "audio_notes": "Tiếng quán cà phê.",
+      "director": { "location": "Quán cà phê" },
+      "shots": [
+        {
+          "order": 1,
+          "duration_sec": 8,
+          "visual_description": "Tiểu Hoa ngồi bên cửa sổ, cầm ly cà phê.",
+          "camera": "Medium shot, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Young woman by a cafe window holding a coffee cup.",
+          "generation_notes": "",
+          "director": {
+            "characters": ["Tiểu Hoa"],
+            "wardrobe": ["Áo dài trắng"],
+            "props": ["Ly cà phê"],
+            "continuity": ["Ly cà phê ở tay phải"]
+          }
+        },
+        {
+          "order": 2,
+          "duration_sec": 8,
+          "visual_description": "Minh bước vào và ngồi đối diện Tiểu Hoa.",
+          "camera": "Wide shot, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "A young man joins the woman at the cafe table.",
+          "generation_notes": "",
+          "director": {
+            "characters": ["Tiểu Hoa", "Minh"],
+            "wardrobe": ["Áo dài trắng"],
+            "props": ["Ly cà phê"]
+          }
+        },
+        {
+          "order": 3,
+          "duration_sec": 12,
+          "visual_description": "Cận cảnh ly cà phê trên bàn.",
+          "camera": "Insert, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Insert of a coffee cup on a wooden table.",
+          "generation_notes": "",
+          "director": { "props": ["Ly cà phê"] }
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Bờ biển",
+      "narrative": "Tiểu Hoa đi dạo trên bờ biển, trời trở gió.",
+      "character_hints": ["Tiểu Hoa"],
+      "reference_requirements": [],
+      "audio_notes": "Tiếng sóng.",
+      "director": { "location": "Bờ biển" },
+      "shots": [
+        {
+          "order": 1,
+          "duration_sec": 8,
+          "visual_description": "Tiểu Hoa khoác áo đỏ bước trên cát.",
+          "camera": "Wide shot, tracking nhẹ.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Young woman in a red jacket walking on the beach.",
+          "generation_notes": "",
+          "director": { "characters": ["Tiểu Hoa"], "wardrobe": ["Áo khoác đỏ"] }
+        },
+        {
+          "order": 2,
+          "duration_sec": 8,
+          "visual_description": "Tiểu Hoa cởi áo khoác, để lộ áo dài trắng.",
+          "camera": "Medium shot, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Young woman in a white ao dai on the beach.",
+          "generation_notes": "",
+          "director": { "characters": ["Tiểu Hoa"], "wardrobe": ["Áo dài trắng"] }
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Phố đêm",
+      "narrative": "Tiểu Hoa về phố đêm và gặp Bà Tư.",
+      "character_hints": ["Tiểu Hoa"],
+      "reference_requirements": [],
+      "audio_notes": "Tiếng xe máy.",
+      "director": { "location": "Phố đêm" },
+      "shots": [
+        {
+          "order": 1,
+          "duration_sec": 8,
+          "visual_description": "Bà Tư dọn hàng bên đường.",
+          "camera": "Medium shot, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "An old street vendor packing up at night.",
+          "generation_notes": "",
+          "director": { "characters": ["Bà Tư"] }
+        },
+        {
+          "order": 2,
+          "duration_sec": 8,
+          "visual_description": "Tiểu Hoa mặc áo sơ mi xanh chào Bà Tư.",
+          "camera": "Medium close-up, máy đứng yên.",
+          "dialogue": "",
+          "voice_over": "",
+          "on_screen_text": "",
+          "storyboard_prompt": "Young woman in a blue shirt greeting a street vendor.",
+          "generation_notes": "",
+          "director": { "characters": ["Tiểu Hoa"], "wardrobe": ["Áo sơ mi xanh"] }
+        }
+      ]
+    }
+  ]
+}

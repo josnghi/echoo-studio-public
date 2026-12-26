@@ -1,0 +1,510 @@
+.editor-stage {
+  --take-0: var(--take-0);
+  --take-1: var(--take-1);
+  --take-2: var(--take-2);
+  --take-3: var(--take-3);
+  --take-4: var(--take-0);
+  --take-5: var(--take-1);
+  min-width: 0;
+}
+.product-main:has(.editor-stage) {
+  padding: 12px 18px;
+  height: 100dvh;
+  overflow: hidden;
+}
+.content-workspace:has(.editor-stage) .content-title {
+  margin: 4px 0;
+}
+.content-workspace:has(.editor-stage) h2 {
+  font-size: 20px;
+}
+.content-workspace:has(.editor-stage) .back-link {
+  margin-bottom: 4px;
+}
+.content-workspace:has(.editor-stage) .stage-tabs {
+  margin: 6px 0;
+  padding-bottom: 6px;
+}
+.editor-stage:has(.footage-visual) {
+  height: calc(100dvh - var(--editor-top, 230px));
+  gap: 6px;
+}
+.editor-stage .editor-toolbar {
+  gap: 8px;
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+.footage-visual.editor-footage {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: none;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+  align-items: stretch;
+}
+.footage-drawer {
+  min-height: 0;
+  overflow: auto;
+}
+.footage-drawer > summary {
+  display: none;
+}
+.footage-drawer .editor-library {
+  padding: 8px;
+  gap: 6px;
+  font-size: 11px;
+  height: 100%;
+  overflow: auto;
+}
+.editor-tree summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.editor-tree-take {
+  border-left: 3px solid;
+  padding-left: 4px;
+}
+.editor-tree-take label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+.editor-tree-take input[type='checkbox'] {
+  width: auto;
+}
+.footage-work {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.footage-preview {
+  min-height: 110px;
+  flex: 1 1 160px;
+  overflow: hidden;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.footage-preview .editor-viewer {
+  height: 100%;
+  border: 0;
+  padding: 5px 8px;
+  gap: 3px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(40px, 1fr) auto;
+}
+.footage-preview .editor-viewer-header {
+  grid-column: 1 / -1;
+  font-size: 11px;
+}
+.footage-preview .editor-viewer-header strong {
+  font-weight: 500;
+  color: var(--muted);
+}
+.footage-preview .editor-player {
+  grid-column: 1 / -1;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+}
+.footage-preview .editor-frame-controls {
+  font-size: 11px;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.footage-preview .editor-frame-controls > span {
+  flex: none;
+  order: 0;
+}
+.footage-preview .editor-io {
+  gap: 4px;
+}
+.footage-preview .editor-io button,
+.footage-preview .editor-frame-controls button {
+  padding: 2px 5px;
+  font-size: 11px;
+}
+.footage-preview .editor-sequence {
+  display: grid;
+  height: calc(100% - 18px);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.footage-preview .editor-sequence .editor-player {
+  max-height: 100%;
+  height: 100%;
+}
+.footage-preview figcaption,
+.footage-preview > small {
+  font-size: 11px;
+}
+.take-timelines {
+  flex: 0 0 auto;
+  max-height: 180px;
+  overflow: auto;
+}
+.take-timeline {
+  margin-bottom: 3px;
+  border-left: 3px solid var(--take-color);
+  padding-left: 6px;
+}
+.take-timeline header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.take-timeline header button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-weight: 600;
+}
+.take-ruler {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+.take-rail {
+  position: relative;
+  min-height: 24px;
+  background: color-mix(in srgb, var(--take-color) 8%, var(--paper-2));
+  touch-action: none;
+  cursor: crosshair;
+}
+.source-block {
+  position: absolute;
+  height: 18px;
+  border: 1px solid var(--take-color);
+  border-radius: 3px;
+  color: white;
+  background: var(--take-color);
+  padding: 0 2px;
+  font-size: 11px;
+  overflow: hidden;
+  z-index: 1;
+}
+.source-block[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 2;
+}
+.range-selection {
+  position: absolute;
+  inset-block: 0;
+  border: 2px dashed var(--ink);
+  pointer-events: none;
+  z-index: 4;
+}
+.range-selection.provisional {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--take-color) 20%, transparent) 4px 8px
+  );
+}
+.range-selection.editing {
+  border-style: solid;
+}
+.range-handle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 7px;
+  background: var(--ink);
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+.range-handle.in {
+  left: -4px;
+}
+.range-handle.out {
+  right: -4px;
+}
+.take-playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--signal);
+  z-index: 5;
+  pointer-events: none;
+}
+.pinned-range {
+  position: absolute;
+  inset-block: -2px;
+  border: 2px dashed var(--signal);
+  background: color-mix(in srgb, var(--signal) 12%, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+.segment-inspector {
+  flex: 0 0 auto;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper-2);
+  padding: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 11px;
+}
+.segment-inspector .editor-viewer {
+  display: contents;
+}
+.segment-inspector .editor-viewer-header {
+  flex: 1 0 100%;
+  font-size: 11px;
+}
+.segment-inspector .editor-viewer-header > button {
+  display: none;
+}
+.segment-inspector .editor-io-values {
+  font-size: 11px;
+  flex: 1 0 100%;
+}
+.segment-inspector .editor-viewer-actions,
+.segment-actions,
+.segment-fine,
+.segment-fine > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.segment-inspector button {
+  padding: 2px 5px;
+  font-size: 11px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.segment-inspector .editor-viewer-actions p {
+  display: none;
+}
+.segment-inspector .editor-tech {
+  margin-left: auto;
+}
+.segment-inspector .editor-tech[open],
+.archived-ranges[open] {
+  max-height: 100px;
+  overflow: auto;
+  flex-basis: 100%;
+}
+.archived-block {
+  color: var(--muted);
+  background: var(--paper);
+  padding: 3px;
+}
+.cut-timeline {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-2);
+  font-size: 11px;
+}
+.cut-timeline > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cut-timeline button {
+  font-size: 11px;
+  padding: 2px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.saved-cuts {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  max-height: 45px;
+}
+.saved-cuts article {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.cut-strip {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 5px 2px;
+}
+.cut-block {
+  border: 1px solid var(--take-color);
+  border-top-width: 4px;
+  background: color-mix(in srgb, var(--take-color) 10%, var(--paper-2));
+  border-radius: 3px;
+}
+.cut-block[data-selected='true'] {
+  outline: 2px solid var(--ink);
+}
+.cut-block > button {
+  border: 0;
+  display: block;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  white-space: normal;
+}
+.cut-block > div {
+  display: flex;
+}
+.cut-block small {
+  display: block;
+}
+.cut-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 3px;
+}
+.editor-notice {
+  font-size: 11px;
+  padding: 3px 6px;
+}
+@media (min-height: 950px) {
+  .footage-preview {
+    flex-basis: 290px;
+  }
+}
+@media (max-width: 1000px) {
+  .footage-visual.editor-footage {
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+  }
+  .footage-drawer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    max-width: 80%;
+  }
+  .footage-drawer > summary {
+    display: block;
+    font-size: 11px;
+    padding: 4px;
+    background: var(--paper-2);
+  }
+  .footage-drawer[open] {
+    max-height: 75%;
+    box-shadow: var(--shadow);
+  }
+  .footage-drawer:not([open]) nav {
+    display: none;
+  }
+  .footage-work {
+    padding-top: 28px;
+  }
+}
+
+/* Keep project context compact while the editor owns the workspace. */
+.project-surface:has(.editor-stage) .project-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 4px 0;
+}
+.project-surface:has(.editor-stage) .project-header > img,
+.project-surface:has(.editor-stage) .project-avatar-empty,
+.project-surface:has(.editor-stage) .project-header p {
+  display: none;
+}
+.project-surface:has(.editor-stage) .project-header h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.project-surface:has(.editor-stage) .project-header .button {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.project-surface:has(.editor-stage) .project-status-strip {
+  padding: 2px 0;
+  font-size: 11px;
+}
+.product-main:has(.editor-stage) .breadcrumb {
+  padding: 3px 8px;
+  margin-bottom: 5px;
+}
+.content-workspace:has(.editor-stage) .content-title .eyebrow {
+  display: none;
+}
+
+/* The breadcrumb already identifies the project while editing. */
+.project-surface:has(.editor-stage) > .project-header,
+.project-surface:has(.editor-stage) > .project-status-strip {
+  display: none;
+}
+.footage-preview .editor-viewer {
+  position: relative;
+}
+.footage-preview .editor-viewer > .field-note {
+  position: absolute;
+  bottom: 26px;
+  left: 12px;
+  font-size: 11px;
+  background: var(--paper-2);
+  z-index: 1;
+}
+.footage-preview .editor-frame-controls {
+  grid-column: 1;
+  grid-row: 3;
+}
+.footage-preview .editor-io {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.editor-size-S .footage-preview {
+  max-height: 150px;
+}
+.editor-size-M .footage-preview {
+  max-height: 300px;
+}
+.editor-size-L .footage-preview {
+  max-height: none;
+}
+
+.segment-inspector .editor-viewer-header {
+  flex: 1 1 240px;
+}
+.segment-inspector .editor-viewer > .field-note {
+  display: none;
+}
+
+.product-main:has(.editor-stage) > .back-link {
+  display: none;
+}
+.content-workspace:has(.editor-stage) {
+  position: relative;
+}
+.content-workspace:has(.editor-stage) > .back-link {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  z-index: 1;
+  font-size: 11px;
+}
+.content-workspace:has(.editor-stage) .content-title {
+  height: 26px;
+  margin: 2px 0;
+}
+.content-workspace:has(.editor-stage) .content-title h2 {
+  font-size: 15px;
+}
+.content-workspace:has(.editor-stage) .content-title > strong {
+  margin-right: 160px;
+  font-size: 11px;
+}

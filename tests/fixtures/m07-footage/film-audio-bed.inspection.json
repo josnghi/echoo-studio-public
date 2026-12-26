@@ -1,0 +1,19 @@
+{
+  "streams": [
+    {
+      "kind": "audio",
+      "codec": "pcm_f32le",
+      "width": null,
+      "height": null,
+      "pixelFormat": null,
+      "fps": "0/0",
+      "frames": "24",
+      "sampleRate": 48000,
+      "channels": 2,
+      "startTime": null,
+      "durationSamples": 96000
+    }
+  ],
+  "decodedSamples": 96000,
+  "firstAudioTime": 0
+}

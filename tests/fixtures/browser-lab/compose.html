@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — compose</title>
+<!--
+  A stand-in for a provider's composition screen. It is deliberately plain: this fixture exists so
+  the durable machinery can be exercised against a real out-of-process surface, not so it can
+  imitate any particular provider.
+
+  Every element the adapter touches carries a stable `data-echoo-*` attribute. That is not a
+  convenience for the test — it is the shape M03E will formalise, and it keeps this task honest
+  about the fact that the adapter is deterministic code and not something guessing at a page.
+-->
+<h1>Compose</h1>
+<!--
+  An egress beacon, substituted in only when the lab is started with a beacon origin. A page that
+  never tries to leave cannot demonstrate that leaving is prevented: without this, removing the
+  blocker would break no test that drives this page, because nothing on it wanted to go anywhere.
+  It fires both a fetch and an image load, so the block has to cover more than one request type.
+-->
+<!--__ECHOO_BEACON__-->
+<form data-echoo-form="compose" method="POST" action="/submit">
+  <label for="prompt">Prompt</label>
+  <input id="prompt" name="prompt" data-echoo-field="prompt" autocomplete="off" />
+  <button data-echoo-element-key="compose.submit" type="submit" data-echoo-action="submit">
+    Submit
+  </button>
+</form>

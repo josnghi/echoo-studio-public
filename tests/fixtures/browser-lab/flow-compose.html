@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — flow compose</title>
+<!--
+  A stand-in shaped like the **live** provider's composition screen rather than like the M03D
+  fixture. It exists so the attached-Chrome session can be driven end to end offline: the M03D page
+  is addressed by `data-echoo-*` hooks this repository invented, and a live adapter that only ever
+  worked against those would prove nothing about a page it did not write.
+
+  So every element here is addressed exactly as `GOOGLE_FLOW_SURFACE` addresses the real one — a
+  structurally bound contenteditable prompt, the observed neighbouring composer controls, the
+  observed readiness-bearing submit button, and machine-readable result markers. Nothing carries a
+  `data-echoo-*` attribute, because the live surface will not.
+-->
+<main>
+  <form method="POST" action="/submit">
+    <input type="text" value="Editable text" />
+    <input type="text" />
+    <input type="file" />
+    <div contenteditable="true"></div>
+    <div
+      id="prompt"
+      class="ProseMirror"
+      role="textbox"
+      contenteditable="true"
+      aria-multiline="true"
+    >
+      What do you want to create?
+    </div>
+    <button type="button" aria-haspopup="dialog" aria-expanded="false">add_2Create</button>
+    <button type="button">Agent</button>
+    <button type="button" aria-label="Settings trigger" aria-haspopup="menu" aria-expanded="false">
+      Video · 720p · 8scrop_16_9x2
+    </button>
+    <!-- Fixture transport only: contenteditable controls are not successful HTML form fields. -->
+    <input id="submitted-prompt" type="hidden" name="prompt" />
+    <button id="submit" aria-disabled="true">arrow_forwardCreate</button>
+  </form>
+  <!--
+    The result grid, shaped the way the live one was MACHINE-OBSERVED on 2026-09-05: a virtual
+    scroll container holding one `div.batch-container` per generation, each holding exactly that
+    generation's `flow-grid-tile-container` slots.
+
+    It matters that Create adds a container **in place** rather than navigating. The live surface
+    renders a moving `loading-percentage` and updates itself, which is why reload-as-read was
+    dropped; a fixture that navigated on submit would rehearse a different mechanism entirely and
+    would prove nothing about the one production uses (ENGINEERING_STANDARDS §13.1).
+  -->
+  <cdk-virtual-scroll-viewport class="tiles-container">
+    <div class="virtual-scroll-container"></div>
+  </cdk-virtual-scroll-viewport>
+</main>
+<script>
+  const prompt = document.querySelector('#prompt');
+  const submittedPrompt = document.querySelector('#submitted-prompt');
+  const submit = document.querySelector('#submit');
+  const submitMode = new URLSearchParams(location.search).get('submit');
+  if (submitMode === 'missing') submit.removeAttribute('aria-disabled');
+  if (submitMode === 'unknown') submit.setAttribute('aria-disabled', 'mixed');
+  if (submitMode === 'casing') submit.setAttribute('aria-disabled', 'FALSE');
+  prompt.addEventListener('input', () => {
+    submittedPrompt.value = prompt.textContent ?? '';
+    if (submitMode === null) submit.setAttribute('aria-disabled', 'false');
+  });
+
+  const grid = document.querySelector('.virtual-scroll-container');
+  const params = new URLSearchParams(location.search);
+  const batchCount = Number(params.get('batch') ?? '1');
+  const initialTileCount = Number(params.get('grid') ?? '0');
+  const frontInsert = params.get('front') === '1';
+  const surfaceOldIndex = Number(params.get('surfaceOld') ?? '-1');
+  const failFrom = Number(new URLSearchParams(location.search).get('failFrom') ?? '0');
+  const settleDelay = Number(new URLSearchParams(location.search).get('settleMs') ?? '250');
+
+  function existingTile(index) {
+    const token = `00000000-0000-4000-8000-${index.toString(16).padStart(12, '0')}`;
+    const tile = document.createElement('flow-grid-tile-container');
+    const videoTile = document.createElement('flow-video-tile');
+    const image = document.createElement('img');
+    image.setAttribute('data-media-id', token);
+    image.setAttribute('src', 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=');
+    videoTile.append(image);
+    tile.append(videoTile);
+    return tile;
+  }
+
+  let baselineBatch = null;
+  let surfaceOldTile = null;
+  let baselineFirstTile = null;
+  // A provider inventory item that exists outside the currently rendered virtual-scroll window.
+  // The DOM reader can finish its whole rendered range without seeing this older tile.
+  const virtualOffscreenTile =
+    params.get('virtualOffscreen') === '1' ? existingTile(initialTileCount + 1) : null;
+  if (initialTileCount > 0) {
+    baselineBatch = document.createElement('div');
+    baselineBatch.className = 'batch-container virtual-item-container';
+    const row = document.createElement('div');
+    row.className = 'batch-tiles-section tile-row';
+    const baselineTiles = [];
+    for (let index = 0; index < initialTileCount; index += 1) {
+      const tile = existingTile(index + 1);
+      baselineTiles.push(tile);
+      row.append(tile);
+    }
+    baselineBatch.append(row);
+    grid.append(baselineBatch);
+    baselineFirstTile = baselineTiles[0] ?? null;
+    surfaceOldTile = baselineTiles[surfaceOldIndex] ?? null;
+  }
+
+  window.surfaceVirtualOldTile = () => {
+    const row = baselineBatch?.querySelector('.tile-row');
+    if (!virtualOffscreenTile || !baselineFirstTile || !row) return false;
+    baselineFirstTile.remove();
+    row.prepend(virtualOffscreenTile);
+    return true;
+  };
+
+  function placeholder(ordinal) {
+    return (
+      '<flow-grid-tile-container class="mat-context-menu-trigger">' +
+      '<flow-tile-container><div class="container perlin-container">' +
+      '<div class="perlin-layer perlin-layer-1"></div>' +
+      '<div class="loading-percentage">' +
+      String(10 * ordinal) +
+      '%</div>' +
+      '</div></flow-tile-container></flow-grid-tile-container>'
+    );
+  }
+
+  document.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const batch = document.createElement('div');
+    batch.className = 'batch-container virtual-item-container';
+    let row = '';
+    for (let ordinal = 1; ordinal <= batchCount; ordinal += 1) row += placeholder(ordinal);
+    batch.innerHTML =
+      '<div class="batch-tiles-section"><div class="tile-row">' +
+      row +
+      '</div></div>' +
+      '<flow-batch-info></flow-batch-info>';
+    if (frontInsert) grid.prepend(batch);
+    else grid.append(batch);
+    fetch('/submit', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ prompt: submittedPrompt.value ?? '' }).toString(),
+    })
+      .then((response) => response.text())
+      .then((html) => {
+        const match = /data-tile-id="([^"]+)"/.exec(html);
+        const failure = /data-error-code=/.test(html);
+        const slots = batch.querySelectorAll('flow-grid-tile-container');
+        window.setTimeout(() => {
+          for (let index = 0; index < slots.length; index += 1) {
+            if (failure || index + 1 >= (failFrom || Infinity)) {
+              slots[index].innerHTML =
+                '<flow-tile-container><div class="container">' +
+                'Video generation failed. You have not been charged for this generation.' +
+                '</div></flow-tile-container>';
+              continue;
+            }
+            const identity =
+              (match ? match[1] : 'fe_id_unknown') + (index === 0 ? '' : '-' + String(index));
+            slots[index].setAttribute('data-tile-id', identity);
+            slots[index].innerHTML =
+              '<flow-tile-container><div class="container thumbnail">' +
+              '<flow-video-tile><video src="/media.mp4"></video></flow-video-tile>' +
+              '</div></flow-tile-container>';
+          }
+          if (surfaceOldTile && baselineFirstTile && batchCount > 0) {
+            baselineFirstTile.remove();
+            batch.after(surfaceOldTile);
+          }
+        }, settleDelay);
+      });
+  });
+</script>

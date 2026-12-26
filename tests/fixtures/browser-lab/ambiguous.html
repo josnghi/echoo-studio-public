@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — compose (ambiguous)</title>
+<!--
+  Three controls that all look plausibly like the submit button and none of which is distinguishable
+  from the others by anything the registry knows. Resolution must refuse: picking the first is
+  picking by document order, and document order is not evidence about which button spends money.
+-->
+<h1>Compose</h1>
+<form method="POST" action="/submit">
+  <label for="prompt">Prompt</label>
+  <input id="prompt" name="prompt" data-echoo-field="prompt" autocomplete="off" />
+  <button data-echoo-element-key="compose.submit.a" type="submit">Submit</button>
+  <button data-echoo-element-key="compose.submit.b" type="submit">Submit</button>
+  <button data-echoo-element-key="compose.submit.c" type="submit">Submit</button>
+</form>

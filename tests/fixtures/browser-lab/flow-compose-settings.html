@@ -1,0 +1,174 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — flow compose with a drivable settings popover</title>
+<!--
+  The Flow-shaped composer of `flow-compose.html`, plus a drivable settings popover. Video starts
+  on Frames; Ingredients exposes its composer trigger. Some variants deliberately omit the picker.
+
+  It exists for one guard (M06-1f §6): the reference-attachment step must refuse by name and leave
+  an evidence file behind. Reaching that step means getting past mode, model and settings readback
+  first, and `flow-compose.html` cannot — its settings trigger opens nothing, so a production
+  `runGeneration` refuses at `flow.compose.settings` long before it ever looks for a reference.
+
+  So the popover here carries the shapes M04 machine-observed, and only those: mode, aspect,
+  resolution, duration and outputs as `role="radio"` carrying `aria-checked`; the model behind a
+  `Select model family` trigger with `role="menuitem"` options; the icon ligatures the provider
+  prefixes to its visible names; and the settings chip whose text the readback compares against.
+
+  Reference-bearing lab requests use the existing Lite option/720p/8s controls.
+  The initial retired Omni trigger is deliberate: a model-selection-ignored variant
+  must still fail exact read-back rather than pass on an already-correct default.
+  The retired option is recognized but never authorized by the worker.
+
+  The picker itself is supplied only by selected helper variants; the bare fixture keeps a trigger
+  that cannot open a picker, for the existing reference-attachment refusal guard.
+-->
+<main>
+  <!-- Machine-observed composer boundary: attached-chrome-session.ts:1421–1425;
+       OMNI_1_2_REFERENCE_DISCOVERY.md:104. History and picker stay outside it. -->
+  <flow-base-prompt-box>
+    <form method="POST" action="/submit">
+      <div
+        id="prompt"
+        class="ProseMirror"
+        role="textbox"
+        contenteditable="true"
+        aria-multiline="true"
+      >
+        What do you want to create?
+      </div>
+      <button type="button" aria-haspopup="dialog" aria-expanded="false">add_2Create</button>
+      <button
+        id="ingredients-trigger"
+        type="button"
+        aria-label="Add ingredients to the prompt box"
+        aria-haspopup="true"
+        aria-expanded="false"
+        hidden
+      >
+        add_2
+      </button>
+      <button type="button">Agent</button>
+      <button
+        id="settings-trigger"
+        type="button"
+        aria-label="Settings trigger"
+        aria-haspopup="menu"
+        aria-expanded="false"
+      >
+        Video · 720p · 8s crop_16_9 x2
+      </button>
+      <!-- Fixture transport only: contenteditable controls are not successful HTML form fields. -->
+      <input id="submitted-prompt" type="hidden" name="prompt" />
+      <button id="submit" aria-disabled="true">arrow_forwardCreate</button>
+    </form>
+  </flow-base-prompt-box>
+
+  <flow-prompt-box-settings id="settings-panel" hidden>
+    <div role="radiogroup" aria-label="Mode">
+      <button type="button" role="radio" aria-checked="false">image Image</button>
+      <button type="button" role="radio" aria-checked="true">videocam Video</button>
+    </div>
+    <div id="reference-mode" role="radiogroup" aria-label="Reference mode">
+      <button type="button" role="radio" aria-checked="true">crop_free Frames</button>
+      <button type="button" role="radio" aria-checked="false">chrome_extension Ingredients</button>
+    </div>
+    <button
+      id="model-trigger"
+      type="button"
+      aria-label="Select model family"
+      aria-haspopup="menu"
+      aria-expanded="false"
+    >
+      volume_up Omni 1.1 Flash arrow_drop_down
+    </button>
+    <div id="model-menu" hidden>
+      <div role="menuitem">volume_up Omni 1.1 Flash</div>
+      <div role="menuitem">volume_up Veo 3.1 - Lite</div>
+      <div role="menuitem">volume_up Veo 3.1 - Fast</div>
+      <div role="menuitem">volume_up Veo 3.1 - Quality</div>
+    </div>
+    <div role="radiogroup" aria-label="Aspect ratio">
+      <button type="button" role="radio" aria-checked="true">crop_16_9 16:9</button>
+      <button type="button" role="radio" aria-checked="false">crop_9_16 9:16</button>
+    </div>
+    <div role="radiogroup" aria-label="Resolution">
+      <button type="button" role="radio" aria-checked="false">360p info</button>
+      <button type="button" role="radio" aria-checked="true">720p</button>
+    </div>
+    <div role="radiogroup" aria-label="Duration">
+      <button type="button" role="radio" aria-checked="true">8s</button>
+      <button type="button" role="radio" aria-checked="false">10s</button>
+    </div>
+    <div role="radiogroup" aria-label="Outputs">
+      <button type="button" role="radio" aria-checked="false">x1</button>
+      <button type="button" role="radio" aria-checked="true">x2</button>
+    </div>
+    <p>Generating will use 24 credits</p>
+  </flow-prompt-box-settings>
+
+  <cdk-virtual-scroll-viewport class="tiles-container">
+    <div class="virtual-scroll-container"></div>
+  </cdk-virtual-scroll-viewport>
+</main>
+<script>
+  const settingsTrigger = document.querySelector('#settings-trigger');
+  const panel = document.querySelector('#settings-panel');
+  const modelTrigger = document.querySelector('#model-trigger');
+  const modelMenu = document.querySelector('#model-menu');
+  const ingredientTrigger = document.querySelector('#ingredients-trigger');
+  const referenceMode = document.querySelector('#reference-mode');
+  function syncIngredientTrigger() {
+    ingredientTrigger.hidden =
+      referenceMode.querySelector('[aria-checked="true"]')?.textContent.trim() !==
+      'chrome_extension Ingredients';
+  }
+
+  function setModelMenu(open) {
+    modelMenu.hidden = !open;
+    modelTrigger.setAttribute('aria-expanded', String(open));
+  }
+  function setPanel(open) {
+    panel.hidden = !open;
+    settingsTrigger.setAttribute('aria-expanded', String(open));
+    if (!open) setModelMenu(false);
+  }
+  settingsTrigger.addEventListener('click', () => setPanel(panel.hidden));
+  modelTrigger.addEventListener('click', () => setModelMenu(modelMenu.hidden));
+  // Escape closes the popover, which is how the adapter puts the surface back as it found it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setPanel(false);
+  });
+  for (const item of modelMenu.querySelectorAll('[role="menuitem"]')) {
+    item.addEventListener('click', () => {
+      modelTrigger.textContent = item.textContent.trim() + ' arrow_drop_down';
+      setModelMenu(false);
+    });
+  }
+
+  // Exactly one checked option per group, the way the provider's own controls behave.
+  for (const group of document.querySelectorAll('[role="radiogroup"]')) {
+    group.addEventListener('click', (event) => {
+      const option = event.target.closest('[role="radio"]');
+      if (!option) return;
+      for (const sibling of group.querySelectorAll('[role="radio"]')) {
+        sibling.setAttribute('aria-checked', String(sibling === option));
+      }
+      if (group === referenceMode) syncIngredientTrigger();
+    });
+  }
+
+  const prompt = document.querySelector('#prompt');
+  const submittedPrompt = document.querySelector('#submitted-prompt');
+  const submit = document.querySelector('#submit');
+  // The placeholder is ordinary DOM text until something is typed, and then it is gone (M04 records
+  // this about the live composer). Without this the offline editor kept it and every typed prompt
+  // read back with the placeholder in front, which no real composer does.
+  prompt.addEventListener('beforeinput', () => {
+    if (prompt.textContent.trim() === 'What do you want to create?') prompt.replaceChildren();
+  });
+  prompt.addEventListener('input', () => {
+    submittedPrompt.value = prompt.textContent ?? '';
+    submit.setAttribute('aria-disabled', prompt.textContent ? 'false' : 'true');
+  });
+</script>

@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": ".",
+    "declaration": true,
+    "sourceMap": true,
+    "types": ["node"]
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "coverage",
+    "dist-web",
+    "apps/studio-web",
+    "tests/helpers",
+    "tests/unit",
+    "tests/integration"
+  ]
+}

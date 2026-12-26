@@ -1,0 +1,268 @@
+{
+  "content": {
+    "contractVersion": 1,
+    "id": "studio_content_<1>",
+    "projectId": "project_<1>",
+    "contentDate": "2026-10-14",
+    "title": "Golden content",
+    "kind": "image",
+    "scriptId": "koc_script_<1>",
+    "sceneCount": 2,
+    "completedSceneCount": 1,
+    "state": "in_progress",
+    "revision": 2,
+    "createdAt": "2026-08-21T00:00:00.000Z",
+    "updatedAt": "2026-08-21T00:00:00.000Z",
+    "defaultFormat": {
+      "kind": "image",
+      "aspect": "9:16",
+      "duration": null,
+      "resolution": null
+    },
+    "sceneCharacterIds": {
+      "1": ["studio_character_<1>"]
+    },
+    "sceneDetails": {
+      "1": {
+        "sceneOrder": 1,
+        "title": "",
+        "characterHints": [],
+        "dialogue": "",
+        "voiceOver": "",
+        "onScreenText": "",
+        "camera": "",
+        "audioNotes": "",
+        "storyboardPrompt": "",
+        "generationNotes": "",
+        "durationCompatibility": "unknown",
+        "referenceRequirements": [],
+        "storyboardFrame": {
+          "assetId": "asset_<1>",
+          "providerId": "google_flow",
+          "model": "Nano Banana 2",
+          "createdAt": "2026-08-21T00:00:00.000Z",
+          "chosenBy": "generation",
+          "jobId": "job_<1>"
+        }
+      },
+      "2": {
+        "sceneOrder": 2,
+        "title": "",
+        "characterHints": [],
+        "dialogue": "",
+        "voiceOver": "",
+        "onScreenText": "",
+        "camera": "",
+        "audioNotes": "",
+        "storyboardPrompt": "",
+        "generationNotes": "",
+        "durationCompatibility": "unknown",
+        "referenceRequirements": [],
+        "storyboardFrame": null
+      }
+    }
+  },
+  "list": [
+    {
+      "contractVersion": 1,
+      "id": "studio_content_<1>",
+      "projectId": "project_<1>",
+      "contentDate": "2026-10-14",
+      "title": "Golden content",
+      "kind": "image",
+      "scriptId": "koc_script_<1>",
+      "sceneCount": 2,
+      "completedSceneCount": 1,
+      "state": "in_progress",
+      "revision": 2,
+      "createdAt": "2026-08-21T00:00:00.000Z",
+      "updatedAt": "2026-08-21T00:00:00.000Z",
+      "defaultFormat": {
+        "kind": "image",
+        "aspect": "9:16",
+        "duration": null,
+        "resolution": null
+      },
+      "sceneCharacterIds": {
+        "1": ["studio_character_<1>"]
+      },
+      "sceneDetails": {
+        "1": {
+          "sceneOrder": 1,
+          "title": "",
+          "characterHints": [],
+          "dialogue": "",
+          "voiceOver": "",
+          "onScreenText": "",
+          "camera": "",
+          "audioNotes": "",
+          "storyboardPrompt": "",
+          "generationNotes": "",
+          "durationCompatibility": "unknown",
+          "referenceRequirements": [],
+          "storyboardFrame": {
+            "assetId": "asset_<1>",
+            "providerId": "google_flow",
+            "model": "Nano Banana 2",
+            "createdAt": "2026-08-21T00:00:00.000Z",
+            "chosenBy": "generation",
+            "jobId": "job_<1>"
+          }
+        },
+        "2": {
+          "sceneOrder": 2,
+          "title": "",
+          "characterHints": [],
+          "dialogue": "",
+          "voiceOver": "",
+          "onScreenText": "",
+          "camera": "",
+          "audioNotes": "",
+          "storyboardPrompt": "",
+          "generationNotes": "",
+          "durationCompatibility": "unknown",
+          "referenceRequirements": [],
+          "storyboardFrame": null
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "sceneOrder": 1,
+      "sceneLabel": "Tiểu Hoa bước ra sân khấu.",
+      "requestedOutputCount": 3,
+      "usableOutputCount": 3,
+      "generations": [
+        {
+          "contractVersion": 1,
+          "projectId": "project_<1>",
+          "jobId": "job_<1>",
+          "providerId": "google_flow",
+          "providerDisplayName": "Google Flow",
+          "needsLiveBrowser": true,
+          "targetKind": "storyboard",
+          "canDiscard": false,
+          "canRecoverResult": false,
+          "state": "succeeded",
+          "terminal": true,
+          "failure": null,
+          "requestedOutputCount": 1,
+          "usableOutputCount": 1,
+          "candidates": [
+            {
+              "resultId": "provider_result_<1>",
+              "ordinal": 1,
+              "disposition": "completed",
+              "progress": null,
+              "providerMessage": null,
+              "providerMessageSource": null,
+              "assetId": "asset_<1>",
+              "mimeType": "image/jpeg",
+              "usable": true
+            }
+          ],
+          "createdAt": "2026-08-21T00:00:00.000Z",
+          "runs": [
+            {
+              "attemptNumber": 1,
+              "startedAt": "2026-08-21T00:00:00.000Z",
+              "finishedAt": "2026-08-21T00:00:00.000Z"
+            }
+          ],
+          "retryOfJobId": null,
+          "execution": {
+            "mediaType": "image",
+            "model": "Nano Banana 2",
+            "aspectRatio": "9:16",
+            "batchCount": 1
+          },
+          "updatedAt": "2026-08-21T00:00:00.000Z"
+        },
+        {
+          "contractVersion": 1,
+          "projectId": "project_<1>",
+          "jobId": "job_<2>",
+          "providerId": "google_flow",
+          "providerDisplayName": "Google Flow",
+          "needsLiveBrowser": true,
+          "targetKind": "content_result",
+          "canDiscard": false,
+          "canRecoverResult": false,
+          "state": "succeeded",
+          "terminal": true,
+          "failure": null,
+          "requestedOutputCount": 2,
+          "usableOutputCount": 2,
+          "candidates": [
+            {
+              "resultId": "provider_result_<2>",
+              "ordinal": 1,
+              "disposition": "completed",
+              "progress": null,
+              "providerMessage": null,
+              "providerMessageSource": null,
+              "assetId": "asset_<2>",
+              "mimeType": "image/jpeg",
+              "usable": true
+            },
+            {
+              "resultId": "provider_result_<3>",
+              "ordinal": 2,
+              "disposition": "completed",
+              "progress": null,
+              "providerMessage": null,
+              "providerMessageSource": null,
+              "assetId": "asset_<3>",
+              "mimeType": "image/jpeg",
+              "usable": true
+            }
+          ],
+          "createdAt": "2026-08-21T00:00:01.000Z",
+          "runs": [
+            {
+              "attemptNumber": 1,
+              "startedAt": "2026-08-21T00:00:01.000Z",
+              "finishedAt": "2026-08-21T00:00:01.000Z"
+            }
+          ],
+          "retryOfJobId": null,
+          "execution": {
+            "mediaType": "image",
+            "model": "Nano Banana 2",
+            "aspectRatio": "9:16",
+            "batchCount": 2
+          },
+          "updatedAt": "2026-08-21T00:00:01.000Z"
+        }
+      ]
+    },
+    {
+      "sceneOrder": 2,
+      "sceneLabel": "Tiểu Hoa cúi chào.",
+      "requestedOutputCount": 0,
+      "usableOutputCount": 0,
+      "generations": []
+    }
+  ],
+  "draft": {
+    "contentId": "studio_content_<1>",
+    "sceneOrder": 1,
+    "targetKind": "storyboard",
+    "configuration": {
+      "providerId": "google_flow",
+      "model": "Nano Banana 2",
+      "aspect": "9:16",
+      "resolution": "",
+      "duration": "",
+      "batchCount": 1,
+      "budget": 40,
+      "promptOverride": null,
+      "pickedReferenceKeys": [],
+      "detachedKeys": []
+    },
+    "revision": 1,
+    "createdAt": "2026-08-21T00:00:00.000Z",
+    "updatedAt": "2026-08-21T00:00:00.000Z"
+  }
+}

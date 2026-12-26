@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — compose (reworded)</title>
+<!--
+  A deeper redesign: the hooks are gone *and* the accessible names were rewritten, so both the
+  exact locator and the semantic one miss. What survives is the structure — a submit-typed control
+  inside the composition form, next to the same neighbouring labels — which is exactly what the
+  fingerprint describes. This is the rung-3 fixture.
+-->
+<h1>Compose</h1>
+<form method="POST" action="/submit">
+  <label for="prompt">Prompt</label>
+  <input id="prompt" name="prompt" data-echoo-field="prompt" autocomplete="off" />
+  <button data-echoo-element-key="compose.submit" type="submit">Start generating</button>
+</form>

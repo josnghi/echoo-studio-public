@@ -1,0 +1,31 @@
+export function compositionItems(d: Document, g: Group): Record<string, unknown[]> {
+  const clipIds = new Set(g.mapping.clips.map(([, id]) => id));
+  const trackIds = new Set(g.mapping.tracks.map(([, id]) => id));
+  const selected = (kind: keyof Group['mapping'], items: Array<{ id: string }>) => {
+    const ids = new Set((g.mapping[kind] ?? []).map(([, id]) => id));
+    return items.filter(
+      (v) =>
+        ids.has(v.id) ||
+        ('compositionGroupId' in v && v.compositionGroupId === g.id) ||
+        ('trackId' in v && trackIds.has(String(v.trackId))) ||
+        ('clipIds' in v && (v.clipIds as string[]).some((id) => clipIds.has(id))) ||
+        ('fromClipId' in v &&
+          (clipIds.has(String(v.fromClipId)) ||
+            ('toClipId' in v && clipIds.has(String(v.toClipId))))) ||
+        ('dialogueSources' in v &&
+          [
+            ...(v as Document['ducking'][number]).dialogueSources,
+            ...(v as Document['ducking'][number]).destinations,
+          ].some((e) => (e.kind === 'clip' ? clipIds.has(e.id) : trackIds.has(e.id)))),
+    );
+  };
+  return {
+    clips: selected('clips', d.clips),
+    tracks: selected('tracks', d.tracks),
+    links: selected('links', d.linkedGroups),
+    transitions: selected('transitions', d.transitions),
+    markers: selected('markers', d.markers),
+    ducking: selected('ducking', d.ducking),
+    groups: [g, ...selected('groups', d.compositionGroups)],
+  };
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — flow sign-in</title>
+<!--
+  The wall the first real M04A readiness run actually met. It is shaped like Google's sign-in form
+  as `GOOGLE_FLOW_SURFACE.signInSelectors` describes it, so the "the attached browser is not signed
+  in" path is reachable offline and is a state a test can assert rather than a story.
+-->
+<main>
+  <form action="https://accounts.google.com/ServiceLogin" method="POST">
+    <label for="identifier">Email</label>
+    <input id="identifier" type="email" name="identifier" autocomplete="off" />
+    <button type="submit">Next</button>
+  </form>
+</main>

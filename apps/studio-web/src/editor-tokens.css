@@ -1,0 +1,295 @@
+/* Visual V10: one dark scope. Studio theme and rail remain outside it. */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/vietnamese-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+@import '@fontsource/ibm-plex-sans/vietnamese-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-sans/vietnamese-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+@import '@fontsource/ibm-plex-mono/vietnamese-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+@import '@fontsource/ibm-plex-mono/vietnamese-500.css';
+
+:is(.editor-root, .editor-overlay) {
+  color-scheme: dark;
+  --ed-deep: #0d0e10;
+  --ed-well: #08090a;
+  --ed-base: #121316;
+  --ed-panel: #16181b;
+  --ed-raised: #1b1d21;
+  --ed-control: #262a30;
+  --ed-hover: #2e333a;
+  --ed-dialog: #1d2024;
+  --ed-divider: #23262b;
+  --ed-border: #2e3238;
+  --ed-control-border: #363b42;
+  --ed-text: #e7e8ea;
+  --ed-strong: #f2f3f4;
+  --ed-body: #c9cdd2;
+  --ed-secondary: #a3aab2;
+  --ed-tertiary: #8d949c;
+  --ed-teal: #3fbfa6;
+  --ed-on-teal: #0a1f1b;
+  --ed-accent: #6fd9c3;
+  --ed-amber: #e0a34a;
+  --ed-unsaved: #ebb86b;
+  --ed-danger: #f08a8a;
+  --ed-danger-text: #f4a3a3;
+  --ed-white: #ffffff;
+  --ed-shadow: rgba(0, 0, 0, 0.3);
+  --ed-danger-wash: color-mix(in srgb, var(--ed-danger) 40%, transparent);
+  --ed-overlay: rgba(5, 6, 8, 0.62);
+  --ed-selection: 0 0 0 4px rgba(255, 255, 255, 0.18);
+  --ed-font: 'IBM Plex Sans', sans-serif;
+  --ed-mono: 'IBM Plex Mono', monospace;
+  --take-0: #5b9bea;
+  --take-1: #d77fb3;
+  --take-2: #a08cf0;
+  --take-3: #9cc25b;
+  --take-4: var(--take-0);
+  --take-5: var(--take-1);
+  --take-alpha-low: 8%;
+  --take-alpha-mid: 40%;
+  --take-alpha-high: 60%;
+  --paper: var(--ed-base);
+  --paper-2: var(--ed-raised);
+  --ink: var(--ed-text);
+  --ink-2: var(--ed-secondary);
+  --muted: var(--ed-secondary);
+  --rule: var(--ed-divider);
+  --accent: var(--ed-teal);
+  --ui-success: var(--ed-teal);
+  --ui-warning: var(--ed-amber);
+  --ui-danger: var(--ed-danger);
+  --ui-lg: 36px;
+  --ui-focus: 0 0 0 2px var(--ed-base), 0 0 0 4px var(--ed-accent);
+  background: var(--ed-base);
+  color: var(--ed-text);
+  font: 400 13px/1.4 var(--ed-font);
+}
+:is(.editor-root, .editor-overlay) :is(button, input, select, textarea) {
+  font-family: var(--ed-font);
+  font-size: 13px;
+  color: var(--ed-text);
+}
+:is(.editor-root, .editor-overlay)
+  :is(time, .mono, .editor-figures, .monitor-clock, .clip-trim-field input, .inspector-range) {
+  font-family: var(--ed-mono);
+  font-variant-numeric: tabular-nums;
+}
+:is(.editor-root, .editor-overlay) :is(h2, h3) {
+  font: 600 15px/1.4 var(--ed-font);
+}
+:is(.editor-root, .editor-overlay) small {
+  font-size: 12px;
+  color: var(--ed-secondary);
+}
+:is(.editor-root, .editor-overlay) .ui-button {
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 6px;
+  border-color: var(--ed-control-border);
+  background: var(--ed-control);
+  color: var(--ed-text);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+:is(.editor-root, .editor-overlay) .ui-button[data-size='sm'] {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+:is(.editor-root, .editor-overlay) .ui-button[data-size='lg'] {
+  height: 36px;
+  min-height: 36px;
+}
+:is(.editor-root, .editor-overlay) .ui-button:hover {
+  background: var(--ed-hover);
+}
+:is(.editor-root, .editor-overlay) .ui-button[data-variant='primary'],
+.editor-root .button-primary {
+  background: var(--ed-teal);
+  border-color: var(--ed-teal);
+  color: var(--ed-on-teal);
+}
+:is(.editor-root, .editor-overlay) .ui-button[data-variant='ghost'] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ed-body);
+}
+:is(.editor-root, .editor-overlay) .ui-button[data-variant='accent'] {
+  background: color-mix(in srgb, var(--ed-teal) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ed-teal) 45%, transparent);
+  color: var(--ed-accent);
+}
+:is(.editor-root, .editor-overlay) .ui-button[data-variant='danger'] {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ed-danger) 45%, transparent);
+  color: var(--ed-danger);
+}
+:is(.editor-root, .editor-overlay) [aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+:is(.editor-root, .editor-overlay) :is(button, input, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus);
+}
+:is(.editor-root, .editor-overlay) .ui-icon {
+  width: 32px;
+  padding: 0;
+}
+:is(.editor-root, .editor-overlay) .ui-icon[data-size='sm'] {
+  width: 28px;
+  padding: 0;
+}
+:is(.editor-root, .editor-overlay) svg {
+  flex-shrink: 0;
+}
+.editor-overlay {
+  border-color: var(--ed-border);
+  background: var(--ed-dialog);
+}
+.ui-dialog-overlay.editor-overlay {
+  background: var(--ed-overlay);
+}
+.ui-dialog.editor-overlay {
+  width: 420px;
+  box-sizing: border-box;
+  padding: 20px;
+}
+.editor-overlay h2 {
+  margin: 0 0 12px;
+}
+.segment-save-dialog.editor-overlay {
+  font-size: 13px;
+}
+.segment-save-dialog.editor-overlay h2 {
+  font-size: 15px;
+}
+.editor-overlay .segment-save-actions {
+  gap: 8px;
+}
+.ui-tooltip.editor-overlay {
+  font-size: 12px;
+  color: var(--ed-text);
+}
+.ui-menu.editor-overlay [role='menuitem'] {
+  gap: 8px;
+  color: var(--ed-body);
+  font-size: 13px;
+}
+.ui-menu.editor-overlay [aria-disabled='true'] {
+  opacity: 1;
+  color: var(--ed-secondary);
+}
+.ui-disabled-reason {
+  display: block;
+  color: var(--ed-unsaved) !important;
+  font-size: 12px;
+}
+.ui-menu kbd {
+  margin-left: auto;
+  font-family: var(--ed-mono);
+  font-size: 11px;
+  color: var(--ed-secondary);
+}
+.ui-toast.editor-overlay {
+  font-size: 13px;
+}
+.editor-root .ui-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--ed-border);
+  border-radius: 6px;
+  background: var(--ed-raised);
+}
+.editor-root .ui-segmented .ui-button {
+  height: 28px;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--ed-secondary);
+  font-size: 12px;
+}
+.editor-root .ui-segmented [aria-pressed='true'] {
+  background: var(--ed-hover);
+  color: var(--ed-strong);
+}
+.editor-root .ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: var(--ed-control);
+  color: var(--ed-body);
+  white-space: nowrap;
+}
+.editor-root .ui-chip[data-tone='dirty'] {
+  background: color-mix(in srgb, var(--ed-amber) 15%, transparent);
+  color: var(--ed-unsaved);
+}
+.editor-root .ui-chip[data-tone='saved'] {
+  background: color-mix(in srgb, var(--ed-teal) 14%, transparent);
+  color: var(--ed-accent);
+}
+.editor-root input {
+  background: var(--ed-base);
+  border: 1px solid var(--ed-control-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 9px;
+  min-width: 0;
+}
+
+.editor-root .ui-frame-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.editor-root .ui-frame-field > span {
+  width: 38px;
+  color: var(--ed-secondary);
+  flex-shrink: 0;
+}
+.editor-root .ui-frame-field label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--ed-control-border);
+  border-radius: 6px;
+  background: var(--ed-base);
+  height: 32px;
+  padding: 0 6px;
+}
+.editor-root .ui-frame-field input {
+  width: 65px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  font-family: var(--ed-mono);
+}
+.editor-root .frame-caption {
+  white-space: nowrap;
+  font-size: 12px;
+  font-family: var(--ed-mono);
+  color: var(--ed-body);
+}

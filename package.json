@@ -1,0 +1,55 @@
+{
+  "name": "echoo-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows-first local durable orchestration for deterministic fake media workflows",
+  "engines": {
+    "node": ">=22.20.0 <23",
+    "npm": ">=10.9.3 <11"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspace @echoo/studio-web",
+    "test": "npm run test:unit && npm run test:integration && npm run test:ui",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run --config vitest.integration.config.mts tests/integration",
+    "test:scale": "vitest run tests/scale",
+    "test:ui": "vitest run --config apps/studio-web/vitest.config.ts",
+    "test:e2e": "playwright test",
+    "build": "npm run build:node && npm run build:web",
+    "build:node": "tsc -p tsconfig.build.json",
+    "build:web": "npm run build --workspace @echoo/studio-web",
+    "studio": "node dist/apps/control-plane/src/main.js",
+    "storage:migrate": "tsx scripts/migrate-storage.ts",
+    "dev:mcp": "tsx apps/mcp-server/src/main.ts",
+    "smoke:mcp": "node dist/tests/smoke/mcp-stdio-smoke.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "@playwright/test": "1.62.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.1.0",
+    "eslint": "10.8.1",
+    "prettier": "3.9.6",
+    "jsdom": "27.4.0",
+    "tsx": "4.23.12",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.67.0",
+    "vite": "8.2.2",
+    "vitest": "4.1.11"
+  }
+}

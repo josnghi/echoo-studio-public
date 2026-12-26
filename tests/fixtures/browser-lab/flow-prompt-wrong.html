@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — Flow prompt wrong attribute set</title>
+<main>
+  <input type="text" value="Editable text" />
+  <input type="text" />
+  <input type="file" />
+  <div contenteditable="true"></div>
+  <div class="ProseMirror" role="textbox" contenteditable="false" aria-multiline="false">
+    What do you want to create?
+  </div>
+</main>
+<script>
+  document.addEventListener('input', () => navigator.sendBeacon('/interaction', 'fill'));
+</script>

@@ -1,0 +1,545 @@
+{
+  "previews": [
+    {
+      "contractVersion": 1,
+      "schemaVersion": "echoo-script-v1",
+      "title": "Golden import",
+      "summary": "Hai cảnh",
+      "mediaType": "video",
+      "defaultAspectRatio": "9:16",
+      "targetDurationSeconds": 16,
+      "totalDurationSeconds": 38,
+      "unknownKeyCount": 2,
+      "existingSceneCount": 2,
+      "scenes": [
+        {
+          "sceneOrder": 1,
+          "title": "Ra biển",
+          "durationSeconds": 8,
+          "visualDescription": "Tiểu Hoa bước ra biển.",
+          "characterHints": ["Tiểu Hoa"],
+          "characterSuggestions": [
+            {
+              "hint": "Tiểu Hoa",
+              "characterId": "studio_character_<1>",
+              "characterName": "Tiểu Hoa",
+              "state": "unique_match"
+            }
+          ],
+          "dialogue": "Chào",
+          "voiceOver": "Biển",
+          "onScreenText": "Vũng Tàu",
+          "camera": "Wide",
+          "audioNotes": "Sóng",
+          "storyboardPrompt": "Seaside, vertical",
+          "generationNotes": "Giữ mặt",
+          "durationCompatibility": "compatible",
+          "referenceRequirements": [
+            {
+              "order": 1,
+              "type": "product",
+              "label": "Túi cói",
+              "description": "Sáng màu",
+              "resolvedReferenceId": null
+            }
+          ],
+          "storyboardFrame": null
+        },
+        {
+          "sceneOrder": 2,
+          "title": "",
+          "durationSeconds": 30,
+          "visualDescription": "Hoàng hôn.",
+          "characterHints": [],
+          "characterSuggestions": [],
+          "dialogue": "",
+          "voiceOver": "",
+          "onScreenText": "",
+          "camera": "",
+          "audioNotes": "",
+          "storyboardPrompt": "",
+          "generationNotes": "",
+          "durationCompatibility": "unsupported",
+          "referenceRequirements": [],
+          "storyboardFrame": null
+        }
+      ]
+    },
+    {
+      "contractVersion": 1,
+      "schemaVersion": "echoo-script-v1",
+      "title": "Golden import",
+      "summary": "Hai cảnh",
+      "mediaType": "video",
+      "defaultAspectRatio": "9:16",
+      "targetDurationSeconds": 16,
+      "totalDurationSeconds": 38,
+      "unknownKeyCount": 2,
+      "existingSceneCount": 2,
+      "scenes": [
+        {
+          "sceneOrder": 1,
+          "title": "Ra biển",
+          "durationSeconds": 8,
+          "visualDescription": "Tiểu Hoa bước ra biển.",
+          "characterHints": ["Tiểu Hoa"],
+          "characterSuggestions": [
+            {
+              "hint": "Tiểu Hoa",
+              "characterId": "studio_character_<1>",
+              "characterName": "Tiểu Hoa",
+              "state": "unique_match"
+            }
+          ],
+          "dialogue": "Chào",
+          "voiceOver": "Biển",
+          "onScreenText": "Vũng Tàu",
+          "camera": "Wide",
+          "audioNotes": "Sóng",
+          "storyboardPrompt": "Seaside, vertical",
+          "generationNotes": "Giữ mặt",
+          "durationCompatibility": "compatible",
+          "referenceRequirements": [
+            {
+              "order": 1,
+              "type": "product",
+              "label": "Túi cói",
+              "description": "Sáng màu",
+              "resolvedReferenceId": null
+            }
+          ],
+          "storyboardFrame": null
+        },
+        {
+          "sceneOrder": 2,
+          "title": "",
+          "durationSeconds": 30,
+          "visualDescription": "Hoàng hôn.",
+          "characterHints": [],
+          "characterSuggestions": [],
+          "dialogue": "",
+          "voiceOver": "",
+          "onScreenText": "",
+          "camera": "",
+          "audioNotes": "",
+          "storyboardPrompt": "",
+          "generationNotes": "",
+          "durationCompatibility": "unsupported",
+          "referenceRequirements": [],
+          "storyboardFrame": null
+        }
+      ]
+    }
+  ],
+  "rows": {
+    "acquisition_corrections": [],
+    "action_attempts": [],
+    "approval_decisions": [],
+    "approval_presence_authorizations": [],
+    "approval_requests": [],
+    "artifact_links": [],
+    "assets": [],
+    "audit_events": [
+      {
+        "id": "audit_<1>",
+        "correlation_id": "corr_<1>",
+        "actor": "mcp_or_local",
+        "operation": "studio_workspaces_create",
+        "subject_id": "project_<1>",
+        "safe_payload_json": "{\"strippedFieldCount\":1}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "id": "audit_<2>",
+        "correlation_id": "corr_<2>",
+        "actor": "mcp_or_local",
+        "operation": "studio_characters_create",
+        "subject_id": "studio_character_<1>",
+        "safe_payload_json": "{\"strippedFieldCount\":1}",
+        "created_at": "<wall clock>"
+      },
+      {
+        "id": "audit_<3>",
+        "correlation_id": "corr_<3>",
+        "actor": "mcp_or_local",
+        "operation": "studio_contents_create",
+        "subject_id": "studio_content_<1>",
+        "safe_payload_json": "{\"strippedFieldCount\":2}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "id": "audit_<4>",
+        "correlation_id": "corr_<4>",
+        "actor": "mcp_or_local",
+        "operation": "koc_scripts_update",
+        "subject_id": "koc_script_<1>",
+        "safe_payload_json": "{\"revision\":2}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "id": "audit_<5>",
+        "correlation_id": "corr_<5>",
+        "actor": "mcp_or_local",
+        "operation": "studio_scene_characters_set",
+        "subject_id": "studio_content_<1>",
+        "safe_payload_json": "{\"strippedFieldCount\":1}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "id": "audit_<6>",
+        "correlation_id": "corr_<6>",
+        "actor": "mcp_or_local",
+        "operation": "preflight_run",
+        "subject_id": "preflight_<1>",
+        "safe_payload_json": "{\"scriptRevision\":2,\"profileRevision\":1,\"capabilityCount\":1,\"blockingReasonCount\":0,\"estimatedCredits\":47,\"verdict\":\"ready\"}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "id": "audit_<7>",
+        "correlation_id": "corr_<7>",
+        "actor": "mcp_or_local",
+        "operation": "studio_script_import",
+        "subject_id": "studio_content_<1>",
+        "safe_payload_json": "{\"strippedFieldCount\":2}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "id": "audit_<8>",
+        "correlation_id": "corr_<8>",
+        "actor": "mcp_or_local",
+        "operation": "studio_script_import",
+        "subject_id": "studio_content_<1>",
+        "safe_payload_json": "{\"strippedFieldCount\":2}",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "checkpoints": [],
+    "chrome_attachment_owners": [],
+    "client_requests": [],
+    "external_managed_assets": [
+      {
+        "id": "asset_<1>",
+        "project_id": "project_<1>",
+        "reference_id": "koc_reference_<1>",
+        "sha256": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6",
+        "mime_type": "image/png",
+        "size_bytes": 8,
+        "source_name": "Character canonical image",
+        "label": "Tiểu Hoa",
+        "internal_relative_path": "external\\4c\\4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6.png",
+        "created_at": "<wall clock>"
+      }
+    ],
+    "generation_intents": [],
+    "human_presence_proof_consumptions": [],
+    "human_presence_proofs": [],
+    "job_binding_references": [],
+    "job_events": [],
+    "job_script_bindings": [],
+    "jobs": [],
+    "koc_channel_profiles": [
+      {
+        "id": "koc_profile_<1>",
+        "project_id": "project_<1>",
+        "contract_version": 1,
+        "profile_name": "Golden KOC · Studio",
+        "platform": "TikTok",
+        "language": "vi",
+        "aspect_ratio": "9:16",
+        "speaking_voice": "",
+        "target_audience": "",
+        "channel_topics_json": "[]",
+        "tone": "",
+        "call_to_action": "",
+        "brand_rules_json": "[]",
+        "prohibited_claims_json": "[]",
+        "revision": 1,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "koc_references": [
+      {
+        "id": "koc_reference_<1>",
+        "project_id": "project_<1>",
+        "profile_id": "koc_profile_<1>",
+        "contract_version": 1,
+        "label": "Tiểu Hoa",
+        "kind": "character",
+        "asset_sha256": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6",
+        "mime_type": "image/png",
+        "size_bytes": 8,
+        "orchestrator_visibility": "private",
+        "notes": "",
+        "revision": 1,
+        "created_at": "<wall clock>",
+        "updated_at": "<wall clock>",
+        "archived": 0
+      }
+    ],
+    "koc_scripts": [
+      {
+        "id": "koc_script_<1>",
+        "project_id": "project_<1>",
+        "profile_id": "koc_profile_<1>",
+        "contract_version": 1,
+        "title": "Golden import",
+        "brief": "Hai cảnh",
+        "scenes_json": "[{\"order\":1,\"durationSeconds\":8,\"description\":\"Tiểu Hoa bước ra biển.\"},{\"order\":2,\"durationSeconds\":30,\"description\":\"Hoàng hôn.\"},{\"order\":3,\"durationSeconds\":8,\"description\":\"Tiểu Hoa bước ra biển.\"},{\"order\":4,\"durationSeconds\":30,\"description\":\"Hoàng hôn.\"}]",
+        "revision": 4,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z",
+        "reference_ids_json": "[]",
+        "burn_subtitles": 0
+      }
+    ],
+    "ledger_reconciliations": [],
+    "live_authorization_releases": [],
+    "live_credit_exposure_events": [],
+    "live_credit_exposures": [],
+    "live_generation_reservations": [],
+    "live_job_authorizations": [],
+    "live_job_presence_authorizations": [],
+    "locator_registry": [],
+    "locator_regression_runs": [],
+    "locator_resolution_events": [],
+    "media_operations": [],
+    "node_runs": [],
+    "preflight_reports": [
+      {
+        "id": "preflight_<1>",
+        "script_id": "koc_script_<1>",
+        "contract_version": 1,
+        "sequence": 1,
+        "script_revision": 2,
+        "profile_revision": 1,
+        "reference_fingerprint": "refs:v1:none",
+        "verdict": "ready",
+        "required_capabilities_json": "[\"text_to_video\"]",
+        "estimated_credits": 47,
+        "estimate_breakdown_json": "{\"base\":10,\"sceneSeconds\":16,\"sceneSecondsCredits\":32,\"capabilityCount\":1,\"capabilityCredits\":5,\"total\":47}",
+        "blocking_reasons_json": "[]",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "capability_registry_version": 1
+      }
+    ],
+    "presence_policy": [],
+    "presence_sessions": [],
+    "project_provider_links": [
+      {
+        "project_id": "project_<1>",
+        "provider_id": "google_flow",
+        "provider_project_id": "12345678-1234-4234-8234-123456789abc",
+        "provider_project_name": "12345678-1234-4234-8234-123456789abc",
+        "provider_project_url": "https://labs.google/fx/tools/flow/project/12345678-1234-4234-8234-123456789abc",
+        "mirror_last_synced_at": null,
+        "mirror_provenance": "never_synced",
+        "revision": 1,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project_<1>",
+        "contract_version": 1,
+        "name": "Golden KOC",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "provider_asset_inventory": [],
+    "provider_candidates": [],
+    "provider_executions": [],
+    "provider_library_mirror_items": [],
+    "provider_results": [],
+    "request_ledger": [],
+    "runs": [],
+    "studio_character_look_assets": [],
+    "studio_character_looks": [],
+    "studio_characters": [
+      {
+        "id": "studio_character_<1>",
+        "contract_version": 1,
+        "name": "Tiểu Hoa",
+        "invariant_traits": "Tóc đen dài",
+        "revision": 1,
+        "created_at": "<wall clock>",
+        "updated_at": "<wall clock>"
+      }
+    ],
+    "studio_content_formats": [
+      {
+        "content_id": "studio_content_<1>",
+        "media_kind": "image",
+        "aspect": "9:16",
+        "duration": null,
+        "resolution": null,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "studio_content_generation_links": [],
+    "studio_content_items": [],
+    "studio_generation_drafts": [],
+    "studio_generation_targets": [],
+    "studio_live_job_provider_projects": [],
+    "studio_media_exports": [],
+    "studio_project_characters": [
+      {
+        "project_id": "project_<1>",
+        "character_id": "studio_character_<1>",
+        "canonical_reference_id": "koc_reference_<1>",
+        "is_main": 1,
+        "created_at": "<wall clock>"
+      }
+    ],
+    "studio_project_identity": [],
+    "studio_project_library_items": [
+      {
+        "project_id": "project_<1>",
+        "asset_id": "asset_<1>",
+        "asset_origin": "external",
+        "label": "Tiểu Hoa",
+        "kind": "character",
+        "created_at": "<wall clock>"
+      }
+    ],
+    "studio_project_metadata": [
+      {
+        "project_id": "project_<1>",
+        "description": "",
+        "compatibility_profile_id": "koc_profile_<1>",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "studio_project_storage": [
+      {
+        "project_id": "project_<1>",
+        "media_output_folder": null,
+        "auto_export_generated_media": 1,
+        "revision": 1,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z",
+        "destination_revision": 1
+      }
+    ],
+    "studio_scene_characters": [
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 1,
+        "character_id": "studio_character_<1>",
+        "created_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "studio_scene_creative_details": [
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 1,
+        "title": "Ra biển",
+        "character_hints_json": "[\"Tiểu Hoa\"]",
+        "dialogue": "Chào",
+        "voice_over": "Biển",
+        "on_screen_text": "Vũng Tàu",
+        "camera": "Wide",
+        "audio_notes": "Sóng",
+        "storyboard_prompt": "Seaside, vertical",
+        "generation_notes": "Giữ mặt",
+        "duration_compatibility": "compatible",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 2,
+        "title": "",
+        "character_hints_json": "[]",
+        "dialogue": "",
+        "voice_over": "",
+        "on_screen_text": "",
+        "camera": "",
+        "audio_notes": "",
+        "storyboard_prompt": "",
+        "generation_notes": "",
+        "duration_compatibility": "unsupported",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 3,
+        "title": "Ra biển",
+        "character_hints_json": "[\"Tiểu Hoa\"]",
+        "dialogue": "Chào",
+        "voice_over": "Biển",
+        "on_screen_text": "Vũng Tàu",
+        "camera": "Wide",
+        "audio_notes": "Sóng",
+        "storyboard_prompt": "Seaside, vertical",
+        "generation_notes": "Giữ mặt",
+        "duration_compatibility": "compatible",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 4,
+        "title": "",
+        "character_hints_json": "[]",
+        "dialogue": "",
+        "voice_over": "",
+        "on_screen_text": "",
+        "camera": "",
+        "audio_notes": "",
+        "storyboard_prompt": "",
+        "generation_notes": "",
+        "duration_compatibility": "unsupported",
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "studio_scene_reference_requirements": [
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 1,
+        "requirement_order": 1,
+        "requirement_type": "product",
+        "label": "Túi cói",
+        "description": "Sáng màu",
+        "resolved_reference_id": null,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      },
+      {
+        "content_id": "studio_content_<1>",
+        "scene_order": 3,
+        "requirement_order": 1,
+        "requirement_type": "product",
+        "label": "Túi cói",
+        "description": "Sáng màu",
+        "resolved_reference_id": null,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "studio_storyboard_frames": [],
+    "studio_workspace_content_items": [
+      {
+        "id": "studio_content_<1>",
+        "project_id": "project_<1>",
+        "script_id": "koc_script_<1>",
+        "content_date": "2026-10-14",
+        "title": "Golden import",
+        "content_kind": "image",
+        "revision": 4,
+        "created_at": "2026-08-21T00:00:00.000Z",
+        "updated_at": "2026-08-21T00:00:00.000Z"
+      }
+    ],
+    "studio_workspace_generation_links": [],
+    "system_settings": [],
+    "worker_leases": [],
+    "workflow_definitions": []
+  }
+}

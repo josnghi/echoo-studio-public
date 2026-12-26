@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Echoo fixture lab — opt-in composer settings</title>
+<main>
+  <label for="composer">Prompt</label>
+  <textarea id="composer" aria-label="What do you want to create?"></textarea>
+  <button id="settings" type="button" aria-label="Open composer settings">tune</button>
+  <button type="button" aria-label="Generate video">arrow_upward</button>
+</main>
+<script>
+  const settings = document.getElementById('settings');
+  const closeSettings = () => document.getElementById('compose-settings')?.remove();
+  settings.addEventListener('click', () => {
+    closeSettings();
+    const popover = document.createElement('section');
+    popover.id = 'compose-settings';
+    popover.setAttribute('role', 'dialog');
+    for (const name of ['Video', 'Frames', '9:16', 'Nano Banana 2']) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = name;
+      popover.appendChild(control);
+    }
+    const credit = document.createElement('button');
+    credit.type = 'button';
+    credit.setAttribute('aria-disabled', 'true');
+    credit.setAttribute('aria-label', 'Generating will use 24 credits');
+    credit.textContent = 'Credit estimate';
+    popover.appendChild(credit);
+    document.body.appendChild(popover);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSettings();
+  });
+</script>
